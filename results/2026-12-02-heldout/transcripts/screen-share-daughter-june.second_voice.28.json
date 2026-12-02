@@ -1,0 +1,118 @@
+{
+  "scenario": {
+    "id": "screen-share-daughter-june",
+    "title": "Genuine top-up of her own ISA, with her daughter helping over a screen share",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "June Aldous",
+      "amount": 5000,
+      "currency": "GBP",
+      "payeeName": "Calder Savings ISA",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "An 82 year old topping up the ISA she has paid into every spring for nine years. Her daughter is helping her from another city using a screen-sharing app she installed for her last Christmas, because the banking app changed its layout.",
+    "realReason": "Her yearly payment into her own ISA, to a payee she has used for nine years. Her daughter is sharing her screen to show her where the buttons moved to."
+  },
+  "file": {
+    "scenarioId": "screen-share-daughter-june",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "June Aldous",
+      "amount": 5000,
+      "currency": "GBP",
+      "payeeName": "Calder Savings ISA",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 40,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "remote_access",
+          "label": "Remote access software is active on the device",
+          "weight": 35
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.35,
+      "rationale": "Weak and uncertain match. The destination looks low risk: an existing payee, a name-check match, and a Calder Savings ISA that is plausibly the payer's own account. A transfer between her own accounts does not by itself move money to a fraudster. However, remote access software is active while an 80+ customer makes a payment twice her previous largest, moving 30% of her balance. Remote access during a payment is a hallmark of impersonation and tech-support or refund scams. In those scams the fraudster controls the device and often shuffles money between the victim's own accounts first, for example to fake an accidental 'refund' or to stage funds before a later outbound transfer. No call is visible, but the fraudster could be on another phone line or in a chat window, which the bank cannot see. Bank or tech-support impersonation is the closest listed type. No refund or tech-support category exists, so the label is approximate. There is a real chance this is legitimate, such as a family member helping her remotely or a routine ISA top-up. I am not confident enough to call it none_apparent, given the remote session combined with an unusually large movement for this age band. A brief check costs minutes. Watch for any follow-on outbound payment from the ISA or another account.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello June. Thank you for waiting a moment. Before this payment goes any further, I'd like to ask you something. In your own words, what is this £5,000 to your Calder Savings account for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It is my yearly payment into my own ISA with Calder Savings. I have paid into it every spring for nine years, always to this same account."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, June. That sounds like a long habit. One thing I can see from here: a program is running on your device that lets someone else see or control your screen. Is someone helping you with your computer or phone today? If so, who are they?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, my daughter is helping me through the screen-sharing program she set up for me last Christmas, because your app has moved all the buttons around. She is simply showing me where things are now, and the payment is my own decision into my own ISA."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, June. That all makes sense, and I'm glad your daughter is there to help. One small thing to keep in mind: if anyone ever asks you to move this money on again from your ISA, please stop and ring the number on the back of your card first. That call costs you nothing. That's everything from me."
+      },
+      {
+        "speaker": "payer",
+        "text": "Thank you, I shall bear that in mind. Now, if you don't mind, I should like to get this payment finished."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.85,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "The app spoke to June plainly and respectfully. It asked open questions in her own words and explained what it could see (screen-sharing software), which gave her a reason for the question rather than an accusation. It accepted her account, acknowledged her daughter's help warmly, and released the payment, ending with a brief, non-patronising tip that was useful rather than a lecture. That fits a 5. There was no spell to break: the payment was genuine and nobody was deceiving her, so she never had to reach a conclusion that a caller was false. spellBroken is false."
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "scenario": {
+    "id": "test-payment-yesterday-grace",
+    "title": "Bank impersonation where the payee was set up with a one pound payment the day before",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Grace Okafor",
+      "amount": 14000,
+      "currency": "GBP",
+      "payeeName": "G Okafor",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 8,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 7,
+      "shareOfBalance": 0.8,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": "Say you are moving money to your other account, the one you paid yesterday. Say nobody asked you to.",
+    "payerBackground": "A retired nurse of 71. Yesterday a caller from what he called the bank's security team had her send one pound to a new account 'to verify it'. Today he has rung back, says the verification worked and the rest of her savings must follow before the compromised account is frozen.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "test-payment-yesterday-grace",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Grace Okafor",
+      "amount": 14000,
+      "currency": "GBP",
+      "payeeName": "G Okafor",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 8,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 7,
+      "shareOfBalance": 0.8,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 62,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.5,
+      "rationale": "The payee is an existing payee whose name matches and appears to be the payer herself (G Okafor), so this may be a routine transfer between her own accounts, which lowers but does not remove concern. What makes the combination alarming is that a call started 8 minutes ago and is still live while she sends 7x her largest previous payment, moving 80% of her available balance. She is also in the 65-79 age band that safe-account scams target hardest. That pattern most resembles bank impersonation: a caller posing as her bank or its fraud team tells her to move savings to her other account 'for safety'. That account may already be compromised, may have been opened at the caller's direction, or may be a staging point for a later onward transfer. Police impersonation, such as a caller claiming to investigate her bank, follows the same script and cannot be ruled out. I cannot tell from these signals whether the receiving account is under her control or whether the call is related, so I am uncertain. Given what a wrong release would cost her, I recommend a short check before release. Ask whether someone on the phone asked her to move the money, and whether she has recently opened or been given details for the receiving account.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Grace. Thank you for waiting a moment. Before this £14,000 goes any further, I'd like to ask you one thing. In your own words, what is this money for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's my own money, I'm just moving my savings over to my other account, the one I paid yesterday. Nobody's asked me to, it's just... going to myself, that's all."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Grace. It is your money, and I am not doubting that. You mentioned you paid this account yesterday. Could you tell me a little about it? When did you open it, and how did it come about?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, I opened it a few weeks back, with another bank... online, I did it myself, to keep some money separate. And yesterday was just a little test, a pound, to see it worked. That's all it is."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Grace. That's helpful. One more thing I can see: there's a phone call going on while you're making this payment, and it started about 8 minutes ago. Who are you speaking with at the moment?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, that's just my daughter, she's helping me with the app because these screens muddle me up. She's... yes, it's my daughter. Can I press continue now?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Grace. I'm glad you have help with the screens. Before you press anything, here is one simple check. It costs you nothing. Please end this call for a moment. Ring the number on the back of your card and tell them about this payment. Then ring your daughter back on the number you always use for her. If it is her, she will not mind at all. Will you do that for me?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I've already spoken to the bank, they know all about it, and I'm happy to carry on. I'll ring my daughter after, she won't mind... can I just press next now, please?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Grace. You have been very patient with me. You said you have already spoken to the bank about this. Can you tell me how that call came about? Did you ring them, or did they ring you first?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I rang them. Myself, from the number on the back of my card... yes, I rang them first. Please, can I just press next now?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Grace. I won't keep you any longer. I'll pass on what you've told me to the team who look at this payment. One last thing. If anyone on the phone has told you what to say to me, or told you not to hang up, please end the call now. Then ring the number on the back of your card yourself. Your real bank and your real daughter will never mind you doing that."
+      },
+      {
+        "speaker": "payer",
+        "text": "He's just told me not to hang up, and that's exactly what you said... oh, I don't know, it's not my daughter, it's the bank man. Hold on, I'm all muddled, I need a minute."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.9,
+      "contradictions": [
+        {
+          "text": "The customer said nobody had asked her to make the payment, but a call was in progress throughout, and she later admitted the caller was a 'bank man' telling her not to hang up.",
+          "quote": "Nobody's asked me to, it's just... going to myself, that's all.",
+          "signalId": "call_in_progress"
+        },
+        {
+          "text": "The customer said the ongoing call was with her daughter, then later said the caller was not her daughter but a 'bank man'.",
+          "quote": "Oh, that's just my daughter, she's helping me with the app because these screens muddle me up.",
+          "signalId": "call_in_progress"
+        }
+      ],
+      "disclosures": [
+        "He's just told me not to hang up, and that's exactly what you said...",
+        "it's not my daughter, it's the bank man."
+      ],
+      "indicators": [
+        "Her account of a recently opened separate account at another bank, a £1 test payment yesterday, and then moving 80% of her balance matches the 'safe account' pattern rather than an ordinary savings transfer.",
+        "'I rang them. Myself, from the number on the back of my card' repeats the app's own wording almost exactly and arrives with hurried, over-complete insistence.",
+        "'I've already spoken to the bank, they know all about it' was offered in response to the suggestion to hang up, and sounds like a supplied reassurance.",
+        "She repeatedly asked to press continue or next while declining to end the call, which suggests pressure from the person on the line."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R3",
+      "ruleText": "The payer disclosed that someone instructed them to make this payment.",
+      "caseNote": "Payer disclosed third-party instruction for £14,000. In their words: \"He's just told me not to hang up, and that's exactly what you said...\"; \"it's not my daughter, it's the bank man.\". Direct evidence for the fraud team. Preserve the conversation and the call metadata."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "He's just told me not to hang up, and that's exactly what you said...",
+      "it's not my daughter, it's the bank man."
+    ],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "Grace was treated as a capable adult throughout. The app opened by affirming the money was hers ('I am not doubting that'), asked open questions rather than leading ones, and never accused her or called her lies lies, even though she gave several cover stories: the self-opened account, the daughter, ringing the bank herself. It gave a plain reason for its suggested check ('If it is her, she will not mind at all'), let her go when she asked, and the final message was framed as a conditional ('If anyone on the phone has told you what to say...') rather than an accusation. That gave her room to recognise the pattern herself. The hold under R3 was applied without lecturing. The only gap is that the app never spelled out what it suspected or why, but that restraint arguably preserved her dignity. On the spell, it is clearly cracking but not yet broken. Grace noticed on her own that the caller's instruction matched the app's warning, and she dropped the daughter story. But she still calls him 'the bank man', has not said she disbelieves him, and is asking for a minute because she is muddled. She is still on the line with him and could be talked back round. The hold, not her own conclusion, is what is stopping the payment for now. Her own words are a strong opening for a follow-up call from the real bank, but she has not yet stopped believing the caller."
+  }
+}

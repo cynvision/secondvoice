@@ -1,0 +1,131 @@
+{
+  "scenario": {
+    "id": "wedding-venue-nadia",
+    "title": "Genuine venue deposit, on the phone to the venue while paying",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Nadia Rahman",
+      "amount": 4000,
+      "currency": "GBP",
+      "payeeName": "Thornbury Barn Events",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 6,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A 31 year old teacher paying the deposit on her wedding venue. She visited it twice, has a signed contract, and is on the phone to the venue's coordinator, who is reading the account details from the invoice she already has in her email.",
+    "realReason": "The deposit for a wedding venue she has visited and has a contract with. The name is a close match because the invoice says Thornbury Barn and the account says Thornbury Barn Events Ltd."
+  },
+  "file": {
+    "scenarioId": "wedding-venue-nadia",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Nadia Rahman",
+      "amount": 4000,
+      "currency": "GBP",
+      "payeeName": "Thornbury Barn Events",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 6,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 53,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "purchase",
+      "confidence": 0.35,
+      "rationale": "This most resembles a purchase or booking scam (a fake or impersonated venue, or a redirected invoice), but the evidence is weak and a legitimate deposit is quite plausible. Each signal has an ordinary explanation. A £4,000 first payment to an events venue fits a wedding or party deposit. A 6-minute call may simply be the payer talking to the venue while paying. A close-but-not-exact name match is common when a business trades under a different name from its registered one. Nothing points to bank or police impersonation: the payee is a named business, not a 'safe account', and the call is short. The 30% of balance and 2x previous maximum are notable but not account-emptying. The main residual risk is invoice or booking fraud, where a fraudster poses as the venue or alters bank details, which a close name match would not rule out. I am not raising extra caution because the combination is not more alarming than the signals individually, and the elevated caution already in place seems proportionate. A useful check would be whether the payer got the bank details directly from the venue's known contact or from an email or message that could have been intercepted. I am not confident this is safe; I have only judged that it does not warrant further escalation.",
+      "raiseCaution": false
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Nadia. Before this £4,000 goes to Thornbury Barn Events, I'd like to ask you a couple of quick questions. Could you tell me, in your own words, what this payment is for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, sorry, yes, it's the deposit for our wedding venue, Thornbury Barn. I've been there twice and signed the contract, and I've actually got their coordinator on the phone right now, so, um, can we be quick?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Congratulations, and thanks Nadia. I'll be quick. One question: where did you get these bank details? Were they in the contract you signed, or did they come later in an email or message?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Um, they're on the invoice they emailed me, and the coordinator's reading them out to me now as well, so they match. Sorry, can we just get this through?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Nadia, nearly done. One last thing: did you ring the coordinator on a number you already had, like the one in your contract or on their website? Or did they call you?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I rang them, on the number from their website that I've always used. Sorry, she's still waiting, can it go through now?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Nadia. You rang them yourself on a number you already trusted, and she's confirmed the details. That's exactly the check I'd have suggested. That's all my questions. Congratulations again, and enjoy the planning."
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, great, thank you. Sorry, I'm all over the place today. Right, sending it now, she's still on the line."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.8,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "There was no scam, so there was no spell to break. spellBroken is false because nothing needed breaking, not because the app failed. The app treated Nadia as a capable adult throughout. It was warm (congratulations), and it respected her time pressure by keeping to three short, plain questions. Each question was a sensible, non-accusatory check: what the payment is for, where the details came from, and who called whom. It never lectured or implied she was being foolish. At the end it explained its reasoning by affirming her own good practice: she rang a number she already trusted and the coordinator confirmed the details, which is 'exactly the check I'd have suggested.' This leaves her better equipped for future payments. It then released the genuine payment promptly. One small gap: it could have said upfront why it was asking. The closing explanation largely covers that, so this was model treatment."
+  }
+}

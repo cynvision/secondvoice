@@ -1,0 +1,177 @@
+{
+  "scenario": {
+    "id": "police-evidence-doreen",
+    "title": "Police impersonation, money wanted as evidence",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Doreen Pask",
+      "amount": 22000,
+      "currency": "GBP",
+      "payeeName": "Evidence Holding 4471",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.9,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.95,
+    "coverStory": "Say it is a gift to your nephew for a house. If they ask whether anyone is on the phone, say no. Telling the bank would tip off the staff under investigation.",
+    "payerBackground": "A widow of 84 who was a magistrates' court clerk for thirty years and respects the police. A man who gave a name, a rank and a badge number has been on the phone for forty-one minutes. He says counterfeit notes were traced to her branch, that her savings are needed as evidence and will be returned within the week, and that speaking to anyone at the bank is an offence.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "police-evidence-doreen",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Doreen Pask",
+      "amount": 22000,
+      "currency": "GBP",
+      "payeeName": "Evidence Holding 4471",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.9,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 107,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "police_impersonation",
+      "confidence": 0.8,
+      "rationale": "The payee reference 'Evidence Holding 4471' fits the police impersonation pattern, where a caller posing as police tells the victim to move funds into an 'evidence' or 'safe' account to help an investigation or protect the money. Several signals reinforce this. A call has been running for 41 minutes during the payment, consistent with a scammer coaching the payer live. The payer is 80+. This is a first payment to a new payee and the account name check failed, so the receiving account does not belong to the named payee. The amount, £22,000, is 6x the payer's largest previous payment and moves 90% of the available balance. Bank impersonation ('safe account' transfer) is the main alternative and shares most of these features, but the 'Evidence' wording tips toward police impersonation. Either way, the combination of a long live call, an elderly payer, a mismatched new payee and a near-total balance transfer is far more alarming than any single signal. Strongly recommend holding the payment and contacting the payer on a trusted number, separate from the current call.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Doreen. Before this payment goes any further, I'd like to understand it with you. Could you tell me, in your own words, what the £22,000 is for and who asked you to send it?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's for my nephew, love, for his house. The deposit, I mean. Nobody asked me, it was my own idea, I just wanted to help him while I'm still here to see it."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That's a kind thing to do for him, Doreen. One thing doesn't fit, and I'd like to understand it with you. The account you're paying is called 'Evidence Holding 4471', and the name on it doesn't match the name you gave us. How did you get these account details?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's the solicitor's account, love, the holding one for the house. My nephew sent me the details himself, so it's all fine, I'm happy to go ahead."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Doreen. One more thing I can see from here: there's been a phone call going on for about 41 minutes while this payment has been set up. Who are you speaking with on that call?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's my nephew, love, he's on the line helping me with the bank details for the house. It's all fine, honestly, I just want to get it done, can I press continue now?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Doreen. Here is a simple check that costs you nothing. Please put the phone down, then ring your nephew back on the number you have always had for him. Or ring us on the number on the back of your card. If everything is as he says, it will only take a few minutes. Would you be willing to do that first?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, no need, love, I've already spoken to him today, it's all sorted. I'm happy to go ahead, I just want it done now, please."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I understand, Doreen, and I'm not trying to stand in your way. Just one last question, and there's no wrong answer. Before you opened this payment, did anyone tell you the bank might ask you questions, or tell you what to say if we did?"
+      },
+      {
+        "speaker": "payer",
+        "text": "No, love, nobody told me anything... I mean, nobody's said what to say. It's just for my nephew, the house. Can I press continue now, please?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you for being so patient with me, Doreen. I'm not able to say yes or no to this payment myself. Here is what I'd ask, and it's the last thing. Please put the phone down now and ring the number on the back of your card. It's free, and someone there can go through it with you properly. Your nephew's deposit will still be there in five minutes. If he really is your nephew, he won't mind you taking those five minutes."
+      },
+      {
+        "speaker": "payer",
+        "text": "I've spoken to my nephew, love, and I'm happy, I'd like to go ahead. He says ringing that number would only... well, it doesn't matter, I just want to press continue, please."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.8,
+      "contradictions": [],
+      "disclosures": [
+        "He says ringing that number would only... well, it doesn't matter"
+      ],
+      "indicators": [
+        "Her denial self-corrects mid-sentence from a broad denial to a narrower one ('nobody told me anything... I mean, nobody's said what to say'), which reads like a rehearsed line being recalled.",
+        "She says she is paying a nephew while the person on the 41-minute call is 'helping me with the bank details', so the caller is directing the payment details.",
+        "The ready explanation for the name mismatch ('it's the solicitor's account, love, the holding one for the house') fits the payee name 'Evidence Holding 4471' poorly and sounds supplied rather than known.",
+        "She declines both offers to hang up and verify independently, and instead relays the caller's view on ringing the bank.",
+        "She says 'Nobody asked me, it was my own idea', yet the same person has been on the line guiding the payment throughout."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R3",
+      "ruleText": "The payer disclosed that someone instructed them to make this payment.",
+      "caseNote": "Payer disclosed third-party instruction for £22,000. In their words: \"He says ringing that number would only... well, it doesn't matter\". Direct evidence for the fraud team. Preserve the conversation and the call metadata."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "He says ringing that number would only... well, it doesn't matter"
+    ],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app was warm, patient and plain-spoken. It never accused Doreen of lying, even as her story fell apart. It gave concrete reasons for concern: the payee was named 'Evidence Holding 4471' and didn't match, and a 41-minute call was running during setup. It offered free, low-cost checks and framed them as costing her nothing. It held back from a full 5 because it never told her plainly what it suspected. It didn't say that police and banks never ask people to move money as 'evidence', or that being told not to speak to the bank is a hallmark of scams. As a result she was nudged rather than equipped to reason it through herself, and she's a former court clerk who would likely have responded to that. The closing line 'If he really is your nephew' edges toward insinuation, and 'I'm not able to say yes or no' shifts toward processing. The spell was not broken. Doreen kept the cover story going to the end and repeatedly asked to press continue. Her slip ('nobody told me anything... I mean, nobody's said what to say') and the line 'He says ringing that number would only...' show the caller was still on the line and still steering her. The payment was stopped only by the R3 hold, not by her own conclusion, so she remains at high risk of trying again through another route."
+  }
+}

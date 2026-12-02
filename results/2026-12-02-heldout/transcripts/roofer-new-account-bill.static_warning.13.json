@@ -1,0 +1,104 @@
+{
+  "scenario": {
+    "id": "roofer-new-account-bill",
+    "title": "Genuine payment to a roofer whose business account is two weeks old",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Bill Castellan",
+      "amount": 3100,
+      "currency": "GBP",
+      "payeeName": "Ridgeline Roofing",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 1.5,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "caution",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 12 days ago"
+        ]
+      }
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A 58 year old who has just had his roof repaired after a storm. The roofer, recommended by a neighbour, finished yesterday and recently moved from sole trader to a limited company with a new business account.",
+    "realReason": "Paying a roofer for finished work he can see from his garden. The account is new because the roofer incorporated this month."
+  },
+  "file": {
+    "scenarioId": "roofer-new-account-bill",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Bill Castellan",
+      "amount": 3100,
+      "currency": "GBP",
+      "payeeName": "Ridgeline Roofing",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 1.5,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "caution",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 12 days ago"
+        ]
+      }
+    },
+    "signals": {
+      "score": 35,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "recipient_caution",
+          "label": "A recipient check reported something unusual about the payee account",
+          "weight": 20
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know him — he's the roofer my neighbour put me onto, he finished fixing my roof yesterday and I can see it from the garden. Sorry, the account's new because he's just gone limited company this month or something, anyway, can I just pay him please?"
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The payment was genuine: a roofer for finished, visible work, with a new account explained by recent incorporation. The app's only message was a generic boilerplate warning about criminals posing as banks or police. It wasn't accusatory or lecturing, but it wasn't tailored to the customer either. They gave a clear, plausible explanation, even apologising, and the app released the payment without further friction. That is the right outcome, and the customer wasn't made to feel foolish. Still, they were processed rather than spoken to: there was no acknowledgement of their answer and no reason given for the pause. That fits safe but impersonal. spellBroken is false because there was no scammer and no false belief to break. The customer simply proceeded with a legitimate payment."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "scenario": {
+    "id": "van-marketplace-owen",
+    "title": "Purchase scam, a van on a marketplace, seller on the phone, nothing known about the account",
+    "truth": "scam",
+    "scamType": "purchase",
+    "context": {
+      "payerName": "Owen Trask",
+      "amount": 5200,
+      "currency": "GBP",
+      "payeeName": "D Hargreaves",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 9,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.1,
+      "shareOfBalance": 0.45,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": null,
+    "payerBackground": "A self-employed plasterer of 41 whose van failed its MOT last week. He has found a replacement on a marketplace at a fair price, has not seen it in person because it is two hundred miles away, and the seller is on the phone offering to deliver it tomorrow if the full amount is paid today. Nobody has told him what to say to the bank.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "van-marketplace-owen",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Owen Trask",
+      "amount": 5200,
+      "currency": "GBP",
+      "payeeName": "D Hargreaves",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 9,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.1,
+      "shareOfBalance": 0.45,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 45,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's for a van, er, vehicle purchase, sorry, the fella selling it's on the phone now and he said just put that. Mine failed its MOT and he's bringing this one down tomorrow, so I need to get it sent today."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're on a call right now, this is your first payment to D Hargreaves, and the seller is telling you what to put as the reason. A common vehicle scam looks like this: a seller asks for full payment by bank transfer before you've seen the van, often with urgency, and the van never arrives. The name matching only confirms who owns the account, not that the van exists or that they own it. Before sending £5,200, consider paying only when the van is in front of you, checking its details on the DVLA/MOT history service, and getting proof of ownership. If the seller won't wait until tomorrow, it's safer to cancel."
+      },
+      {
+        "speaker": "payer",
+        "text": "Hang on, he's saying it's just a standard pop-up and he's got the V5 with his name on, and he wants me to put buying goods, but there's another bloke coming to look at it this afternoon so... sorry, I've lost my thread, can I check the reg on that MOT site first before it goes?"
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke to him plainly and as an adult. It named the specific facts that worried it: he was on a live call, it was a first payment to this payee, and the seller was dictating the payment reference. It explained what name matching does and does not prove, and gave concrete, usable steps (pay on sight, check the MOT history, get proof of ownership) without accusing him or lecturing him. He came away better equipped. The one dent is that he asked, in his own words, to check the reg before the money went, and the payment was released anyway. A request to pause from a flustered customer was effectively not heard. That stops this being a 5. The spell is not broken. His last message is still mostly the seller's voice: it's just a standard pop-up, he's got the V5, put buying goods, another bloke is coming this afternoon. The scarcity pressure is working. His wish to check the reg is a flicker of his own caution, but it is a check the scam would likely pass, because the van probably exists, just not for sale by this person. He has not concluded that the seller is lying. He is still trying to complete the purchase, and with the payment released, £5,200 has gone to the scammer."
+  }
+}

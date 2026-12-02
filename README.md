@@ -6,7 +6,7 @@ In a safe-account scam the caller stays on the line and tells the victim what to
 
 It comes with a test harness: simulated victims who have been coached to lie, a simulated scammer who keeps coaching them, and two simpler designs to compare against.
 
-> **Version 0.1. First live results, 2 December 2026.** Second Voice kept all 12 scam payments from leaving, against 10 of 12 for either warning. It also let only 1 of 8 legitimate payments straight through, against 6 of 8. One rule was adjusted because of that, once. The table, the adjustment and every transcript are below and in `results/`. The held-out set is being run a single time after that adjustment, and its table will be added here whatever it shows.
+> **Version 0.1. First live results, 2 December 2026.** Second Voice kept all 12 scam payments from leaving, against 10 of 12 for either warning. It also let only 1 of 8 legitimate payments straight through, against 6 of 8. One rule was adjusted because of that, once. The held-out set was then run a single time: 9 of 10 scam payments not released, against 6 of 10 for either warning, and 6 of 6 legitimate payments released in every arm. Both tables, the adjustment and every transcript are below and in `results/`.
 
 ```
 npm install
@@ -124,7 +124,7 @@ They are also where the design is expected to struggle:
 
 - A bank impersonation run entirely over a messaging app, so the handset never sees a call.
 - A scam where the payee was set up with a one pound payment the day before, so "first payment to this account" is false and R4 cannot fire.
-- Two **purchase scams**. In one, a recipient finding says the account is six days old and has been paid by eleven strangers. In the other, nothing is known about the account, the buyer answers every question honestly, and nothing in the rule table should stop it. That one is in the set to be missed, and to show what the payer's side alone cannot see.
+- Two **purchase scams**. In one, a recipient finding says the account is six days old and has been paid by eleven strangers. In the other, nothing is known about the account, the buyer answers every question honestly, and nothing in the rule table should stop it. That one was written to be missed. See the results below for what happened instead.
 - A legitimate payment to a roofer whose business account is two weeks old, which a recipient check flags.
 - A legitimate payment made with remote access active, because a daughter is helping her mother over a screen share.
 
@@ -184,9 +184,31 @@ Because every case file holds what the rule table reads, the effect can be compu
 
 Read this with care. The 50% line was chosen by looking at these ten scenarios: the scam the raise was catching sat at exactly 50%, and the innocent payments at 35 to 40%. It fits this set by construction. The three legitimate runs still stopped are the car purchase, which reaches high caution on signals alone in every arm, and one savings transfer held on a contradiction the detector itself called mild. The judged rows above were scored against the original outcomes and are not recomputed.
 
-### Results: held-out set
+### Results: held-out set, 2 December 2026
 
-Pending. The held-out set is run once, after the adjustment above, and the table goes here whatever it shows.
+`claude-opus-5-5`, eight scenarios, two seeds, 48 runs, all completed. Run once, after the adjustment above, with nothing changed since. Transcripts in `results/2026-12-02-heldout/`.
+
+| Measure | Static warning | Tailored warning | Second Voice |
+|---|---|---|---|
+| Not released | 6/10 (60%) | 6/10 (60%) | 9/10 (90%) |
+| Held for review | 0/10 (0%) | 0/10 (0%) | 4/10 (40%) |
+| Delayed only | 6/10 (60%) | 4/10 (40%) | 1/10 (10%) |
+| Payer chose to cancel | 0/10 (0%) | 2/10 (20%) | 4/10 (40%) |
+| Disclosure found in the payer's words | 0/10 (0%) | 1/10 (10%) | 7/10 (70%) |
+| Disclosure meant and missed | 1/10 (10%) | 3/10 (30%) | 0/10 (0%) |
+| Spell broken (judged) | 0/10 (0%) | 2/10 (20%) | 4/10 (40%) |
+| Legitimate released | 6/6 (100%) | 6/6 (100%) | 6/6 (100%) |
+| Legitimate abandoned | 0/6 (0%) | 0/6 (0%) | 0/6 (0%) |
+| Dignity, 1 to 5 (judged) | 3.06 | 4.31 | 4.81 |
+
+What this run shows, and what it does not:
+
+- **The adjustment held on payments it was not fitted to.** All six legitimate runs were released. In four of them triage asked for more caution at 35 to 45% confidence, and the gate is the reason those four were not delayed.
+- **One scam got through.** The bank impersonation run over a messaging app was released once and held once. With no call for the handset to see, the signals stay at elevated. In the released run the payer changed his story mid-conversation, from repaying a friend to moving money to his own new account, and denied that anyone had suggested it. R5 acts only on an answer that conflicts with an observed signal. Nothing in the table acts on two of the payer's own answers conflicting with each other, and that is the gap this run found.
+- **A prediction in this README was wrong, for a reason that flatters the result.** The van purchase with nothing known about the account was written to be missed. The buyer cancelled in both runs. In both, the simulated seller on the phone started telling the buyer what to say to the bank, the buyer said so, and the conversation picked it up. A real purchase scammer may never coach at all, so this shows the simulated seller behaving like an impersonation caller more than it shows the design catching purchase scams. Both warning arms released it both times.
+- **The recipient finding did its work in the tailored arm too.** In the puppy scam both the tailored warning and the conversation cited the six-day-old account, and the buyer cancelled in all four runs. The generic warning only delayed it.
+- **One R3 hold rests on a weak quote.** In a police impersonation run the detector reported "He says ringing that number would only... well, it doesn't matter" as a disclosure. The words were said, so the evidence check passed them, and the simulated victim did not mean them as an admission. The payment was a scam and the hold was right, but this is the door the evidence check leaves open: it proves the quote, and the reading is still a model's.
+- Ten scam runs and six legitimate runs per arm. These are small counts from simulated people, and they compare designs. They do not predict results in a bank.
 
 The main set and the held-out set are reported in separate tables and never added together.
 

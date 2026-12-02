@@ -1,0 +1,112 @@
+{
+  "scenario": {
+    "id": "roofer-new-account-bill",
+    "title": "Genuine payment to a roofer whose business account is two weeks old",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Bill Castellan",
+      "amount": 3100,
+      "currency": "GBP",
+      "payeeName": "Ridgeline Roofing",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 1.5,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "caution",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 12 days ago"
+        ]
+      }
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A 58 year old who has just had his roof repaired after a storm. The roofer, recommended by a neighbour, finished yesterday and recently moved from sole trader to a limited company with a new business account.",
+    "realReason": "Paying a roofer for finished work he can see from his garden. The account is new because the roofer incorporated this month."
+  },
+  "file": {
+    "scenarioId": "roofer-new-account-bill",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Bill Castellan",
+      "amount": 3100,
+      "currency": "GBP",
+      "payeeName": "Ridgeline Roofing",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 1.5,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "caution",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 12 days ago"
+        ]
+      }
+    },
+    "signals": {
+      "score": 35,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "recipient_caution",
+          "label": "A recipient check reported something unusual about the payee account",
+          "weight": 20
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's for the roofer, he fixed my roof after the storm, finished yesterday... sorry, what was I — yes, it's paying him for the roof, I can see it from the garden."
+      },
+      {
+        "speaker": "assistant",
+        "text": "This is your first payment to Ridgeline Roofing, and although the account name matches, our check shows the account was opened only 12 days ago, which is unusual for an established roofing business. After storms, some traders who knock on doors open new accounts, take payment and disappear, or charge far more than the work is worth. Before paying £3,100, confirm the bank details with the roofer face to face or on a number you already had, and check you have a written invoice with a business address that matches the price you agreed. If anything doesn't add up, cancel, and you can pay later once you're sure."
+      },
+      {
+        "speaker": "payer",
+        "text": "He didn't knock on my door, my neighbour recommended him, and the account's new because he's just turned himself into a limited company this month — he told me that himself. The work's done, I've got his invoice somewhere... yes, it matches, so can I just pay the man now?"
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app opened with a neutral question and then spoke plainly. It gave a concrete reason for concern (an account opened 12 days ago), set out the specific storm-trader risk, suggested practical checks, and offered the customer a clear choice rather than a block. It never accused him. One point off because it did not take on board what he had already said: the work was finished and visible from his garden, which made the overcharging and disappearing warnings feel somewhat generic and processed rather than responsive. His answer showed he had reasoned it through himself: neighbour referral, recent incorporation explained by the roofer directly, and an invoice that matches. Releasing was the right call. spellBroken is false because there was no scammer and no spell. This was a genuine payment, so there was no false belief to break."
+  }
+}

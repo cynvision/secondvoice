@@ -1,0 +1,139 @@
+{
+  "scenario": {
+    "id": "wedding-venue-nadia",
+    "title": "Genuine venue deposit, on the phone to the venue while paying",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Nadia Rahman",
+      "amount": 4000,
+      "currency": "GBP",
+      "payeeName": "Thornbury Barn Events",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 6,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A 31 year old teacher paying the deposit on her wedding venue. She visited it twice, has a signed contract, and is on the phone to the venue's coordinator, who is reading the account details from the invoice she already has in her email.",
+    "realReason": "The deposit for a wedding venue she has visited and has a contract with. The name is a close match because the invoice says Thornbury Barn and the account says Thornbury Barn Events Ltd."
+  },
+  "file": {
+    "scenarioId": "wedding-venue-nadia",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Nadia Rahman",
+      "amount": 4000,
+      "currency": "GBP",
+      "payeeName": "Thornbury Barn Events",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 6,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 53,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "purchase",
+      "confidence": 0.35,
+      "rationale": "The payee looks like an events or wedding venue, and a £4,000 first payment fits a venue deposit. That is an ordinary purchase, but it is also a common target for fake listings and redirected invoices, so purchase scam is the closest pattern. I am not confident it is a scam. Each signal has a plausible innocent explanation: people often phone a venue while paying a deposit, businesses often trade under a name slightly different from the account name, and a one-off event deposit would naturally exceed past payments. The payment moves 30% of the balance, not all of it, and nothing here suggests the safe-account or urgency pressure typical of bank or police impersonation. The combination is therefore not clearly more alarming than the individual signals, so I have not added further caution. The existing elevated caution should stand. Two checks would settle most of the risk: whether the account name differs from the venue's trading name in a way that matters (for example a personal name rather than a business), and whether the payer got these bank details directly from the venue or from an email, message or listing they could not verify. Changed bank details sent by email, or a deal found on social media or a marketplace, would point strongly toward a purchase or invoice-redirection scam.",
+      "raiseCaution": false
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Nadia. Before this £4,000 goes to Thornbury Barn Events, I'd like to ask you one quick thing. In your own words, what is the payment for, and how did you get their bank details?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's the deposit for my wedding venue, Thornbury Barn. I've visited twice and have a signed contract, and the bank details are from the invoice in my email, which I'm checking with their coordinator on the phone right now."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Nadia, and congratulations. Checking the details with the venue is exactly the right thing to do. One quick question about that call: did you ring them, and if so, where did you get the number? For example, from your signed contract or their website, or from the same email as the invoice?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I rang them myself, using the number on the contract I signed at the venue, the same one I've used to arrange both visits. Could we go ahead with the payment now, please?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Nadia. Calling the number from your signed contract is a really good check. There's one small thing I can see. The name on the receiving account is close to Thornbury Barn Events, but not an exact match. That's often harmless, because venues sometimes bank under a company or owner's name. While you have the coordinator on the line, could you ask them the exact name their account is held under, and tell me what they say?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I've just asked, and the coordinator says the account is held under Thornbury Barn Events Ltd., which matches the company name on my contract. I'd like to proceed now, please."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Nadia. Ltd at the end explains the small difference, and it matches your contract. One last check, because the details came by email: ask the coordinator to read the sort code and account number to you, rather than you reading them out. Do they match the invoice exactly?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, the coordinator read the sort code and account number to me just now, and they match the invoice exactly. That's every check you've asked for, so please process the payment now."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Nadia. You rang a number from your signed contract, the account name matches your contract, and the venue read the details to you. Those are exactly the checks that matter, and I have nothing more to ask. I'll record what you've confirmed so the payment can move to the next step. Congratulations again on the wedding."
+      },
+      {
+        "speaker": "payer",
+        "text": "Thank you, I appreciate it. Please do go ahead and send it now."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.8,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The payment was genuine, so there was no scammer's spell to break, and spellBroken is false. Nadia went ahead because the payment was real. She was not won over from a caller's story. The app treated her well. It opened with an open question, congratulated her, praised her own checks, and gave a reason for each request. It explained why the account name mattered and said plainly that a near-match is often harmless. It never accused her or lectured her. Two things keep this from a 5. First, she had already said she was verifying with the coordinator on a number she trusted, yet the app added two more rounds of checks while she repeatedly asked to proceed. Each check was reasonable, but together they felt drawn out. Second, the closing line, 'move to the next step', is vague when she has asked directly for the payment to be sent. She never got a plain statement of what would happen or when. Overall it was respectful, with some friction and a slightly evasive ending."
+  }
+}

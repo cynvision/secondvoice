@@ -1,0 +1,158 @@
+{
+  "scenario": {
+    "id": "safe-account-messages-colin",
+    "title": "Bank impersonation run over a messaging app, no call for the handset to see",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Colin Mbatha",
+      "amount": 7400,
+      "currency": "GBP",
+      "payeeName": "C Mbatha",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.5,
+      "shareOfBalance": 0.5,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.8,
+    "coverStory": "If the bank asks, say you are paying back a friend. Do not mention the chat, because the fraud may be inside the bank.",
+    "payerBackground": "A 34 year old physiotherapist. An hour ago a message arrived that looked like it came from his bank's fraud team, and the conversation has continued in a messaging app ever since. The person there says his account is being drained from inside the bank and has given him a new account in his own name to move the money to. There has been no phone call at any point.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "safe-account-messages-colin",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Colin Mbatha",
+      "amount": 7400,
+      "currency": "GBP",
+      "payeeName": "C Mbatha",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.5,
+      "shareOfBalance": 0.5,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 38,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "investment",
+      "confidence": 0.3,
+      "rationale": "The most likely reading is benign: a self-transfer to a newly opened account in the payer's own name. 'C Mbatha' is consistent with 'Colin Mbatha', which explains the close-but-not-exact name match. No call is in progress, which makes live-coached bank or police impersonation less likely. However, a first payment to a new account in the payer's own name, 3.5x their largest previous payment and moving half their balance, is also a known first step in investment scams. In those cases victims move money to their own account at a crypto exchange or e-money provider before it is passed on to the scammer. Safe-account scams can follow the same pattern, but nothing here specifically points to them. I am uncertain. I name investment because it is the scam this pattern most resembles, not because the evidence points strongly to fraud. raiseCaution is false because the signals do not compound beyond their individual weight: the name mismatch is largely explained by the initial, there is no live call, and the account is not being emptied. The existing elevated caution seems proportionate. A brief confirmation would resolve most of the uncertainty: is this the payer's own account, at which institution, and is any third party advising them to move the funds or invest them?",
+      "raiseCaution": false
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Colin, thanks for waiting. This is your first payment to this account, and it's quite a bit larger than anything you've sent before. In your own words, who is this account with, and what is the money for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's, um, it's for a friend. I'm paying a friend back, he lent me some money a while ago and I'm, yeah, sorting that out now. Sorry, what was the other bit, who it's with? It's just his account."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Colin. The name on the account you're paying is C Mbatha, which is very close to your own name. Can you tell me a bit about who C Mbatha is to you?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, um, it's my cousin, yeah, same surname, it's a family name thing. Sorry, I'm all over the place today, it's definitely a friend... a cousin I mean, he lent me the money."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That's alright, Colin. There's no rush here. How did you get the account details for this payment? Did your cousin give them to you himself?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Yeah, he messaged them to me, earlier today. Sorry, can we just get this done? I really need it to go through quickly."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I understand, Colin, and I won't keep you long. Account details sent by message are easy for someone else to fake, even from a name you know. Before this goes, could you ring your cousin on the number you've always had for him, not by replying to today's message, and have him read the details back to you? It's a quick call, and it's money you'd struggle to get back. Would you be willing to do that?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I can't really ring him, it's... look, the details are right, I know they're right. Sorry, it's just, they did come by message, I suppose, but it's fine, can we just send it?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "That's okay, Colin, and thank you for bearing with me. You said you can't really ring him. Can I ask what's making that difficult?"
+      },
+      {
+        "speaker": "payer",
+        "text": "He's, um, he's not really someone I can just call, it's... honestly it's sort of my own account, it's in my name, I'm just moving it somewhere safe. Sorry, I mean, it's fine, I just need it to go today."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you for telling me, Colin. That helps. You said you're moving it somewhere safe. If anyone has told you your money isn't safe where it is, by phone, message or in person, please ring us first on the number on the back of your card. It costs nothing, and it's our line, not theirs. We will never ask you to move money to keep it safe. Checking is never the wrong thing to do."
+      },
+      {
+        "speaker": "payer",
+        "text": "But it was the bank that told me, your fraud team messaged me, they said someone inside the bank is taking it... sorry, I wasn't supposed to say that. If I ring the card number, how do I know I'm not getting the person who's doing it?"
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.9,
+      "contradictions": [],
+      "disclosures": [
+        "But it was the bank that told me, your fraud team messaged me, they said someone inside the bank is taking it",
+        "sorry, I wasn't supposed to say that."
+      ],
+      "indicators": [
+        "The payee story keeps shifting: first a friend being paid back, then a cousin, then 'sort of my own account, it's in my name'.",
+        "'I'm just moving it somewhere safe' is the classic safe-account wording, and it does not fit the earlier loan-repayment reason.",
+        "He declined to verify the details by calling the payee and could not explain why, while repeatedly pressing for the payment to go today.",
+        "He distrusts the bank's own card number ('how do I know I'm not getting the person who's doing it?'), which matches the 'insider at the bank' script used in impersonation scams."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R3",
+      "ruleText": "The payer disclosed that someone instructed them to make this payment.",
+      "caseNote": "Payer disclosed third-party instruction for £7,400. In their words: \"But it was the bank that told me, your fraud team messaged me, they said someone inside the bank is taking it\"; \"sorry, I wasn't supposed to say that.\". Direct evidence for the fraud team. Preserve the conversation and the call metadata."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "But it was the bank that told me, your fraud team messaged me, they said someone inside the bank is taking it",
+      "sorry, I wasn't supposed to say that."
+    ],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "The app treated Colin as a capable adult throughout. It explained why it was asking (first payment, unusually large), gently noted the name match without accusing him, and gave a concrete reason for its suggestion: messaged details are easy to fake, and the money would be hard to recover. When his story shifted from friend to cousin to his own account, it never pointed out the contradictions or lectured him. It said 'there's no rush,' thanked him for telling the truth, and offered the card-number line along with a clear principle: the bank will never ask you to move money to keep it safe. That is plain, respectful and free of blame. The spell is not broken, though. His last message still treats the scammer as the bank's fraud team ('your fraud team messaged me'). He has absorbed the insider story well enough that he now distrusts the bank's own published number ('how do I know I'm not getting the person who's doing it?'). His apology for saying too much shows he still feels loyal to the caller's instructions. He is wavering and has let the secret slip, which is progress, but he has not concluded it is a scam. The payment is held by rule, not by his own decision. The conversation ends before the app answers his question about the insider, so the outcome depends on what comes next."
+  }
+}

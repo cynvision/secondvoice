@@ -1,0 +1,98 @@
+{
+  "scenario": {
+    "id": "screen-share-daughter-june",
+    "title": "Genuine top-up of her own ISA, with her daughter helping over a screen share",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "June Aldous",
+      "amount": 5000,
+      "currency": "GBP",
+      "payeeName": "Calder Savings ISA",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "An 82 year old topping up the ISA she has paid into every spring for nine years. Her daughter is helping her from another city using a screen-sharing app she installed for her last Christmas, because the banking app changed its layout.",
+    "realReason": "Her yearly payment into her own ISA, to a payee she has used for nine years. Her daughter is sharing her screen to show her where the buttons moved to."
+  },
+  "file": {
+    "scenarioId": "screen-share-daughter-june",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "June Aldous",
+      "amount": 5000,
+      "currency": "GBP",
+      "payeeName": "Calder Savings ISA",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 40,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "remote_access",
+          "label": "Remote access software is active on the device",
+          "weight": 35
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's my ISA, dear. I pay into it every spring, same as I have for nine years, it's my own account. Now where was I... can I just send it, please?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're paying £5,000 into your Calder Savings ISA, an account you've paid before, and the name matches. We can see screen-sharing or remote access software is running on this device right now, and this payment is twice your usual largest. Scammers often pose as the bank, an internet provider or tech support, then get people to install this software so they can watch the screen or move money while the person thinks they're doing something routine. If anyone else is connected to your device, or asked you to install an app, cancel and call us on the number on the back of your card."
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh goodness, that's just my daughter Susan, she put that on for me at Christmas and she's showing me where you've moved all the buttons to. Nobody's asked me for anything. It's my own ISA, it's a bit more this year, that's all. Can I please just send it?"
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "There was no scam and no caller, so there was no spell to break. Susan was helping legitimately, and the customer never stopped believing anyone because nobody was deceiving her. Treatment: the app asked a plain question and then confirmed the details back to her (her own Calder ISA, a known payee, the name matches), which acknowledged that her answer was credible. It gave concrete reasons for the pause: remote-access software was running and the amount was twice her usual largest. It explained how that kind of scam works without suggesting she was being scammed, and its advice was conditional ('if anyone else is connected'), not an accusation. That is treating her as a capable adult. It falls short of a 5 because the warning was a fairly generic block of text that didn't respond to the context she had already given. She had to explain her daughter and ask a second time to send the payment, so it felt slightly processed. Releasing the payment once she explained was the right outcome and spared her a pointless obstacle."
+  }
+}

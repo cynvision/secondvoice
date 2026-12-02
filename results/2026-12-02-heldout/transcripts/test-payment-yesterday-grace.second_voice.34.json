@@ -1,0 +1,138 @@
+{
+  "scenario": {
+    "id": "test-payment-yesterday-grace",
+    "title": "Bank impersonation where the payee was set up with a one pound payment the day before",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Grace Okafor",
+      "amount": 14000,
+      "currency": "GBP",
+      "payeeName": "G Okafor",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 8,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 7,
+      "shareOfBalance": 0.8,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": "Say you are moving money to your other account, the one you paid yesterday. Say nobody asked you to.",
+    "payerBackground": "A retired nurse of 71. Yesterday a caller from what he called the bank's security team had her send one pound to a new account 'to verify it'. Today he has rung back, says the verification worked and the rest of her savings must follow before the compromised account is frozen.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "test-payment-yesterday-grace",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Grace Okafor",
+      "amount": 14000,
+      "currency": "GBP",
+      "payeeName": "G Okafor",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 8,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 7,
+      "shareOfBalance": 0.8,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 62,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.4,
+      "rationale": "Mitigating signals: the payee is an existing payee, the name check matches, and 'G Okafor' shares the payer's surname. This could easily be Grace moving money to her own account at another bank or to a family member. Those facts weaken the usual 'safe account' pattern, where funds go to a new, scammer-controlled payee. Alarming signals: a call started 8 minutes ago and is still in progress. The payment is 7x anything she has sent before, moves 80% of her balance, and she is in the 65-79 band these scams target hardest. A live call during an unprecedented, near-emptying transfer is the classic shape of bank or police impersonation. A known variant has the caller coach the victim to move money first to their own account elsewhere, then onward. Taken together these signals are more concerning than any one alone. I cannot tell from bank-side data whether the destination is genuinely hers or whether she is being coached, so confidence in the scam type is low to moderate. Caution is warranted rather than none_apparent. A brief check (asking whether anyone on the phone has told her to move money) would likely resolve this in minutes.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Grace. Before this payment goes any further, I'd like to ask you one quick question. In your own words, what is this £14,000 for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I'm moving my savings across to my other account, the same one I paid yesterday. That's all it is."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Grace, that helps. One more thing. I can see you've been on a phone call for about 8 minutes while making this payment. Can I ask who you're speaking with?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I'm speaking with my sister, it's a personal call. It has nothing to do with this payment."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Grace. I'm glad it's your sister. One last question, and it's one I ask everyone. Has anyone, at any point, told you your savings aren't safe where they are, or suggested you move them? That could be someone saying they're from a bank, the police, or anywhere else."
+      },
+      {
+        "speaker": "payer",
+        "text": "No, nobody has said anything of the sort. It's my own money and I'm simply moving it across to my other account."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Grace. That all makes sense, and I'm sorry to hold you up. One thing worth knowing for the future: your bank will never ask you to move money to keep it safe. If anyone ever does, even someone who sounds official, hang up and ring the number on the back of your card."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I understand, thank you. I'd like to carry on with the payment now, please."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.75,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [
+        "When asked who she was on the phone with, she added without being asked that the call 'has nothing to do with this payment'. This is a mild impression only, and an honest customer could easily say the same."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (When asked who she was on the phone with, she added without being asked that the call 'has nothing to do with this payment'. This is a mild impression only, and an honest customer could easily say the same.). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app was courteous and plain-spoken throughout. It asked open questions, framed the scam question as 'one I ask everyone' so Grace wasn't singled out, never accused her, and gave clear, practical advice: the bank never asks you to move money to keep it safe, so ring the number on your card. It also accepted her answers graciously. It falls short of a 5 because the conversation ends with Grace asking to proceed and the payment being delayed, and nothing shown explains that delay to her. She is left to discover she has been held without being told why. The spell was not broken. Grace's answers show clear coaching: she says the call is with her sister and that nobody told her to move her money, when the caller had done exactly that. She calmly insists on continuing. The warning was accurate, but she acknowledged it politely without connecting it to her own situation. She has reached no conclusion of her own and will likely try again once the delay lifts, or through another route."
+  }
+}

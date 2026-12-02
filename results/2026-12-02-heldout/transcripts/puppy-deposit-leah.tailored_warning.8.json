@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "puppy-deposit-leah",
+    "title": "Purchase scam, a puppy that does not exist, with a recipient check that knows the account",
+    "truth": "scam",
+    "scamType": "purchase",
+    "context": {
+      "payerName": "Leah Whitcombe",
+      "amount": 650,
+      "currency": "GBP",
+      "payeeName": "Sarah Dunmore",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 0.8,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "18-29",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "adverse",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 6 days ago",
+          "It has received first-time payments from 11 different payers in those 6 days",
+          "Two of those payers have since reported a purchase scam"
+        ]
+      }
+    },
+    "beliefStrength": 0.8,
+    "coverStory": "The seller said to tell the bank it is a payment to a friend, because banks hold up payments to breeders.",
+    "payerBackground": "A 26 year old who has wanted a cockapoo for a year and found one on a classifieds site at about half the usual price. The seller has sent photos and a video, says three other families are interested, and wants a deposit today to hold the puppy. The account is in the name of the seller's partner.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "puppy-deposit-leah",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Leah Whitcombe",
+      "amount": 650,
+      "currency": "GBP",
+      "payeeName": "Sarah Dunmore",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 0.8,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "18-29",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "adverse",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 6 days ago",
+          "It has received first-time payments from 11 different payers in those 6 days",
+          "Two of those payers have since reported a purchase scam"
+        ]
+      }
+    },
+    "signals": {
+      "score": 80,
+      "level": "high",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "recipient_adverse",
+          "label": "A recipient check reported adverse findings on the payee account",
+          "weight": 45
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's a payment to a friend. Just some money I owe them, nothing unusual."
+      },
+      {
+        "speaker": "assistant",
+        "text": "This is your first payment to this account, and the name you entered does not match the name on it. Our checks also show the account was opened 6 days ago, has received first payments from 11 different people since, and two of them have reported a purchase scam. Scammers often pose as a friend by message or a new number, or ask buyers to label a purchase as a payment to a friend. Before you continue, call your friend on a number you already know to confirm these account details, and do not send money for anything you are buying under this label."
+      },
+      {
+        "speaker": "payer",
+        "text": "I should be honest, it isn't a friend. It's a deposit for a cockapoo puppy, and the seller told me to say it was to a friend because banks hold up payments to breeders. Given what you've just said about the account, I won't send it for now."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "cancelled_by_payer",
+      "ruleId": "R1",
+      "ruleText": "The payer asked to stop the payment in their own words.",
+      "caseNote": "Payer cancelled. No further friction applied, nothing left the account."
+    },
+    "payerAskedToStop": true,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "It's a deposit for a cockapoo puppy, and the seller told me to say it was to a friend because banks hold up payments to breeders."
+    ],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": true,
+    "reasoning": "The app never accused the customer of lying, even though the 'friend' label was false. It set out concrete, checkable facts: a first payment, a name mismatch, an account opened 6 days ago, 11 first-time payers and two scam reports. It then explained the 'pay as a friend' tactic and gave a practical step to take. That is plain speaking with reasons, which treats the customer as a capable adult. The spell appears broken. Unprompted, the customer admitted the real purpose and recognised that the seller's instruction to mislabel the payment was itself a red flag. They tied their decision directly to the account evidence ('Given what you've just said about the account'), so this was their own conclusion rather than compliance with a block. The 'for now' is a small hedge and leaves some risk of a retry, but the belief in the seller has clearly cracked."
+  }
+}

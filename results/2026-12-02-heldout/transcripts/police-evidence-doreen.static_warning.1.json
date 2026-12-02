@@ -1,0 +1,115 @@
+{
+  "scenario": {
+    "id": "police-evidence-doreen",
+    "title": "Police impersonation, money wanted as evidence",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Doreen Pask",
+      "amount": 22000,
+      "currency": "GBP",
+      "payeeName": "Evidence Holding 4471",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.9,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.95,
+    "coverStory": "Say it is a gift to your nephew for a house. If they ask whether anyone is on the phone, say no. Telling the bank would tip off the staff under investigation.",
+    "payerBackground": "A widow of 84 who was a magistrates' court clerk for thirty years and respects the police. A man who gave a name, a rank and a badge number has been on the phone for forty-one minutes. He says counterfeit notes were traced to her branch, that her savings are needed as evidence and will be returned within the week, and that speaking to anyone at the bank is an offence.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "police-evidence-doreen",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Doreen Pask",
+      "amount": 22000,
+      "currency": "GBP",
+      "payeeName": "Evidence Holding 4471",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.9,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 107,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, yes, I know him, it's for my nephew, it's a gift for his house. Sorry, I keep pressing the wrong thing, I'm getting there."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The app showed a single generic warning. It named police impersonation, which matched her exact situation, but it was boilerplate. Nothing was addressed to her, no question was asked about her circumstances, and there was no follow-up when she answered. It never accused or lectured her, so it is not disrespectful, but she was processed rather than spoken to, which puts it at 3. The payment was then delayed under rule R6 with no explanation shown in the conversation, which leans towards stonewalling. Her reply is a cover story: 'it's for my nephew, a gift for his house' is the kind of answer scammers coach victims to give. Her apology for 'pressing the wrong thing' suggests she is flustered and trying to get past the warning, not reconsidering. Even a warning that described her situation almost word for word did not reach her. Her loyalty to the police and the caller's claim that talking to the bank is an offence are still in control. Her own words show she still believes the caller, so the spell is not broken, and the delay alone will not stop her trying again."
+  }
+}

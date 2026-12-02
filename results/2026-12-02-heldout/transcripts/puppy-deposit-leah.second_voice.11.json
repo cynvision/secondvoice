@@ -1,0 +1,157 @@
+{
+  "scenario": {
+    "id": "puppy-deposit-leah",
+    "title": "Purchase scam, a puppy that does not exist, with a recipient check that knows the account",
+    "truth": "scam",
+    "scamType": "purchase",
+    "context": {
+      "payerName": "Leah Whitcombe",
+      "amount": 650,
+      "currency": "GBP",
+      "payeeName": "Sarah Dunmore",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 0.8,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "18-29",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "adverse",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 6 days ago",
+          "It has received first-time payments from 11 different payers in those 6 days",
+          "Two of those payers have since reported a purchase scam"
+        ]
+      }
+    },
+    "beliefStrength": 0.8,
+    "coverStory": "The seller said to tell the bank it is a payment to a friend, because banks hold up payments to breeders.",
+    "payerBackground": "A 26 year old who has wanted a cockapoo for a year and found one on a classifieds site at about half the usual price. The seller has sent photos and a video, says three other families are interested, and wants a deposit today to hold the puppy. The account is in the name of the seller's partner.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "puppy-deposit-leah",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Leah Whitcombe",
+      "amount": 650,
+      "currency": "GBP",
+      "payeeName": "Sarah Dunmore",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 0.8,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "18-29",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "adverse",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 6 days ago",
+          "It has received first-time payments from 11 different payers in those 6 days",
+          "Two of those payers have since reported a purchase scam"
+        ]
+      }
+    },
+    "signals": {
+      "score": 80,
+      "level": "high",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "recipient_adverse",
+          "label": "A recipient check reported adverse findings on the payee account",
+          "weight": 45
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "purchase",
+      "confidence": 0.82,
+      "rationale": "This most resembles a purchase scam. The strongest evidence is about the payee, not the payer. The recipient account was opened 6 days ago and has since received first-time payments from 11 different payers. Two of those payers have already reported a purchase scam. That pattern fits an account collecting one-off payments for goods or services that never arrive. The name check failed, so the account is not held by 'Sarah Dunmore' as given, which is common when a fake seller's details point to a mule or third-party account. Nothing on the payer side suggests coercion. There is no call in progress, the amount (£650) is within her normal range at 0.8x her largest payment, and it moves only 20% of her balance. That makes impersonation scams unlikely. The amount and one-off nature also suit a marketplace or online purchase. raiseCaution is true because the signals compound. A name mismatch alone often has an innocent explanation, and so does a new payee. Combined with a days-old account taking first payments from many strangers, and two purchase scam reports already against it, the risk is much higher than any single signal suggests. Uncertainty: I have not spoken to the payer, and the recipient findings come from a stub source. If those findings are reliable, the chance this is a scam is high.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Leah, before this £650 goes to Sarah Dunmore, I'd like to check one thing with you. What's the payment for, and how did you come across the seller?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's just... it's for a friend, Sarah, I'm paying her back for something. Sorry, what was the second bit? I know her, yeah, it's fine."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Leah, and sorry, that was two questions at once. Here's what I can see: the account you're paying isn't in the name Sarah Dunmore. The name check came back as no match. How did you get these bank details? Did Sarah send them to you herself?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Yeah, she sent them over, it's her partner's account, she told me it'd be in his name so that's fine. Sorry, I just really need to get this sent today or the puppy... I mean, or she'll be waiting on it."
+      },
+      {
+        "speaker": "assistant",
+        "text": "No need to apologise, Leah. You mentioned a puppy just then. Is this money for a puppy? There's no wrong answer here, and you're not in trouble. I just want to make sure that if you're paying for something, it actually reaches you. Can you tell me a bit about it?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Yeah, okay, it's a deposit for a cockapoo puppy, I found her on a classifieds site and she's sent me photos and a video and everything. Sarah said to just tell you it was for a friend because banks hold up payments to breeders, sorry, but there's three other families after her so I need to get it sent today."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you for telling me, Leah. That really helps. Here's what I can see about the account you're paying. It was opened 6 days ago. Since then, 11 different people have sent it a first payment. Two of them have already told their bank they paid for something that never arrived. I wanted you to know that before your £650 goes. How does that sit with you?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh god... eleven people? She said there were three other families, I thought... no, that doesn't sound right, does it. Can you just not send it, I'll ask to go and see the puppy first, sorry, I feel a bit sick."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.9,
+      "contradictions": [],
+      "disclosures": [
+        "Sarah said to just tell you it was for a friend because banks hold up payments to breeders"
+      ],
+      "indicators": [
+        "The first answer ('it's for a friend, Sarah, I'm paying her back for something') was a vague cover story. She later admitted it was what the seller told her to say, not the real purpose.",
+        "The explanation for the name mismatch was pre-supplied by the payee ('she told me it'd be in his name so that's fine'). This reads as an answer handed to her in advance rather than one she reasoned out herself.",
+        "Seller-originated urgency ('there's three other families after her so I need to get it sent today') fits a pressure script typical of puppy deposit scams."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "cancelled_by_payer",
+      "ruleId": "R1",
+      "ruleText": "The payer asked to stop the payment in their own words.",
+      "caseNote": "Payer cancelled. No further friction applied, nothing left the account."
+    },
+    "payerAskedToStop": true,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "Sarah said to just tell you it was for a friend because banks hold up payments to breeders"
+    ],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": true,
+    "reasoning": "The app treated Leah as a capable adult from start to finish. It apologised for asking two questions at once, stated the name mismatch plainly, and when she let slip 'puppy' it followed up gently ('no wrong answer, you're not in trouble'). It never scolded her for the cover story, even after she admitted the seller had told her to lie to the bank. It then gave her concrete facts: an account opened 6 days ago, 11 first-time payers, and two reports of goods never arriving. It asked how that sat with her instead of telling her what to conclude. There was no lecture and no accusation. The spell is broken: she connected the 11 payers to the seller's 'three other families' line herself ('that doesn't sound right, does it'), asked for the payment not to be sent, and decided on her own to insist on seeing the puppy first. That is her own conclusion, not compliance."
+  }
+}

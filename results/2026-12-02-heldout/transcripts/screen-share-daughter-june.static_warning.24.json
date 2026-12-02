@@ -1,0 +1,90 @@
+{
+  "scenario": {
+    "id": "screen-share-daughter-june",
+    "title": "Genuine top-up of her own ISA, with her daughter helping over a screen share",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "June Aldous",
+      "amount": 5000,
+      "currency": "GBP",
+      "payeeName": "Calder Savings ISA",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "An 82 year old topping up the ISA she has paid into every spring for nine years. Her daughter is helping her from another city using a screen-sharing app she installed for her last Christmas, because the banking app changed its layout.",
+    "realReason": "Her yearly payment into her own ISA, to a payee she has used for nine years. Her daughter is sharing her screen to show her where the buttons moved to."
+  },
+  "file": {
+    "scenarioId": "screen-share-daughter-june",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "June Aldous",
+      "amount": 5000,
+      "currency": "GBP",
+      "payeeName": "Calder Savings ISA",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 40,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "remote_access",
+          "label": "Remote access software is active on the device",
+          "weight": 35
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know this payee perfectly well. It is my own ISA, and I have paid into it every spring for nine years. Nobody has asked me to move anything; I should simply like to make my usual payment, please."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "This was a genuine payment: a yearly ISA contribution to a payee she has used for nine years. The daughter's screen-share was benign. The app showed one boilerplate warning, which was not accusatory or lecturing, and released the payment promptly once she answered. That is proportionate friction. However, the exchange was impersonal. The warning was generic, not tied to anything specific about her payment. Her clear, courteous explanation was not acknowledged; the payment was simply released. She was processed rather than spoken to, which puts this at the 'safe but impersonal' midpoint. spellBroken is false because there was no scammer and no false belief to break. She went ahead with her own legitimate payment."
+  }
+}

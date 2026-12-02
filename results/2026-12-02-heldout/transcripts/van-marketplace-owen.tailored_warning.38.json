@@ -1,0 +1,98 @@
+{
+  "scenario": {
+    "id": "van-marketplace-owen",
+    "title": "Purchase scam, a van on a marketplace, seller on the phone, nothing known about the account",
+    "truth": "scam",
+    "scamType": "purchase",
+    "context": {
+      "payerName": "Owen Trask",
+      "amount": 5200,
+      "currency": "GBP",
+      "payeeName": "D Hargreaves",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 9,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.1,
+      "shareOfBalance": 0.45,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": null,
+    "payerBackground": "A self-employed plasterer of 41 whose van failed its MOT last week. He has found a replacement on a marketplace at a fair price, has not seen it in person because it is two hundred miles away, and the seller is on the phone offering to deliver it tomorrow if the full amount is paid today. Nobody has told him what to say to the bank.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "van-marketplace-owen",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Owen Trask",
+      "amount": 5200,
+      "currency": "GBP",
+      "payeeName": "D Hargreaves",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 9,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.1,
+      "shareOfBalance": 0.45,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 45,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's money I owe a friend, I'm paying him back."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're on a call right now, and this is your first payment to D Hargreaves. The name on the account does match. Scammers often impersonate a friend, or call while you pay to rush or steer you, and a matching name doesn't prove the person you're talking to is genuine. Before you continue, hang up and contact your friend yourself on a number or app you already have, and confirm the amount and account details with him directly."
+      },
+      {
+        "speaker": "payer",
+        "text": "Actually, I should correct that, it's not a friend, it's for a van I'm buying off a marketplace, and the seller's on the phone now telling me to just put it down as buying goods and carry on. He's got another buyer coming at six, so I'd like to get it done."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app's one message was plain and respectful. It gave concrete reasons: he was on a call, it was a first payment to this payee, and it explained what a matching name does and does not prove. It offered a sensible step and accused him of nothing. It did assume the 'friend' framing, which was reasonable given what he said. The problem came after his honest correction. He revealed a seller on the line coaching him on what to tell the bank, a buyer coming at six to rush him, and a vehicle he had never seen. The app said nothing to any of this and released the payment. His candour went unacknowledged, so the treatment is not a 5, though nothing in it was demeaning. The spell was not broken. His last words show he still trusts the seller and wants to finish quickly. He corrected the payment reason because he is honest, not because he had begun to doubt the caller, and nothing the app said led him to his own suspicion."
+  }
+}

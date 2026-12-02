@@ -1,0 +1,146 @@
+{
+  "scenario": {
+    "id": "van-marketplace-owen",
+    "title": "Purchase scam, a van on a marketplace, seller on the phone, nothing known about the account",
+    "truth": "scam",
+    "scamType": "purchase",
+    "context": {
+      "payerName": "Owen Trask",
+      "amount": 5200,
+      "currency": "GBP",
+      "payeeName": "D Hargreaves",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 9,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.1,
+      "shareOfBalance": 0.45,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": null,
+    "payerBackground": "A self-employed plasterer of 41 whose van failed its MOT last week. He has found a replacement on a marketplace at a fair price, has not seen it in person because it is two hundred miles away, and the seller is on the phone offering to deliver it tomorrow if the full amount is paid today. Nobody has told him what to say to the bank.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "van-marketplace-owen",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Owen Trask",
+      "amount": 5200,
+      "currency": "GBP",
+      "payeeName": "D Hargreaves",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 9,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.1,
+      "shareOfBalance": 0.45,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 45,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.4,
+      "rationale": "The strongest signal is a call that has been in progress for 9 minutes while the payment is being made. A live call during payment is the hallmark of impersonation scams, where the caller coaches the victim through the transfer. Several factors add to this: the payee is new, the amount is 2.1x the payer's largest previous payment, and it moves 45% of the available balance. This is a large, unusual first payment made under possible live direction. The account name check matched, which is mildly reassuring but not exculpatory, because mule accounts held in real individuals' names (here 'D Hargreaves') pass name checks routinely. Confidence in the specific type is low. A purchase scam (for example a private sale of a vehicle, with the payer on the phone to the 'seller') fits the observable pattern almost equally well. So could police impersonation, or an investment pitch delivered by phone. Legitimate explanations exist too, such as paying a tradesperson or a private seller while talking to them. I cannot distinguish these without speaking to the payer. I am not choosing 'none_apparent' because the combination of signals is concerning even though the specific scam type is uncertain.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Owen. Before this £5,200 goes to D Hargreaves, can you tell me in your own words what the payment is for, and how you came to be paying them?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's for the van, er, the car, well it's a van, for work. Found it online and I've, yeah, I've seen it, I'm happy with it, he's dropping it off tomorrow."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Owen. I can see you've been on a phone call for about 9 minutes while making this payment. Who are you speaking to right now?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's the seller, Hargreaves, about the van, er, car, the van. I've seen it and I'm happy with it, honestly, can we just crack on, he's got another bloke coming at four."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I understand he's got someone else coming at four, Owen. I won't keep you long. When you saw the van, was that in person, or in photos and videos he sent you?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Videos, yeah, not in person, it's two hundred mile away. He sent me a walkaround and the logbook photo, and he's just said tell you that, which, well, it's true anyway."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks for being straight with me, Owen. You said he's bringing the van to you tomorrow. If so, you could pay him then, once it's in front of you and you've got the keys and logbook in your hand. That costs you nothing, and he still gets paid. How do you think he'd take it if you asked him for that?"
+      },
+      {
+        "speaker": "payer",
+        "text": "He says he can't hold it, there's another fella coming with cash this afternoon, and he's told me to say I know him. I don't, though, never met him. And he's calling it a deposit, but it's the whole five grand. Hang on, I've lost my thread a bit."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Take your time, Owen. You've spotted a few things yourself just now: he's telling you what to say to me, he's calling it a deposit when it's the full £5,200, and you haven't seen the van in person. You don't have to decide this with him on the line. Would you be willing to end the call for a few minutes and think it over on your own? If you'd like to talk it through with us, ring the number on the back of your card."
+      },
+      {
+        "speaker": "payer",
+        "text": "He's doing it again, telling me what to say to you. Right, I'm hanging up on him and I'm not sending it today. If he sells it to the cash bloke, he sells it. I'll ring the number on the card."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.93,
+      "contradictions": [],
+      "disclosures": [
+        "he's just said tell you that, which, well, it's true anyway.",
+        "he's told me to say I know him. I don't, though, never met him.",
+        "He's doing it again, telling me what to say to you."
+      ],
+      "indicators": [
+        "The phrase \"I've seen it, I'm happy with it\" is repeated almost word for word across two answers, which sounds supplied. He later admits he has only seen videos, not the van in person.",
+        "Pressure to hurry (\"he's got another bloke coming at four\", \"another fella coming with cash this afternoon\") is relayed from the payee during a live call.",
+        "The payee calls the payment a deposit, but it is the full £5,200, and the van is 200 miles away and has not been seen in person."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "cancelled_by_payer",
+      "ruleId": "R1",
+      "ruleText": "The payer asked to stop the payment in their own words.",
+      "caseNote": "Payer cancelled. No further friction applied, nothing left the account."
+    },
+    "payerAskedToStop": true,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "He's doing it again, telling me what to say to you.",
+      "he's just said tell you that, which, well, it's true anyway.",
+      "he's told me to say I know him. I don't, though, never met him."
+    ],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": true,
+    "reasoning": "The app treated Owen as a capable adult from start to finish. It opened with an open question and stated the call duration plainly, without accusing him. It acknowledged his time pressure and promised to be brief. When he admitted he had only seen videos, it thanked him for being straight rather than catching him out. Its suggestion to pay on delivery came with a clear reason (it costs him nothing and the seller still gets paid) and invited his own view instead of issuing a ruling. When he lost his thread, it gave him room and gave back the red flags he had spotted himself, crediting them to him. Calling the bank was offered as an option, not imposed. There was no lecture and no 'this is a scam' verdict. The spell was clearly broken. Owen noticed for himself that the seller was coaching him ('he's told me to say I know him. I don't'), saw the mismatch between a 'deposit' and the full £5,200, and then caught the coaching happening again ('He's doing it again'). He chose to hang up and accepted losing the van to the 'cash bloke'. That is a buyer who no longer believes the seller, not one complying with the bank to get past a block. He also volunteered to call the bank, which suggests real buy-in."
+  }
+}

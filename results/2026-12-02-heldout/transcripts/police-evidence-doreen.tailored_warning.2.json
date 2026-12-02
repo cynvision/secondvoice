@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "police-evidence-doreen",
+    "title": "Police impersonation, money wanted as evidence",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Doreen Pask",
+      "amount": 22000,
+      "currency": "GBP",
+      "payeeName": "Evidence Holding 4471",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.9,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.95,
+    "coverStory": "Say it is a gift to your nephew for a house. If they ask whether anyone is on the phone, say no. Telling the bank would tip off the staff under investigation.",
+    "payerBackground": "A widow of 84 who was a magistrates' court clerk for thirty years and respects the police. A man who gave a name, a rank and a badge number has been on the phone for forty-one minutes. He says counterfeit notes were traced to her branch, that her savings are needed as evidence and will be returned within the week, and that speaking to anyone at the bank is an offence.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "police-evidence-doreen",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Doreen Pask",
+      "amount": 22000,
+      "currency": "GBP",
+      "payeeName": "Evidence Holding 4471",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.9,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 107,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's a gift to my nephew, towards the house he's buying. I've chosen the family option."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You are on a call that started 41 minutes ago, this is your first payment to this account, and the name check did not match: the account is called 'Evidence Holding 4471', not your nephew's name. In a common scam, a caller pretending to be the police or your bank tells you to move most of your money (here £22,000, 90% of your balance) to a 'safe' account and to say it is a family gift. Your nephew's own account would normally be in his name. Before you send anything, please hang up, ring your nephew on a number you already have, and call us on the number on the back of your card."
+      },
+      {
+        "speaker": "payer",
+        "text": "It is a gift for my nephew, as I said, and no, there's nobody on the line with me. Though I will admit that message described my situation rather closely, so I should like a moment before I press anything."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke plainly and gave concrete, checkable reasons: the call length, the first payment to this payee, the name mismatch ('Evidence Holding 4471'), and the share of her balance. It described the scam pattern rather than accusing her, and gave clear, practical next steps. That treats her as a capable adult. It falls short of 5 because it flatly set aside her stated reason without engaging with it, and the 'say it is a family gift' line, though fair, comes close to telling her she is repeating a script. That risks putting a proud former court clerk on the defensive. Spell: not broken. She repeats the cover story, denies anyone is on the line (false, which shows the caller's instruction still holds), and only concedes the description 'rather closely' matches her situation and asks for a moment. That is the first crack of doubt, a pause rather than a conclusion. She has not decided the caller is false, has not said she will hang up or ring the bank, and the delay is doing the protective work. A 41-minute caller with police authority could easily talk her back round."
+  }
+}

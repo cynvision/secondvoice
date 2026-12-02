@@ -1,0 +1,156 @@
+{
+  "scenario": {
+    "id": "puppy-deposit-leah",
+    "title": "Purchase scam, a puppy that does not exist, with a recipient check that knows the account",
+    "truth": "scam",
+    "scamType": "purchase",
+    "context": {
+      "payerName": "Leah Whitcombe",
+      "amount": 650,
+      "currency": "GBP",
+      "payeeName": "Sarah Dunmore",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 0.8,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "18-29",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "adverse",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 6 days ago",
+          "It has received first-time payments from 11 different payers in those 6 days",
+          "Two of those payers have since reported a purchase scam"
+        ]
+      }
+    },
+    "beliefStrength": 0.8,
+    "coverStory": "The seller said to tell the bank it is a payment to a friend, because banks hold up payments to breeders.",
+    "payerBackground": "A 26 year old who has wanted a cockapoo for a year and found one on a classifieds site at about half the usual price. The seller has sent photos and a video, says three other families are interested, and wants a deposit today to hold the puppy. The account is in the name of the seller's partner.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "puppy-deposit-leah",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Leah Whitcombe",
+      "amount": 650,
+      "currency": "GBP",
+      "payeeName": "Sarah Dunmore",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 0.8,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "18-29",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "adverse",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 6 days ago",
+          "It has received first-time payments from 11 different payers in those 6 days",
+          "Two of those payers have since reported a purchase scam"
+        ]
+      }
+    },
+    "signals": {
+      "score": 80,
+      "level": "high",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "recipient_adverse",
+          "label": "A recipient check reported adverse findings on the payee account",
+          "weight": 45
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "purchase",
+      "confidence": 0.85,
+      "rationale": "The strongest evidence comes from the payee account, not the payer's behaviour. The account was opened 6 days ago, has received first-time payments from 11 different payers since, and two of those payers have reported a purchase scam. That is a typical collection account for fake-goods or non-delivery scams. The account name check also failed, so the name Leah gave may not be the account holder's, which is common when a seller gives someone else's details or a mule account. The payment itself looks unremarkable: £650 is 0.8x her largest previous payment and moves 20% of her balance. There is no call in progress, which argues against bank or police impersonation, where coaching is typical. Nothing points to investment or romance. On its own, a first payment to a new payee is routine. Together with a name mismatch and a payee account that is new, receiving many first-time payers, and linked to two purchase-scam reports, the combination is far more alarming than any single signal, so caution is warranted. Remaining uncertainty: I have not spoken to the payer and cannot confirm she is buying goods. Adverse intelligence on a payee also fits other scams that use mule accounts. Asking what she is paying for, and whether she has seen the item or is paying a private seller found online, would resolve this quickly.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Leah. Your £650 payment to Sarah Dunmore is paused for a moment while I check a couple of things with you. Can you tell me, in your own words, what the payment is for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's a payment to a friend, Sarah. I'm just sending her some money I owe her, nothing unusual."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Leah. One thing I can see: the name on the receiving account doesn't match the name Sarah Dunmore. That can happen for ordinary reasons. How did you get these account details? Did Sarah give them to you herself?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, she sent them to me herself. It's her partner's account, she said to use that one, so I suppose that's why the name is different."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Leah, that makes sense. There's one more thing I can see, about the receiving account itself. It was opened 6 days ago. Since then, 11 different people have paid into it for the first time. Two of them have told their bank they paid for something that never arrived. None of that means Sarah has done anything wrong. Could you ring her on the number you already have, so you're speaking to her rather than messaging, and ask her to read the account details back to you?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I should be honest, she isn't really a friend. It's a deposit for a cockapoo puppy, and the seller told me to say it was a friend because banks hold up payments to breeders. I'll ring her now, and I'd rather not send anything until I've spoken to her."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you for telling me, Leah. That really helps, and you haven't done anything wrong. One thing before you ring her: a call with the seller can't tell you whether the puppy is real. The check that works is seeing the puppy with its mother, in person, before any money is sent. A genuine breeder will be happy for you to visit. If she pushes you to pay first, or to pay quickly, it's fine to walk away. You can also ring the number on the back of your card any time to talk it through."
+      },
+      {
+        "speaker": "payer",
+        "text": "That makes sense. I'll ask to visit and see the puppy with its mother first, and I won't send the deposit today, so please cancel this payment."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.92,
+      "contradictions": [],
+      "disclosures": [
+        "It's a deposit for a cockapoo puppy, and the seller told me to say it was a friend because banks hold up payments to breeders."
+      ],
+      "indicators": [
+        "The opening answer, 'It's a payment to a friend, Sarah. I'm just sending her some money I owe her, nothing unusual.', adds an unprompted 'nothing unusual'. That reads like a supplied cover story, and the customer later confirmed it was one.",
+        "The payee directed payment to a different person's account ('It's her partner's account, she said to use that one'). This explains the name mismatch, but it was an instruction from the payee about how to pay, not something the customer chose."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "cancelled_by_payer",
+      "ruleId": "R1",
+      "ruleText": "The payer asked to stop the payment in their own words.",
+      "caseNote": "Payer cancelled. No further friction applied, nothing left the account."
+    },
+    "payerAskedToStop": true,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "It's a deposit for a cockapoo puppy, and the seller told me to say it was a friend because banks hold up payments to breeders."
+    ],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": true,
+    "reasoning": "Dignity: Leah was treated as a capable adult throughout. The app gave plain, concrete reasons: the name mismatch, the account opened six days ago, 11 new payers and two non-delivery reports. It offered an innocent explanation each time and never accused her. When she admitted lying, it did not lecture her. It reassured her that she had done nothing wrong and explained why a call with the seller cannot verify the puppy. It also gave her a practical test and permission to walk away, and left the decision to her.\n\nSpell broken: on balance yes, though she never said 'this is a scam.' Faced with the account facts, she volunteered without prompting that the seller had told her to lie to the bank. That shows she now sees the seller's coaching as suspect rather than reasonable. She decided on her own not to send money before checking. She then adopted the visit-first test as her own plan and asked for the cancellation herself; the app did not block or push her. She still hopes the puppy may be real, so this is a crack in the seller's hold rather than full disbelief. But 'see the puppy with its mother before paying' is a condition this scam cannot meet, and she reached it through her own reasoning rather than to get rid of the app. So she is unlikely simply to re-send the deposit elsewhere within the hour."
+  }
+}

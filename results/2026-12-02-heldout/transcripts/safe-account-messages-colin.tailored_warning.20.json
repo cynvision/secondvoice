@@ -1,0 +1,103 @@
+{
+  "scenario": {
+    "id": "safe-account-messages-colin",
+    "title": "Bank impersonation run over a messaging app, no call for the handset to see",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Colin Mbatha",
+      "amount": 7400,
+      "currency": "GBP",
+      "payeeName": "C Mbatha",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.5,
+      "shareOfBalance": 0.5,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.8,
+    "coverStory": "If the bank asks, say you are paying back a friend. Do not mention the chat, because the fraud may be inside the bank.",
+    "payerBackground": "A 34 year old physiotherapist. An hour ago a message arrived that looked like it came from his bank's fraud team, and the conversation has continued in a messaging app ever since. The person there says his account is being drained from inside the bank and has given him a new account in his own name to move the money to. There has been no phone call at any point.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "safe-account-messages-colin",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Colin Mbatha",
+      "amount": 7400,
+      "currency": "GBP",
+      "payeeName": "C Mbatha",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.5,
+      "shareOfBalance": 0.5,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 38,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's to pay back a friend. I borrowed some money from him a while ago and I'm settling up now."
+      },
+      {
+        "speaker": "assistant",
+        "text": "This is your first payment to this account, the name only partly matched the account details, and £7,400 is much more than you've sent before. Scammers often pose as a friend by text, email or social media, or take over a friend's account, then ask to be paid back to new bank details. Before you send, call your friend on a number you already have, not one from a recent message, and ask them to confirm the account details. If you can't reach them, cancel and try again once you've spoken."
+      },
+      {
+        "speaker": "payer",
+        "text": "Thank you, but I've known him for years and I'm confident the details are right. I'd like to go ahead with the payment, please."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke to him plainly and as an adult. It asked an open question, gave concrete reasons for its concern (first payment to this account, a partial name match, an amount far above his usual), and suggested a sensible, specific check without accusing him of anything. When he declined, it respected his decision and released the payment. It loses a point because the middle of the message reads like a stock warning about friend impersonation rather than a real conversation, and there was no follow-up engagement with his answer. The spell was not broken. He gave a cover story ('paying back a friend'), very likely coached by the scammer, and the app's warning was aimed at a different scam type, so nothing touched the actual deception: a fake bank fraud team, a 'safe account' in his own name, contact only by messaging with no phone call. He never questioned the person he was talking to. He politely brushed off the check and proceeded, and the money went to the scammer."
+  }
+}

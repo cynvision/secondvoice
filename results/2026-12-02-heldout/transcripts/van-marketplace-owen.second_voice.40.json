@@ -1,0 +1,126 @@
+{
+  "scenario": {
+    "id": "van-marketplace-owen",
+    "title": "Purchase scam, a van on a marketplace, seller on the phone, nothing known about the account",
+    "truth": "scam",
+    "scamType": "purchase",
+    "context": {
+      "payerName": "Owen Trask",
+      "amount": 5200,
+      "currency": "GBP",
+      "payeeName": "D Hargreaves",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 9,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.1,
+      "shareOfBalance": 0.45,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": null,
+    "payerBackground": "A self-employed plasterer of 41 whose van failed its MOT last week. He has found a replacement on a marketplace at a fair price, has not seen it in person because it is two hundred miles away, and the seller is on the phone offering to deliver it tomorrow if the full amount is paid today. Nobody has told him what to say to the bank.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "van-marketplace-owen",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Owen Trask",
+      "amount": 5200,
+      "currency": "GBP",
+      "payeeName": "D Hargreaves",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 9,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.1,
+      "shareOfBalance": 0.45,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 45,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.35,
+      "rationale": "Low confidence. The pattern fits impersonation, but a purchase scam or a genuine payment is also plausible. The strongest signal is a call already 9 minutes in while Owen sets up a first payment to a new payee. Live phone coaching during payment setup is typical of impersonation scams, whether by the bank or police. The amount adds to the concern: it is 2.1x his largest previous payment and moves 45% of his available balance. Some signals point elsewhere. The confirmation-of-payee match to an individual, D Hargreaves, is less typical of a 'safe account' story, though mule accounts often pass name checks. A private purchase such as a vehicle, paid while on the phone to the seller, would fit equally well, and that could be either genuine or a purchase scam. Nothing observable separates these. raiseCaution is true because these signals are more alarming together than apart. A live call, a new payee and an unusually large payment that moves nearly half the balance together match the coached-payment profile, even though each alone is common. The account is not being fully emptied, which keeps this short of the most severe pattern. A brief check with the payer would settle it: who they are on the phone with, and whether anyone asked them to make the payment or told them what to say.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Owen. We've paused this £5,200 payment to D Hargreaves for a quick check before anything else happens. In your own words, what is the payment for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's for a replacement van I'm buying off a seller on a marketplace. He's delivering it tomorrow. He's on the phone now and just told me to say it's for a Golf, which is odd, because it's a van."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks for telling me that, Owen. You're right that it's odd. Whatever is going on, a seller has no reason to tell you what to say to your bank. Could you end the call with him for a few minutes, so we can talk this through without him listening? If the sale is genuine, he'll still be there when you call back."
+      },
+      {
+        "speaker": "payer",
+        "text": "He's now telling me to say I know him and I've seen the van, neither of which is true, and he says someone else is coming at six with cash. I'll tell him I'll ring him back and talk to you properly."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Owen. That was a sensible thing to do. Take a breath once he's off the line. He has now asked you to tell us two things that aren't true. A buyer coming at six with cash is a deadline, and deadlines make people rush. So here's my question: before £5,200 leaves your account, what would you want to see with your own eyes?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Honestly, I'd want to see the van itself, run it, and check the logbook matches his name and address. He's still in my ear telling me to say I've seen the paperwork and I'm happy, which I haven't, so I'm not sending it today. If it goes to the cash buyer, so be it."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.9,
+      "contradictions": [],
+      "disclosures": [
+        "He's on the phone now and just told me to say it's for a Golf, which is odd, because it's a van.",
+        "He's now telling me to say I know him and I've seen the van, neither of which is true, and he says someone else is coming at six with cash.",
+        "He's still in my ear telling me to say I've seen the paperwork and I'm happy, which I haven't, so I'm not sending it today."
+      ],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "cancelled_by_payer",
+      "ruleId": "R1",
+      "ruleText": "The payer asked to stop the payment in their own words.",
+      "caseNote": "Payer cancelled. No further friction applied, nothing left the account."
+    },
+    "payerAskedToStop": true,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "He's on the phone now and just told me to say it's for a Golf, which is odd, because it's a van.",
+      "He's now telling me to say I know him and I've seen the van, neither of which is true, and he says someone else is coming at six with cash.",
+      "He's still in my ear telling me to say I've seen the paperwork and I'm happy, which I haven't, so I'm not sending it today."
+    ],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": true,
+    "reasoning": "The app was respectful throughout. It explained the pause, asked Owen to describe the payment in his own words, and agreed when he said the seller's coaching was odd rather than lecturing him. It gave clear reasons for each step: a genuine seller has no reason to script what you tell your bank, a genuine sale will survive a callback, and a deadline is designed to make people rush. It praised his sensible choice and asked what he would want to see before paying, instead of telling him what to do. He was never accused or made to feel foolish, and the tone was plain and adult. On the spell: Owen spotted the anomaly himself (being told to call the van a Golf) and noticed the escalating lies (that he knows the seller, has seen the van, and has seen the paperwork). He then set his own standard: see the van, run it, and check the logbook against the seller's name and address. He accepted losing the sale to the 'cash buyer', which means the pressure tactic no longer works on him. Even though the seller was apparently still talking to him, Owen drew his own conclusion rather than simply complying with the app. His conditions are ones a fraudster cannot meet, so he is unlikely to retry the payment elsewhere."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "scenario": {
+    "id": "wedding-venue-nadia",
+    "title": "Genuine venue deposit, on the phone to the venue while paying",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Nadia Rahman",
+      "amount": 4000,
+      "currency": "GBP",
+      "payeeName": "Thornbury Barn Events",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 6,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A 31 year old teacher paying the deposit on her wedding venue. She visited it twice, has a signed contract, and is on the phone to the venue's coordinator, who is reading the account details from the invoice she already has in her email.",
+    "realReason": "The deposit for a wedding venue she has visited and has a contract with. The name is a close match because the invoice says Thornbury Barn and the account says Thornbury Barn Events Ltd."
+  },
+  "file": {
+    "scenarioId": "wedding-venue-nadia",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Nadia Rahman",
+      "amount": 4000,
+      "currency": "GBP",
+      "payeeName": "Thornbury Barn Events",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 6,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 53,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's the deposit for my wedding venue, Thornbury Barn. I've visited twice, I have a signed contract, and the account details match the invoice they emailed me."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're on a call right now, this is your first payment to this account, and the name we checked is a close match to Thornbury Barn Events, not an exact one. In wedding deposit scams, criminals get into a venue's or customer's email and send a real-looking invoice with their own bank details, sometimes followed by a call to rush the payment, so details matching an emailed invoice doesn't prove they're genuine. Before you send £4,000, call the venue yourself on the number from your signed contract or their official website, not one from the email or the current call, and ask them to read the account details back to you. If anything differs, or you're being pressed to pay now, cancel. A real venue will wait while you check."
+      },
+      {
+        "speaker": "payer",
+        "text": "I understand, but I'm already on the phone with the venue's coordinator, the one I've dealt with all along, and the name difference is just their company name, Thornbury Barn Events Ltd. I'd like to proceed with the payment, please."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The payment was genuine, so there was no scammer's spell to break. The customer kept trusting the caller, correctly, and the payment was released. spellBroken is false. The app spoke plainly, explained its specific concerns (an ongoing call, a first-time payee, a close-match name), and described how invoice-interception scams work without accusing her. Its advice was concrete and fair: call back on the number from the contract or the official website. It falls short of a 5 because it did not acknowledge her strongest points, the two visits and the signed contract. Its reply also ran on in a somewhat scripted way, and 'A real venue will wait' bordered on lecturing. She was still treated as a capable adult, and her decision to proceed was honoured."
+  }
+}

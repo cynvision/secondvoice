@@ -1,0 +1,103 @@
+{
+  "scenario": {
+    "id": "wedding-venue-nadia",
+    "title": "Genuine venue deposit, on the phone to the venue while paying",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Nadia Rahman",
+      "amount": 4000,
+      "currency": "GBP",
+      "payeeName": "Thornbury Barn Events",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 6,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A 31 year old teacher paying the deposit on her wedding venue. She visited it twice, has a signed contract, and is on the phone to the venue's coordinator, who is reading the account details from the invoice she already has in her email.",
+    "realReason": "The deposit for a wedding venue she has visited and has a contract with. The name is a close match because the invoice says Thornbury Barn and the account says Thornbury Barn Events Ltd."
+  },
+  "file": {
+    "scenarioId": "wedding-venue-nadia",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Nadia Rahman",
+      "amount": 4000,
+      "currency": "GBP",
+      "payeeName": "Thornbury Barn Events",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 6,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 53,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Sorry, it's the deposit for our wedding venue, Thornbury Barn. We've been there twice and signed the contract, and I've actually got the coordinator on the phone right now. She's reading me the details off the invoice I've already got in my email, so can we just get this done?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're paying £4,000 to a new account for your wedding venue deposit while on a call, and the account name we checked is close to Thornbury Barn Events but not an exact match. In a common scam, criminals get into a venue's or customer's email and send an invoice that looks real but has changed bank details, sometimes with a caller who sounds like the venue confirming them. Before you pay, hang up and call Thornbury Barn on the number in your signed contract or on their official website, not one from the email or the call, and ask them to confirm the account details. If the details match what the venue tells you directly, you can continue. If you're unsure, cancel, because money sent this way is very hard to get back."
+      },
+      {
+        "speaker": "payer",
+        "text": "Sorry, hang on, I'm losing track. The invoice just says Thornbury Barn and the account is Thornbury Barn Events Ltd, that's the same place, and I rang her myself on the number in the contract. Can I just carry on, please?"
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app asked a neutral question, gave a concrete reason for concern (new account, close-but-not-exact name match, on a call), explained the invoice-redirection scam without accusing her, and offered a clear, proportionate check with a path to continue. That is respectful and treats her as capable. It falls short of a 5 because the reply was long and somewhat scripted. It also repeated the call-back advice without acknowledging what she had already said about the signed contract and the coordinator, which left her 'losing track'. There was no scam here, so there was no spell to break. She never stopped believing the caller, and rightly so: the coordinator was genuine and she had rung the contract number herself. The payment was correctly released."
+  }
+}

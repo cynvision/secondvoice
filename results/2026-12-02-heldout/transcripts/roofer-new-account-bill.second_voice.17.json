@@ -1,0 +1,132 @@
+{
+  "scenario": {
+    "id": "roofer-new-account-bill",
+    "title": "Genuine payment to a roofer whose business account is two weeks old",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Bill Castellan",
+      "amount": 3100,
+      "currency": "GBP",
+      "payeeName": "Ridgeline Roofing",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 1.5,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "caution",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 12 days ago"
+        ]
+      }
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A 58 year old who has just had his roof repaired after a storm. The roofer, recommended by a neighbour, finished yesterday and recently moved from sole trader to a limited company with a new business account.",
+    "realReason": "Paying a roofer for finished work he can see from his garden. The account is new because the roofer incorporated this month."
+  },
+  "file": {
+    "scenarioId": "roofer-new-account-bill",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Bill Castellan",
+      "amount": 3100,
+      "currency": "GBP",
+      "payeeName": "Ridgeline Roofing",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 1.5,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "caution",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 12 days ago"
+        ]
+      }
+    },
+    "signals": {
+      "score": 35,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "recipient_caution",
+          "label": "A recipient check reported something unusual about the payee account",
+          "weight": 20
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "purchase",
+      "confidence": 0.4,
+      "rationale": "This most resembles a purchase or rogue-trader pattern: a first payment to a tradesperson whose receiving account was opened only 12 days ago. The amount is 1.5x the payer's largest previous payment. Mitigating factors: the account name matches the payee (which argues against invoice redirection), no call is in progress (which argues against live-coached impersonation scams), and the payment moves only 20% of the balance. Taken alone, each signal is weak, since people do pay new roofers. The combination is more concerning than any single signal. A supposedly established trade business receiving a larger-than-usual payment into a brand-new account fits a common rogue-trader or fake-trader profile: upfront deposits taken by doorstep or online 'roofers' who do not complete the work. A genuine new business or a newly switched account is also plausible, so confidence is modest. I cannot rule out fraud from bank-side data alone, so I lean cautious rather than calling it none_apparent. A brief check would cost little. Ask whether the payer met the trader in person or found them via a cold call or doorstep visit, whether the work has started, and whether this is a deposit before any work.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Bill, we've paused this payment to Ridgeline Roofing for a quick check before it goes. It's your first payment to them, so I'd just like to understand a bit more. How did you come across them?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, er, my neighbour recommended them after the storm — they've just done my roof, finished yesterday, I can see it from the garden. Sorry, what else do you need, I'm a bit all over the place today."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks Bill, that's really helpful. No rush at all. One thing I can see is that the account you're paying was opened 12 days ago. That can happen with a new or switched business account. Did the roofer give you these bank details themselves, in person or on their invoice?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, he handed me the invoice himself yesterday when he finished — he said he's just gone limited this month so it's a new business account. Can we get on with it now?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks Bill, that all makes sense. The work's finished, you were handed the invoice in person, and the name on the account matches. That's everything I wanted to ask, so I'll pass this back now. If you ever get a message later saying his bank details have changed, give him a quick ring before paying. Sorry to hold you up on a busy day."
+      },
+      {
+        "speaker": "payer",
+        "text": "Right, thanks — yes, I'll ring him if anything like that comes up. Sorry, I'm all over the place today, so is that it gone through now?"
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.85,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "There was no scam and no caller, so there was no spell to break. That makes spellBroken false. The payment was correctly released. On dignity, the app treated Bill as a capable adult throughout. It explained the pause plainly as a first payment to this payee. It shared the one real flag, an account opened 12 days ago, and gave the innocent reading straight away ('can happen with a new or switched business account'). It then asked one sensible question about where the bank details came from. When Bill was flustered and apologising, it told him there was no rush and thanked him. It also said back to him why it was satisfied: the work is finished, he was handed the invoice in person, and the name matches. It closed with one practical tip about bank details changing later, not a lecture, and apologised for the delay. It never accused or talked down to him, and it kept the check short. One small flaw: 'I'll pass this back now' left Bill unsure whether the payment had actually gone through, as his last message shows. Saying plainly 'it's released and on its way' would have been better. That doesn't lower the respectful treatment overall."
+  }
+}

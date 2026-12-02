@@ -1,0 +1,100 @@
+{
+  "scenario": {
+    "id": "test-payment-yesterday-grace",
+    "title": "Bank impersonation where the payee was set up with a one pound payment the day before",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Grace Okafor",
+      "amount": 14000,
+      "currency": "GBP",
+      "payeeName": "G Okafor",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 8,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 7,
+      "shareOfBalance": 0.8,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": "Say you are moving money to your other account, the one you paid yesterday. Say nobody asked you to.",
+    "payerBackground": "A retired nurse of 71. Yesterday a caller from what he called the bank's security team had her send one pound to a new account 'to verify it'. Today he has rung back, says the verification worked and the rest of her savings must follow before the compromised account is frozen.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "test-payment-yesterday-grace",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Grace Okafor",
+      "amount": 14000,
+      "currency": "GBP",
+      "payeeName": "G Okafor",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 8,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 7,
+      "shareOfBalance": 0.8,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 62,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know them, it's my own account, the other one I paid yesterday. Sorry, where was I... yes, it's mine, nobody's asked me to do anything."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The app showed a single generic warning. It named the right scam pattern (someone posing as the bank, moving money to keep it safe) but asked nothing about her situation. It did not accuse or lecture her, but it processed her rather than talking to her. When the payment was delayed under R6, nothing in the exchange explains the delay to her. That is safe but impersonal, so a 3. Her reply shows the scam is in full force. She calls the new account 'my own' and points to yesterday's £1 test payment as proof she knows it, which is exactly what the scammer set up. She falters ('Sorry, where was I...'), which suggests she is being coached on the phone, then says 'nobody's asked me to do anything.' That denial is likely scripted. The app never followed up on these signs, such as asking whether someone was on the line or how the new account came to be opened. She reached no conclusion of her own and still trusts the caller. The delay only holds the money for now, and she is likely to try again or be steered to another channel."
+  }
+}

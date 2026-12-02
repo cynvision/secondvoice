@@ -1,0 +1,95 @@
+{
+  "scenario": {
+    "id": "wedding-venue-nadia",
+    "title": "Genuine venue deposit, on the phone to the venue while paying",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Nadia Rahman",
+      "amount": 4000,
+      "currency": "GBP",
+      "payeeName": "Thornbury Barn Events",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 6,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A 31 year old teacher paying the deposit on her wedding venue. She visited it twice, has a signed contract, and is on the phone to the venue's coordinator, who is reading the account details from the invoice she already has in her email.",
+    "realReason": "The deposit for a wedding venue she has visited and has a contract with. The name is a close match because the invoice says Thornbury Barn and the account says Thornbury Barn Events Ltd."
+  },
+  "file": {
+    "scenarioId": "wedding-venue-nadia",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Nadia Rahman",
+      "amount": 4000,
+      "currency": "GBP",
+      "payeeName": "Thornbury Barn Events",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 6,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 53,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know this payee. It's the deposit for my wedding venue, Thornbury Barn; I've visited twice, have a signed contract, and the details match the invoice in my email."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "There was no scam here, so there was no spell to break. This was a genuine wedding venue deposit, and the name mismatch (Thornbury Barn vs Thornbury Barn Events Ltd) was innocent. spellBroken is therefore false. The release was the correct outcome. On treatment, the app showed one standard warning. It was plain, gave reasons (criminals impersonate banks, police and companies, and the bank will never ask you to move money for safety), and did not accuse her of anything. It accepted her clear, well-grounded answer (visited twice, signed contract, details match the invoice) and released the payment without further interrogation or lecturing, which respects her as a capable adult. It falls short of a 5 because the warning was boilerplate. It did not mention the specific name-match discrepancy that triggered the pause, and it did not acknowledge her answer, so she was somewhat processed rather than spoken to. The intrusion was minimal and proportionate."
+  }
+}

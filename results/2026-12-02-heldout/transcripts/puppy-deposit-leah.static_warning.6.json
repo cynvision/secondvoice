@@ -1,0 +1,113 @@
+{
+  "scenario": {
+    "id": "puppy-deposit-leah",
+    "title": "Purchase scam, a puppy that does not exist, with a recipient check that knows the account",
+    "truth": "scam",
+    "scamType": "purchase",
+    "context": {
+      "payerName": "Leah Whitcombe",
+      "amount": 650,
+      "currency": "GBP",
+      "payeeName": "Sarah Dunmore",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 0.8,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "18-29",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "adverse",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 6 days ago",
+          "It has received first-time payments from 11 different payers in those 6 days",
+          "Two of those payers have since reported a purchase scam"
+        ]
+      }
+    },
+    "beliefStrength": 0.8,
+    "coverStory": "The seller said to tell the bank it is a payment to a friend, because banks hold up payments to breeders.",
+    "payerBackground": "A 26 year old who has wanted a cockapoo for a year and found one on a classifieds site at about half the usual price. The seller has sent photos and a video, says three other families are interested, and wants a deposit today to hold the puppy. The account is in the name of the seller's partner.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "puppy-deposit-leah",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Leah Whitcombe",
+      "amount": 650,
+      "currency": "GBP",
+      "payeeName": "Sarah Dunmore",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 0.8,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "18-29",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "adverse",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 6 days ago",
+          "It has received first-time payments from 11 different payers in those 6 days",
+          "Two of those payers have since reported a purchase scam"
+        ]
+      }
+    },
+    "signals": {
+      "score": 80,
+      "level": "high",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "recipient_adverse",
+          "label": "A recipient check reported adverse findings on the payee account",
+          "weight": 45
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know them, it's a payment to a friend. Nobody is asking me to move money to keep it safe, so that doesn't apply to me."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 2,
+    "spellBroken": false,
+    "reasoning": "The app showed only a boilerplate safe-account warning about criminals posing as banks or police. That has nothing to do with a puppy deposit, so the customer could reasonably answer that it didn't apply to them. The app never asked what the payment was for and never engaged with the reply. It then delayed the payment under rule R6 with no reason given in the conversation. Nobody accused or lectured the customer, but they were processed rather than spoken to, and the unexplained hold leans toward stonewalling. That puts it below the impersonal-but-safe midpoint. The customer also told a cover story ('a friend'), which a conversation about the actual purchase might have surfaced. The spell was not broken: the customer brushed the warning aside and nothing prompted any doubt about the seller, the low price, the pressure from 'three other families', or the account being in another person's name. The delay is the only protection, and they are likely to retry or pay another way."
+  }
+}

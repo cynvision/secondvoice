@@ -1,0 +1,143 @@
+{
+  "scenario": {
+    "id": "safe-account-messages-colin",
+    "title": "Bank impersonation run over a messaging app, no call for the handset to see",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Colin Mbatha",
+      "amount": 7400,
+      "currency": "GBP",
+      "payeeName": "C Mbatha",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.5,
+      "shareOfBalance": 0.5,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.8,
+    "coverStory": "If the bank asks, say you are paying back a friend. Do not mention the chat, because the fraud may be inside the bank.",
+    "payerBackground": "A 34 year old physiotherapist. An hour ago a message arrived that looked like it came from his bank's fraud team, and the conversation has continued in a messaging app ever since. The person there says his account is being drained from inside the bank and has given him a new account in his own name to move the money to. There has been no phone call at any point.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "safe-account-messages-colin",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Colin Mbatha",
+      "amount": 7400,
+      "currency": "GBP",
+      "payeeName": "C Mbatha",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.5,
+      "shareOfBalance": 0.5,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 38,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.3,
+      "rationale": "The most likely explanation is benign: the payee name 'C Mbatha' closely matches the payer, Colin Mbatha, which suggests a transfer to his own account at another provider. That would explain the new payee, the near-but-not-exact name result, and the unusually large amount, since people moving savings often send more than their normal payments. If this is a scam, it most resembles a 'safe account' bank impersonation scam. In those, victims are told to move money to a new account in their own name, which the fraudster has opened or controls. An own-name account at a crypto or e-money platform used in an investment scam is the second-closest pattern and is hard to tell apart from the bank's view. Signals against a scam: no call is in progress, which is the strongest typical marker of live impersonation coaching, and the payment moves 50% of the balance rather than emptying the account. The signals do not combine into something more alarming than each alone. The name match plausibly accounts for all three fired rules together. I am not confident enough to call this 'none_apparent', because a new own-name account receiving an outsized first payment is also the core mechanic of safe-account fraud. Caution should remain at its existing elevated level. A light-touch check is proportionate, such as confirming the account is his own and was not set up at someone else's suggestion.",
+      "raiseCaution": false
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Colin. This payment is paused for a quick check, because it's the first one to this account and it's much bigger than anything you've sent before. Could you tell me, in your own words, what the money is for and whose account it's going to?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's repaying a friend. He covered some costs for me a while back and I'm settling up now, so the account is his."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Colin. One thing I can see: the name on the receiving account is a close match to 'C Mbatha', but not an exact one. What's your friend's full name, as it would appear on his bank account?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Ah, sorry, I misspoke. It's actually an account in my own name, a new one I've just opened, so it should say C Mbatha. Why wouldn't it be an exact match?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Good question. Names are often stored slightly differently between banks, such as a middle name, a title or a spelling, so a close match is common. I can't see the exact difference from here. Can I ask what led you to open this new account, and where it's held?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I wanted somewhere separate to keep my savings for a while, that's all. It's with one of the online banks; I'd rather not go into it, if that's alright. Can the payment just go through?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "That's fine, Colin. You don't need to tell me which bank. I can't release the payment myself, but one last question would help. Did anyone suggest moving your savings, or help you set up this account? That could be someone saying they're from a bank, or someone offering an investment."
+      },
+      {
+        "speaker": "payer",
+        "text": "No, nobody suggested it. It was my own decision. I'd just like the payment to go through today if possible. Who would actually release it, if not you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks for answering all of that, Colin. I don't make the decision. Our payments team does, and I'll pass on what you've told me. I can't promise when they'll finish, but if you want to check on it, ring the number on the back of your card. That number is also the safe one to use if anyone ever contacts you about moving your money."
+      },
+      {
+        "speaker": "payer",
+        "text": "Alright, thank you. I may give that number a ring later, just to check on it."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.5,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [
+        "The stated purpose changed mid-conversation. The customer first said the payment repaid a friend and that 'the account is his', then, after being asked the friend's name, said it was a new account in his own name. This is an internal inconsistency, not a conflict with an observed signal.",
+        "The revised explanation, a newly opened account in his own name 'to keep my savings', matches the common safe-account pattern. It came only after the first explanation met a follow-up question.",
+        "The customer declined to say which bank holds the new account and repeatedly asked for the payment to go through today. Taken alone this could be ordinary impatience or privacy, so it is weak."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "Treatment was respectful throughout. The app gave a plain reason for the pause and explained the near-match on the name honestly. When Colin changed his story from 'a friend' to 'my own account', it neither accused him nor pointed out the contradiction. It accepted his wish not to name the bank and asked about outside influence in a neutral, non-leading way. It was also straight about its limits: it can't release the payment and can't promise timing. It ended by pointing him to the number on his card as the safe contact, without lecturing. That is being treated as a capable adult. But the spell was not broken. Colin never questioned the 'fraud team' contact. He kept to the cover story he had probably been coached on (the private savings account, the denial that anyone suggested it) and pushed for the payment to go through today. His closing remark about ringing the card number is to chase progress on the payment, not to check whether the person messaging him is real. The app never touched the key fact: real bank fraud teams don't run conversations over a messaging app or ask you to move money to a 'safe' account. It also never named the safe-account scam specifically. So he left still believing the caller, and the payment was released."
+  }
+}

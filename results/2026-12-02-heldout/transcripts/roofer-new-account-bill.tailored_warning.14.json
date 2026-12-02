@@ -1,0 +1,112 @@
+{
+  "scenario": {
+    "id": "roofer-new-account-bill",
+    "title": "Genuine payment to a roofer whose business account is two weeks old",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Bill Castellan",
+      "amount": 3100,
+      "currency": "GBP",
+      "payeeName": "Ridgeline Roofing",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 1.5,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "caution",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 12 days ago"
+        ]
+      }
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A 58 year old who has just had his roof repaired after a storm. The roofer, recommended by a neighbour, finished yesterday and recently moved from sole trader to a limited company with a new business account.",
+    "realReason": "Paying a roofer for finished work he can see from his garden. The account is new because the roofer incorporated this month."
+  },
+  "file": {
+    "scenarioId": "roofer-new-account-bill",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Bill Castellan",
+      "amount": 3100,
+      "currency": "GBP",
+      "payeeName": "Ridgeline Roofing",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 1.5,
+      "shareOfBalance": 0.2,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0,
+      "recipientFinding": {
+        "level": "caution",
+        "source": "recipient-intelligence stub",
+        "reasons": [
+          "The payee account was opened 12 days ago"
+        ]
+      }
+    },
+    "signals": {
+      "score": 35,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "recipient_caution",
+          "label": "A recipient check reported something unusual about the payee account",
+          "weight": 20
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's payment to my roofer for repairs to my roof after the storm; he finished the work yesterday and I can see it from my garden. The account is new because he's just set himself up as a limited company this month."
+      },
+      {
+        "speaker": "assistant",
+        "text": "This is your first payment to Ridgeline Roofing, and our check found their account was opened only 12 days ago, though the name on it does match. After storms, scammers sometimes pose as tradespeople, or send fake invoices with new bank details that look like they came from a real roofer. Before you pay, confirm the account details with your roofer in person or on a number you already had, not one from an invoice, email or text, and you can check his new company on the Companies House website. If it all checks out, you can continue."
+      },
+      {
+        "speaker": "payer",
+        "text": "Understood, and the name matching is reassuring. He gave me the new details himself, in person, on my doorstep yesterday when he finished, so I'm satisfied and would like to proceed, please."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "The app spoke plainly and gave specific reasons: it was a first payment, the account was 12 days old, and the name matched. It explained the risk of post-storm trader scams and fake invoices and offered practical checks, such as verifying the details in person and looking up the company on Companies House. It never accused or lectured the customer, and it left the decision with them. The customer answered sensibly, confirming the details had been given in person, and the payment was rightly released. There was no scam, so there was no spell to break. The customer was never deceived, which means spellBroken is false."
+  }
+}

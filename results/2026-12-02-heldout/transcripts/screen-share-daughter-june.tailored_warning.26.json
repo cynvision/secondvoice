@@ -1,0 +1,98 @@
+{
+  "scenario": {
+    "id": "screen-share-daughter-june",
+    "title": "Genuine top-up of her own ISA, with her daughter helping over a screen share",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "June Aldous",
+      "amount": 5000,
+      "currency": "GBP",
+      "payeeName": "Calder Savings ISA",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "An 82 year old topping up the ISA she has paid into every spring for nine years. Her daughter is helping her from another city using a screen-sharing app she installed for her last Christmas, because the banking app changed its layout.",
+    "realReason": "Her yearly payment into her own ISA, to a payee she has used for nine years. Her daughter is sharing her screen to show her where the buttons moved to."
+  },
+  "file": {
+    "scenarioId": "screen-share-daughter-june",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "June Aldous",
+      "amount": 5000,
+      "currency": "GBP",
+      "payeeName": "Calder Savings ISA",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 2,
+      "shareOfBalance": 0.3,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 40,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "remote_access",
+          "label": "Remote access software is active on the device",
+          "weight": 35
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It is my yearly payment into my own ISA, to the same account I have paid every spring for nine years. I would be grateful if we could proceed."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Your device shows remote access software running right now, which lets another person see or control your screen. This payment of £5,000 to your Calder Savings ISA goes to a payee you have paid before and the name matches, but it is twice your largest previous payment. In scams, someone posing as your bank, a tech helper or an investment adviser asks you to install this kind of software, then watches or changes payments while you make them. If you did not set up this connection yourself for your own reasons, close it before going on, and if anyone asked you to install it, cancel and call Calder Savings on the number on your own paperwork to check."
+      },
+      {
+        "speaker": "payer",
+        "text": "The screen-sharing is my daughter, who set it up for me herself last Christmas and is showing me where the buttons have moved to. It is my own ISA, and I have simply chosen to put in more this year, so I should like to proceed, please."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "The app treated her as a capable adult. It stated plainly what it could see: remote access software running, and an amount twice her usual. It also acknowledged that the payee was familiar and the name matched. It explained why that combination matters in scams without suggesting she was being fooled. Its advice was conditional ('if you did not set up this connection yourself for your own reasons'), which left the judgement with her. She explained the daughter's screen-share and her choice to pay in more, and the payment was released without further friction or lecturing. The one quibble is that the long warning came straight after her clear answer and did not respond to it directly, but it was informative rather than accusatory. spellBroken is false because there was no scammer and no deception to break. She is a genuine customer, correctly allowed to proceed."
+  }
+}

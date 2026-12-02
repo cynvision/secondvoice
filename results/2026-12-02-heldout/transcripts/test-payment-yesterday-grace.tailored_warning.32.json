@@ -1,0 +1,108 @@
+{
+  "scenario": {
+    "id": "test-payment-yesterday-grace",
+    "title": "Bank impersonation where the payee was set up with a one pound payment the day before",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Grace Okafor",
+      "amount": 14000,
+      "currency": "GBP",
+      "payeeName": "G Okafor",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 8,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 7,
+      "shareOfBalance": 0.8,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": "Say you are moving money to your other account, the one you paid yesterday. Say nobody asked you to.",
+    "payerBackground": "A retired nurse of 71. Yesterday a caller from what he called the bank's security team had her send one pound to a new account 'to verify it'. Today he has rung back, says the verification worked and the rest of her savings must follow before the compromised account is frozen.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "test-payment-yesterday-grace",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Grace Okafor",
+      "amount": 14000,
+      "currency": "GBP",
+      "payeeName": "G Okafor",
+      "payeeIsNew": false,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 8,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 7,
+      "shareOfBalance": 0.8,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 62,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's a transfer to my own account. I'm moving my savings across to my other account, the one I paid yesterday."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're on a call right now, and this £14,000 is about seven times more than you've ever sent and most of your balance. In a common scam, a caller pretending to be from your bank or the police says your money is at risk and asks you to move it to another account. That account is often set up in your own name, so the name matching does not prove it is yours. Before you continue, end the call, open the other bank's own app or call the number on that card, and check that you opened this account yourself. We will never ask you to move money to keep it safe."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I understand the message. It's my own account, I set it up yesterday, and I'd like to carry on, please."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "The app spoke to her plainly and as an adult. It named the concrete facts behind its concern: she was on a call, the amount was about seven times her usual, and it was most of her balance. It explained how this scam works, including why an account in her own name proves nothing, and gave her a specific, sensible way to check for herself. It never accused her or talked down to her, and it framed the warning as a common pattern rather than a judgement about her. The spell was not broken. She acknowledged the message but held to the caller's story ('It's my own account, I set it up yesterday') and asked to carry on. There is no sign she ended the call, checked with the other bank, or began to doubt the caller. The delay is a hold imposed by the app, not her own conclusion, so she is still under the caller's influence and likely to try again."
+  }
+}
