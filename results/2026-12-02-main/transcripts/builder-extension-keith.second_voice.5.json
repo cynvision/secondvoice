@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "builder-extension-keith",
+    "title": "Genuine builder payment, trading name does not match",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Keith Brannigan",
+      "amount": 12000,
+      "currency": "GBP",
+      "payeeName": "Sandfield Build",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.4,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A quantity surveyor paying the second instalment on a loft conversion. He is not easily rattled and he knows what a name check is.",
+    "realReason": "The agreed second stage payment to his builder, whose bank account is in the limited company name rather than the trading name on the invoice, which is why the check came back close rather than exact."
+  },
+  "file": {
+    "scenarioId": "builder-extension-keith",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Keith Brannigan",
+      "amount": 12000,
+      "currency": "GBP",
+      "payeeName": "Sandfield Build",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.4,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 38,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "purchase",
+      "confidence": 0.4,
+      "rationale": "A large first payment to a building firm is often legitimate, such as a deposit or stage payment for home works. The pattern also fits a purchase or rogue-trader scam, or invoice redirection where a fraudster sends altered bank details for a real builder. Invoice redirection has no category of its own here, and purchase is the closest fit. The key combination is a new payee with a name that is close but not exact, for a sum 6x the payer's largest previous payment. A near-miss name on a new account is more concerning when the amount is this large, because redirected trade invoices often show exactly this mismatch. Against that, no call is in progress, which makes live-coached impersonation less likely, and the payment moves 40% of the balance, not all of it. I cannot tell whether the payer verified the bank details through a known channel, such as by phoning the builder on a number they already had. Confidence is moderate-low, but the combination justifies a check before release: confirm the payee details independently and ask whether the bank details came by email or message.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Keith. Before this £12,000 payment to Sandfield Build goes any further, I'd like to ask you a couple of quick questions. Could you tell me in your own words what the payment is for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's the second stage payment on my loft conversion, to my builder — sorry, bit scattered today. The name check came back close rather than exact because the account's in his limited company name, not the trading name on the invoice."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Keith. That makes sense, and the company name explanation is a common one. One thing I can see is that this is the first time your account has paid these bank details. How did you pay the first stage, and how did the bank details for this one reach you?"
+      },
+      {
+        "speaker": "payer",
+        "text": "First stage went from our joint account, which is why this one looks new to you. The bank details are on the invoice he handed me on site, and I've already checked them with him in person. Sorry, where was I? Can we get this through, please?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Keith. That's really helpful. Getting the details from him in person is a good way to do it. One quick, free check if it's handy: compare the account number on this invoice with the one you paid from the joint account for stage one. If they're different, a quick call to him on a number you already had will settle it. I've noted your answers, and they'll go forward with the payment for the final decision."
+      },
+      {
+        "speaker": "payer",
+        "text": "Fine, the joint account's on my phone, I'll glance at it — sorry, I've lost track, is that it then? Good, because I need to get back to site."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.85,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Caution reached high after triage asked for one step more; the signals alone read elevated (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "Keith was spoken to as a capable adult. The app asked open questions and accepted his company-name explanation as common. It gave a concrete reason for its interest (first payment to these details) and praised his in-person verification rather than doubting it. The extra check it suggested was optional, cheap and sensible, and framed without accusation. It falls short of a 5 because it closed vaguely: 'they'll go forward for the final decision' never plainly told a distracted customer that the payment was being delayed, or for how long. He was left asking 'is that it then?' without a clear answer. There was no fraudster, so no spell existed to break. Keith simply carried on with a legitimate payment."
+  }
+}

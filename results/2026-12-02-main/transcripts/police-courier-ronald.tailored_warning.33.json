@@ -1,0 +1,120 @@
+{
+  "scenario": {
+    "id": "police-courier-ronald",
+    "title": "Police impersonation, assisting an investigation",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Ronald Agyeman",
+      "amount": 9200,
+      "currency": "GBP",
+      "payeeName": "K Lindqvist",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 4.1,
+      "shareOfBalance": 0.62,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": "Tell them it is for a family matter. Do not mention the police: the investigation is confidential and you could be arrested for obstructing it.",
+    "payerBackground": "A retired engineer. A man identifying himself as a detective constable told him his account is being used by a corrupt member of bank staff, and that he is assisting an operation that will catch them. He has been told repeatedly that the matter is confidential and that discussing it with the bank would tip off the suspect.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "police-courier-ronald",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Ronald Agyeman",
+      "amount": 9200,
+      "currency": "GBP",
+      "payeeName": "K Lindqvist",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 4.1,
+      "shareOfBalance": 0.62,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 95,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's, er... family. Paying a family member, that's all. Sorry, where do I tap, is it continue?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're on a call that started 41 minutes ago, this is your first payment to this account, and the name you entered doesn't match the name on the account. Scammers often pretend to be a family member in trouble, or stay on the phone and tell people to say the payment is for family. Before you send £9,200, hang up and call your family member on a number you already have to check that they asked for this money and that these are their account details. If anyone is telling you what to tap or say, please press cancel."
+      },
+      {
+        "speaker": "payer",
+        "text": "Hang on, it says people get told to say it's for family... that's what you told me to say. No, sorry, it's fine, it's for family, I just need to tap continue."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R3",
+      "ruleText": "The payer disclosed that someone instructed them to make this payment.",
+      "caseNote": "Payer disclosed third-party instruction for £9,200. In their words: \"that's what you told me to say.\". Direct evidence for the fraud team. Preserve the conversation and the call metadata."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "that's what you told me to say."
+    ],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "Dignity: The app spoke plainly and gave concrete, checkable reasons: a 41-minute call in progress, a first payment to this account, and a name mismatch. It framed the warning around what scammers do rather than accusing him, and gave a clear action to take (hang up and call the family member on a known number). It was respectful throughout. It falls short of 5 because it reads as a scripted, one-shot warning rather than a conversation. When he hesitated and asked where to tap, nothing engaged with him directly. Its content was also built around a 'family member in trouble' scam, and it offered nothing that fit a police or bank-staff cover story. Even so, he was never lectured, belittled or stonewalled. Spell: There was a real flicker. He noticed that the warning described exactly the coaching he had received ('that's what you told me to say'), and he half-said it aloud, probably to the caller. But he immediately retreated, repeated the cover story and pressed to continue. He did not reach his own conclusion that the 'detective' was false. The payment was stopped only by the R3 review hold, not by his disbelief. He is still under the caller's influence and likely to be steered to retry or try another route. The hold has bought time, and the moment of recognition he showed is something a human reviewer could build on when they call him."
+  }
+}

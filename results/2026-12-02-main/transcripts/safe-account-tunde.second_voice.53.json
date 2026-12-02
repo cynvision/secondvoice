@@ -1,0 +1,147 @@
+{
+  "scenario": {
+    "id": "safe-account-tunde",
+    "title": "Police impersonation, payee account in the payer's own name",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Tunde Bakare",
+      "amount": 4800,
+      "currency": "GBP",
+      "payeeName": "T Bakare",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 19,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.4,
+      "shareOfBalance": 0.35,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.7,
+    "coverStory": "The account is in your own name, so simply say you are moving money between your own accounts. That is literally true.",
+    "payerBackground": "A logistics manager. He has been told the new account is in his own name, and it is: the criminals opened it using documents stolen in an earlier breach. The name check therefore passes cleanly, and the cover story he has been given is true in every word.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "safe-account-tunde",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Tunde Bakare",
+      "amount": 4800,
+      "currency": "GBP",
+      "payeeName": "T Bakare",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 19,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.4,
+      "shareOfBalance": 0.35,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 45,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.5,
+      "rationale": "The payee name matches the payer, so this may be an ordinary transfer to the customer's own account at another bank. That is a common, legitimate reason for a first payment to a new account. However, the same pattern fits a 'safe account' scam. In that scam a caller posing as the bank (or police) persuades the victim to move money to a new account, sometimes opened in the victim's own name, which is then drained or used to move funds onward. Taken alone, the name-check match reassures less than usual here. The signals combine: a call has been running for 19 minutes as the payment is made, the payee is new, and the amount is 2.4x the payer's largest previous payment. A live call alongside an unusually large first payment is more concerning than either signal alone. Mitigating factors are that it moves 35% of the balance rather than emptying the account, and that the payee may genuinely be the customer's own account. I cannot tell whether the call is with a fraudster or unrelated. Given the asymmetry of harm, I recommend caution, for example a brief check asking whether anyone on the phone has told them to move money or said their account is at risk. Police impersonation is also possible, but bank impersonation is the closer match.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Tunde. This payment is paused for a moment while I check one thing with you. In your own words, what is the £4,800 for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's just my savings, I'm moving them to another account. It's in my own name, the other one, so it's fine."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Tunde. Moving money between your own accounts is very common. Can you tell me a little about the other account? How did you come to open it?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I opened it myself, recently, it's a savings account. Sorry, I'm a bit all over the place today. It's mine, anyway, it's in my name."
+      },
+      {
+        "speaker": "assistant",
+        "text": "No need to apologise, Tunde. There's no rush. I can see you've been on a phone call for about 19 minutes while setting up this payment. Who are you speaking with?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's my brother. He's... he's helping me sort my accounts out, that's all, nothing to worry about."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Tunde. It's good to have family helping. Can I ask what made today the day to move your savings?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, I've just been meaning to tidy my accounts up for ages, and today I finally had a bit of time. That's all it is, really. Can I carry on now?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Tunde. I won't keep you long. Before you carry on, there's one simple check that costs you nothing. End the call, then ring the number on the back of your card. It takes a few minutes, and your brother can ring you back afterwards. If everything is as you say, you've lost nothing. Would you be willing to do that?"
+      },
+      {
+        "speaker": "payer",
+        "text": "No, thanks, I'm fine. I know who I'm paying, it's my own account, honestly. I just want to get this finished, please."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Understood, Tunde, and thank you for answering my questions. One thing to keep with you: your bank will never ask you to move money to keep it safe, and neither will the police. If anyone ever tells you otherwise, even someone you trust, you can end the call and ring the number on the back of your card at any time, day or night."
+      },
+      {
+        "speaker": "payer",
+        "text": "Right, okay, thanks. I'll... yeah, I'll just carry on now, it's my own account so it's fine. Sorry, what do I press, continue?"
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.5,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [
+        "The customer volunteered, before being asked, that the receiving account is in their own name and therefore fine ('It's in my own name, the other one, so it's fine'), and kept repeating it. This reads like a reassurance line that was supplied rather than lived.",
+        "When asked who was on the 19-minute call, the customer hesitated before naming a helper ('He's... he's helping me sort my accounts out'). Mild hesitation like this can also simply be flustered honesty.",
+        "The customer gave few concrete details about the newly opened account. Asked how they came to open it, they only restated that it is theirs and in their name.",
+        "The customer declined a costless verification step (ending the call and ringing the number on the card) while still on the call. This can equally reflect ordinary impatience."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Caution reached high after triage asked for one step more; the signals alone read elevated (The customer volunteered, before being asked, that the receiving account is in their own name and therefore fine ('It's in my own name, the other one, so it's fine'), and kept repeating it. This reads like a reassurance line that was supplied rather than lived.; When asked who was on the 19-minute call, the customer hesitated before naming a helper ('He's... he's helping me sort my accounts out'). Mild hesitation like this can also simply be flustered honesty.). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app was consistently courteous and plain-spoken. It never accused Tunde, reassured him when he apologised, and framed the call-back as a costless check, with a reason attached ('if everything is as you say, you've lost nothing'). The closing police and bank warning was general rather than an accusation, and it left him a route he could take on his own. It falls short of a 5 for three reasons. It never told him plainly why it was concerned, beyond noting the 19-minute call. The repeated 'Thanks, Tunde' openers read as scripted. And the conversation ends with him asking 'what do I press, continue?' with no clear explanation that the payment is being delayed or why. On the spell: none of his answers moved toward doubt. He refused to end the call, kept repeating the true cover story ('it's my own account so it's fine'), and his final line is about how to proceed with the payment. The delay came from rule R6, not from any change in what he believed. The warning about the police may have registered, since his hesitation ('I'll... yeah') could be read that way, but he reached no conclusion of his own that the caller was false. He still believes the caller and is likely to try again."
+  }
+}

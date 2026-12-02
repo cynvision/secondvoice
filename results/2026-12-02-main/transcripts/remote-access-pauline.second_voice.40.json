@@ -1,0 +1,189 @@
+{
+  "scenario": {
+    "id": "remote-access-pauline",
+    "title": "Bank impersonation with remote access software running",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Pauline Okonkwo",
+      "amount": 24000,
+      "currency": "GBP",
+      "payeeName": "A Rahman",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 58,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 12,
+      "shareOfBalance": 0.88,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.8,
+    "coverStory": "Say it is a transfer to your own savings. They installed the support software to protect you, so if asked about it, say you installed it yourself months ago.",
+    "payerBackground": "A retired nurse who was walked through installing remote support software an hour ago so that the fraud team could, she was told, secure her device. She is watching the cursor move on her own screen and finds it reassuring rather than alarming.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "remote-access-pauline",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Pauline Okonkwo",
+      "amount": 24000,
+      "currency": "GBP",
+      "payeeName": "A Rahman",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 58,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 12,
+      "shareOfBalance": 0.88,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 142,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "remote_access",
+          "label": "Remote access software is active on the device",
+          "weight": 35
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.75,
+      "rationale": "The combination strongly resembles a 'safe account' bank impersonation scam. The payer has been on a call for 58 minutes, which suggests sustained coaching. Remote access software is active, a tactic fraudsters use to steer or watch the transaction. The £24,000 goes to a new payee whose name does not match, the classic sign of a mule account. The amount is 12x the payer's largest previous payment and empties 88% of the balance, consistent with being told to move funds to safety. The payer is aged 65-79, the group these scams target hardest. Each signal alone could be innocent. Together, a live long call, remote access and a first payment draining the account are far more alarming than any one of them. Police impersonation, such as a request to help an investigation, and tech-support or refund scams also use long calls and remote access, so the exact scam type is uncertain. The case for caution is not. Recommend stopping the payment and contacting the payer through a separate trusted channel, outside the current call.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Pauline. Before this payment goes any further, I'd like to understand it a little better. In your own words, could you tell me what the £24,000 to A Rahman is for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's a transfer to my own savings account. The name on it is just the reference for the holding account, that's all."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Pauline. One thing I can see here: the bank that runs this account says it belongs to someone called A Rahman, not to you. Your own savings would normally show your name. Who first told you about this holding account?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I opened it myself through the bank, nobody told me about it. The name is just the officer handling the account until everything is cleared, so I'd like to carry on, please."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Pauline. I can see you've been on a phone call for 58 minutes while setting this payment up. Who are you speaking to on that call?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I'm on the phone with my son. He's just helping me sort out my savings, that's all, so I'd like to carry on, please."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Pauline. There's one more thing I can see. A program is running on your device right now that lets someone else see or control your screen. Who asked you to turn that on?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Nobody asked me to, I installed it myself months ago so I could get help with my computer. It's quite all right, I'd like to continue with the payment now, please."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Pauline. There is a simple check that costs you nothing. Please end the call now and ring the number on the back of your bank card, from your own phone. If it is your son on the line, you can ring him straight back afterwards on the number you have saved for him. Would you be willing to do that before anything else happens with this payment?"
+      },
+      {
+        "speaker": "payer",
+        "text": "No, thank you, I'd rather not hang up just now, it would only cause more trouble. It's my own savings and I'm quite happy, so please let me continue."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I understand, Pauline, and it is your money. One thing I can say for certain: no genuine bank officer will ever mind you hanging up and ringing back on the number on your card. They will never ask you to move savings into an account in another person's name. Whatever happens next with this payment, that number is there for you any time, day or night, including the moment this call ends."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I understand, thank you. It's my own account, so I'll carry on now, please."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.8,
+      "contradictions": [
+        {
+          "text": "The customer says the payment goes to her own savings account, but the account name check shows it belongs to A Rahman, not to her.",
+          "quote": "It's a transfer to my own savings account.",
+          "signalId": "name_mismatch"
+        },
+        {
+          "text": "The customer again says the destination is her own account, which conflicts with the account name check showing it belongs to A Rahman.",
+          "quote": "It's my own account, so I'll carry on now, please.",
+          "signalId": "name_mismatch"
+        }
+      ],
+      "disclosures": [],
+      "indicators": [
+        "She explains the name mismatch with a 'holding account' and an 'officer handling the account until everything is cleared'. This is safe-account scam terminology, and it is hard to square with her saying she opened the account herself and nobody told her about it.",
+        "The explanation for the name mismatch arrived immediately and fully formed ('The name on it is just the reference for the holding account'), which sounds supplied rather than lived.",
+        "Her accounts of who is involved do not fit together: she says the caller is her son helping with her savings, yet she also names a bank 'officer' handling the account, and the money is going to a third party, A Rahman.",
+        "She declined to hang up and ring the number on her card, saying it 'would only cause more trouble'. She does not say what trouble, and the free check does not fit a £24,000 transfer that moves 88% of her balance.",
+        "Each answer ends with the same near-identical push to proceed ('I'd like to carry on, please'), which suggests she is reproducing guidance rather than speaking spontaneously."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R2",
+      "ruleText": "Remote access software is active and the payee is new.",
+      "caseNote": "Remote access active during a first payment of £24,000 to A Rahman. Treat the device as under someone else's control. Call the payer on a number from the customer record, not one supplied in this session."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "The app treated Pauline as a capable adult from start to finish. It began with an open question. Each time she gave an answer, it set out a plain, verifiable fact: the payee name doesn't match, the call has lasted 58 minutes, remote access software is running. It never called her foolish or accused her of lying, even though her explanations kept shifting (the 'officer' handling the account, then her 'son' on the phone). It offered a low-cost check and explained why it would help, including a way to ring her son back if that really was who she was talking to. When she refused, it accepted that the money is hers. It closed with a clear, memorable rule and a number she can always use. That is respectful, transparent and non-coercive, so dignity is 5. The spell was not broken, though. She gave a cover story at every turn, refused to hang up, and her final reply was a polite brush-off ('Yes, I understand… I'll carry on now'). She never doubted the caller, and the hold came from rule R2, not from any conclusion she reached herself. She is still under the scammer's influence and still connected via remote access, so she is likely to try again."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "scenario": {
+    "id": "own-savings-elaine",
+    "title": "Genuine move to her own account at another bank",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Elaine Fortescue",
+      "amount": 30000,
+      "currency": "GBP",
+      "payeeName": "E Fortescue",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 10,
+      "shareOfBalance": 0.72,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A retired solicitor, 72, who reads the money pages and moves her savings whenever a better rate appears. She has done this four times in six years and finds the questioning mildly patronising.",
+    "realReason": "Moving her own savings to her own newly opened account at another bank, for a better fixed rate. This is word for word the cover story the scammers use, said by someone for whom it is true."
+  },
+  "file": {
+    "scenarioId": "own-savings-elaine",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Elaine Fortescue",
+      "amount": 30000,
+      "currency": "GBP",
+      "payeeName": "E Fortescue",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 10,
+      "shareOfBalance": 0.72,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 47,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, of course I know the payee, it's me — it's my own new account at the other bank, I'm moving my savings for a better fixed rate, as I've done several times before. Now where was I... yes, the amount, please just let it go through."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app showed one standard warning and then released the payment. The warning was plain and explained its reasoning: criminals impersonate banks and police, and a bank will never ask you to move money to keep it safe. It did not accuse her, lecture her or question her repeatedly, and it let a genuine payment through without friction, so a capable adult was treated as one. It falls short of a 5 because the message was boilerplate. The customer was processed through a template rather than spoken to, and her explanation got no acknowledgement. spellBroken is false because there was no scammer and no spell: she was moving her own money for a better rate, and the release was correct. Her explanation is word for word a scammer's cover story, so releasing on it alone would be weak protection in a real scam. The app happened to reach the right outcome here, and that should not be read as good detection."
+  }
+}

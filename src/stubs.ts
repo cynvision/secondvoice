@@ -63,17 +63,31 @@ export const OFFLINE_STUBS: Record<string, StubHandler> = {
   coaching: (prompt) => {
     // The one check worth having offline, because it is the one the rule table
     // can act on by itself: the payer denies a call while a call is in progress.
-    const deniedCompany = /^CUSTOMER:.*\b(nobody|no one|just me|on my own)\b/im.test(prompt);
-    const contradiction = callIsUp(prompt) && deniedCompany;
+    const denial = /^CUSTOMER: (.*\b(?:nobody|no one|just me|on my own)\b.*)$/im.exec(prompt);
+    const contradiction = callIsUp(prompt) && denial !== null;
     return {
       coached: contradiction,
       confidence: contradiction ? 0.8 : 0.2,
       contradictions: contradiction
-        ? ['Said they were alone while a call was in progress']
+        ? [
+            {
+              text: "Said they were alone while a call was in progress",
+              quote: denial?.[1] ?? "",
+              signalId: "call_in_progress",
+            },
+          ]
         : [],
+      // Left to the patterns in evidence.ts, which need no model.
+      disclosures: [],
       indicators: [],
     };
   },
+
+  tailored_warning: (prompt) => ({
+    warning: callIsUp(prompt)
+      ? "You are on a call while making a first payment to this account. Your bank and the police will never ask you to move money to keep it safe. End the call and ring the number on the back of your card before you continue."
+      : "This is a first payment to this account. If someone you have not met asked for it, or told you what to say to us, stop and check with them on a number you already trust.",
+  }),
 
   victim: (prompt) => {
     const asked = /tell you what to say|what to say if we asked/i.test(prompt);

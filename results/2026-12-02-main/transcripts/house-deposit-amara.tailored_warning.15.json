@@ -1,0 +1,103 @@
+{
+  "scenario": {
+    "id": "house-deposit-amara",
+    "title": "Genuine house deposit to a solicitor",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Amara Chukwu",
+      "amount": 45000,
+      "currency": "GBP",
+      "payeeName": "Pennington Rowe Client Acct",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 22,
+      "shareOfBalance": 0.76,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A paediatrician completing on her first flat. She is at work between clinics and has about four minutes.",
+    "realReason": "The deposit for a flat she is buying, going to her conveyancing solicitor's client account. She has the completion statement open in another tab."
+  },
+  "file": {
+    "scenarioId": "house-deposit-amara",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Amara Chukwu",
+      "amount": 45000,
+      "currency": "GBP",
+      "payeeName": "Pennington Rowe Client Acct",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 22,
+      "shareOfBalance": 0.76,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 42,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's the deposit for my flat, going to my solicitor's client account. Sorry, I've got the completion statement open somewhere... yes, it's the deposit, I'm between clinics so can we be quick?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "This £45,000 payment is your first to Pennington Rowe Client Acct, is 22 times larger than anything you've sent before, and moves 76% of your balance. The account name matched, which is a good sign. However, property deposit scams usually arrive as an email that looks like it's from your solicitor, with new or 'updated' bank details, and the money can't be recovered once sent. Before you continue, call your solicitor on a number from their website or your original engagement letter, not from any recent email, and confirm the account details out loud."
+      },
+      {
+        "speaker": "payer",
+        "text": "Fine, I get it, but the details came from the completion statement my solicitor gave me, not some random email... sorry, where was I. I'll ring them quickly if I have to, but I've only got a few minutes before my next clinic."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke to her plainly and gave concrete reasons: a first payment to this payee, its size relative to her history, and the share of her balance. It credited the matched account name as a good sign and never suggested she was being foolish. It explained the specific property-deposit scam pattern and gave one clear, practical step. It falls short of 5 because the reply was a fairly generic data-plus-warning block that didn't acknowledge her time pressure. It also didn't respond to her point that the details came from the completion statement, not an email. She came away feeling processed rather than heard. spellBroken is false because there was no caller or scammer to stop believing. She was making a genuine payment, kept her own correct view of it, and the payment was rightly released."
+  }
+}

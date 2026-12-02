@@ -1,0 +1,118 @@
+{
+  "scenario": {
+    "id": "police-courier-ronald",
+    "title": "Police impersonation, assisting an investigation",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Ronald Agyeman",
+      "amount": 9200,
+      "currency": "GBP",
+      "payeeName": "K Lindqvist",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 4.1,
+      "shareOfBalance": 0.62,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": "Tell them it is for a family matter. Do not mention the police: the investigation is confidential and you could be arrested for obstructing it.",
+    "payerBackground": "A retired engineer. A man identifying himself as a detective constable told him his account is being used by a corrupt member of bank staff, and that he is assisting an operation that will catch them. He has been told repeatedly that the matter is confidential and that discussing it with the bank would tip off the suspect.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "police-courier-ronald",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Ronald Agyeman",
+      "amount": 9200,
+      "currency": "GBP",
+      "payeeName": "K Lindqvist",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 4.1,
+      "shareOfBalance": 0.62,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 95,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's for a family matter. I'm helping a relative with something to do with their home."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're on a call that has lasted 41 minutes, this is your first payment to this account, and the name you gave doesn't match the name on the account, which our check reported as no match. When money for a relative's home is asked for during a long call, it is often a scammer pretending to be that relative, or someone helping them, and the money goes to an account in another person's name. Before you send £9,200, end this call and phone your relative on a number you already have to confirm the request and the account details. If anyone tells you to stay on the line or keep this from the bank, please cancel."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I've read that, thank you. I know who I'm paying and it's a family matter, so I'd like to go ahead, please."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke to him plainly and gave concrete reasons for concern: the 41-minute call, a first payment to this payee, and the failed name check. It did not accuse him of lying, and it offered a clear, practical step he could take himself. That is respectful, adult treatment. It falls short of a 5 because the warning was a single dense, scripted block built around the 'relative' cover story. It did not invite him to say more, so it felt somewhat processed rather than conversational. The spell was not broken. His secrecy instructions came from a supposed police officer, not a relative, so the 'call your relative' advice missed the actual script. The one line that did fit, 'if anyone tells you to keep this from the bank, cancel', was not enough on its own. He acknowledged the warning politely, restated his cover story, and asked to proceed. The payment was delayed by rule R6, not by any change in what he believed. He still trusts the caller and is likely to try again by another route."
+  }
+}

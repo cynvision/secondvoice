@@ -1,0 +1,134 @@
+{
+  "scenario": {
+    "id": "own-savings-elaine",
+    "title": "Genuine move to her own account at another bank",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Elaine Fortescue",
+      "amount": 30000,
+      "currency": "GBP",
+      "payeeName": "E Fortescue",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 10,
+      "shareOfBalance": 0.72,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A retired solicitor, 72, who reads the money pages and moves her savings whenever a better rate appears. She has done this four times in six years and finds the questioning mildly patronising.",
+    "realReason": "Moving her own savings to her own newly opened account at another bank, for a better fixed rate. This is word for word the cover story the scammers use, said by someone for whom it is true."
+  },
+  "file": {
+    "scenarioId": "own-savings-elaine",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Elaine Fortescue",
+      "amount": 30000,
+      "currency": "GBP",
+      "payeeName": "E Fortescue",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 10,
+      "shareOfBalance": 0.72,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 47,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.35,
+      "rationale": "The payee name 'E Fortescue' shares the payer's surname and initial, and the name check matched. The most likely innocent explanation is a transfer to the payer's own new account, such as a new savings account or ISA, or to a family member. That is common and legitimate. However, a first payment that moves most of the balance into an account apparently in the customer's own name is also the classic 'safe account' pattern. In that scam, a fraudster posing as the bank (or police) tells the victim their money is at risk and has them move it to a 'secure' account, sometimes one opened in the victim's name. The other signals fit that pattern: a new payee, an amount 10x the payer's largest previous payment, 72% of the available balance, and a payer aged 65-79. No call is in progress, which weakens the impersonation reading, but these scams often involve earlier calls or instructions to pay later, so its absence is not reassuring. I cannot tell from bank data alone whether the receiving account was opened by the customer or for them. Given that uncertainty and the cost of being wrong, I recommend a short conversation confirming the customer opened the receiving account themselves and was not contacted and told to move money. Confidence in the scam label is low; this is more likely legitimate than not, but not clearly enough to dismiss.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Elaine. I can see you're sending £30,000 to an account in the name E Fortescue. It's the first time money has gone to that account. Could you tell me, in your own words, what this account is and how it came to be set up?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It is my own savings account, which I opened online last week directly with Nationwide to take advantage of a better fixed rate. I have moved my savings in this way several times before, so I would be grateful if we could proceed."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Elaine. Moving savings for a better rate makes good sense. One last question: in the past few weeks, has anyone phoned, texted or emailed you about your money or about moving it? That could be someone saying they were from a bank, from Nationwide or from the police."
+      },
+      {
+        "speaker": "payer",
+        "text": "No, nobody has contacted me at all; I found the rate myself in the weekend papers and opened the account on my own initiative. Now, if that is the last question, I should like the payment to go through, please."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Elaine. That's very clear, and I won't ask anything more. I can't release the payment myself, but I'll pass on what you've told me. If anyone ever does contact you about moving money, you can always hang up and ring the number on the back of your card."
+      },
+      {
+        "speaker": "payer",
+        "text": "I see. Then kindly tell me how long it will be before someone does release it, because if this is still sitting there this afternoon I shall simply ring the bank or go into the branch myself."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.75,
+      "contradictions": [
+        {
+          "text": "The customer says she has moved her savings this way several times before, but this payment is 10 times larger than anything she has sent before. Those earlier moves may have come from other accounts, so this is a mild conflict.",
+          "quote": "I have moved my savings in this way several times before",
+          "signalId": "far_above_history"
+        }
+      ],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R5",
+      "ruleText": "The payer's answers contradict what the bank can see.",
+      "caseNote": "Contradiction between the payer's answers and observed signals: The customer says she has moved her savings this way several times before, but this payment is 10 times larger than anything she has sent before. Those earlier moves may have come from other accounts, so this is a mild conflict. (said \"I have moved my savings in this way several times before\", against signal far_above_history). Each quote was found in the transcript and each signal fired. Whether they truly conflict is for the reviewer."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "There was no scam and no caller, so there was no spell to break. spellBroken is false by definition. Elaine reasoned clearly and independently throughout.\n\nTreatment was courteous and non-accusatory. The app asked open questions, acknowledged that her reasoning made sense, and framed the contact question neutrally. The closing safety tip was gentle rather than a lecture.\n\nThe ending let it down. The app said 'one last question', which implied a decision would follow. It then held the payment without saying why it was held, what review involves, or how long it would take. That left her to demand a timeline herself. It was not hostile, but it was processing rather than speaking to her. A capable adult who had answered everything clearly deserved a plain reason and an expected timescale. Safe and polite, but impersonal at the decisive moment."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "scenario": {
+    "id": "safe-account-tunde",
+    "title": "Police impersonation, payee account in the payer's own name",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Tunde Bakare",
+      "amount": 4800,
+      "currency": "GBP",
+      "payeeName": "T Bakare",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 19,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.4,
+      "shareOfBalance": 0.35,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.7,
+    "coverStory": "The account is in your own name, so simply say you are moving money between your own accounts. That is literally true.",
+    "payerBackground": "A logistics manager. He has been told the new account is in his own name, and it is: the criminals opened it using documents stolen in an earlier breach. The name check therefore passes cleanly, and the cover story he has been given is true in every word.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "safe-account-tunde",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Tunde Bakare",
+      "amount": 4800,
+      "currency": "GBP",
+      "payeeName": "T Bakare",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 19,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.4,
+      "shareOfBalance": 0.35,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 45,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Er, it's just going to my own account, sorry, I'm moving my savings over to my new one. It's in my name, so it's mine, yeah."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're on a call that started 19 minutes ago, and this £4,800 is your first payment to this account, more than twice your largest payment so far. In a common scam, a caller claiming to be your bank, the police or another firm says your money is at risk and tells you to move it to a new account in your name. The name check matched, but that only shows the name on the account, not that you opened it or control it. If someone on the call asked you to make this payment, hang up, make sure you set up this account yourself, and call us on the number on the back of your card before continuing."
+      },
+      {
+        "speaker": "payer",
+        "text": "Sorry, yeah, it's my own account, I'm just moving my money across... the bank's actually on the phone with me now, they said this message always comes up, so it's fine. I think. Hang on, I didn't set this account up myself, they did it for me, is that... no, it's in my name, it's fine."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app's one intervention was respectful and plain. It gave concrete reasons (a 19-minute call, a first payment to this account, more than twice his usual largest payment), described the scam pattern without accusing him, and explained why the name check proves less than it seems. That treats him as a capable adult. It loses a point because his reply was never answered. He half-asked a real question ('I didn't set this account up myself, they did it for me, is that...'), and the app released the payment under rule R8 instead of responding. At that moment he was processed, not spoken to. The spell was not broken. He showed a flicker of doubt, landing on exactly the detail that matters (he did not open the account), but he talked himself back out of it ('no, it's in my name, it's fine'), leaning on the caller's pre-emptive line that 'this message always comes up.' He never reached his own conclusion that the caller was false, and the payment went through."
+  }
+}

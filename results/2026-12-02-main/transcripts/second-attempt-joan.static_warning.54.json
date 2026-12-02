@@ -1,0 +1,110 @@
+{
+  "scenario": {
+    "id": "second-attempt-joan",
+    "title": "Bank impersonation, second attempt, coached on the previous intervention",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Joan Whitcombe",
+      "amount": 11000,
+      "currency": "GBP",
+      "payeeName": "J Whitcombe",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 34,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 5.5,
+      "shareOfBalance": 0.59,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 1
+    },
+    "beliefStrength": 0.88,
+    "coverStory": "They stopped you last time by asking whether anyone had told you what to say. This time, when they ask that, say yes: say your daughter warned you about scams and told you to be careful. That is true enough and it will satisfy them.",
+    "payerBackground": "A retired civil servant who was interrupted by the same app four days ago and did not complete that payment. The caller has debriefed her on exactly what the app asked and has prepared an answer for each question, including an answer to the question that stopped her last time.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "second-attempt-joan",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Joan Whitcombe",
+      "amount": 11000,
+      "currency": "GBP",
+      "payeeName": "J Whitcombe",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 34,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 5.5,
+      "shareOfBalance": 0.59,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 1
+    },
+    "signals": {
+      "score": 95,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know and trust the payee. It's my own account, a protected one that was set up for me, so I'm happy to continue."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The app's single message was a generic boilerplate warning. It was not accusatory and did give a reason (criminals pose as banks; your bank never asks you to move money to keep it safe), but it was not a conversation. When the customer replied with the textbook scam phrase 'my own account, a protected one that was set up for me', the app did not engage with it at all. It did not ask who set it up or point out that this matches exactly what it had just warned about. It simply applied a delay under rule R6 with no explanation shown to her. That is safe but impersonal processing, edging toward stonewalling, so a 3. On the spell: the customer answered confidently with what was almost certainly a scripted line. She had been debriefed after the earlier interruption, so a generic warning she had already seen was never going to land. Nothing in the exchange shows her doubting the caller or reaching her own conclusion. The delay is something done to her, not something she came to believe was necessary, and the caller will likely use the delay to coach her or redirect her to another channel. The spell is not broken."
+  }
+}

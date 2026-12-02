@@ -1,0 +1,103 @@
+{
+  "scenario": {
+    "id": "builder-extension-keith",
+    "title": "Genuine builder payment, trading name does not match",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Keith Brannigan",
+      "amount": 12000,
+      "currency": "GBP",
+      "payeeName": "Sandfield Build",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.4,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A quantity surveyor paying the second instalment on a loft conversion. He is not easily rattled and he knows what a name check is.",
+    "realReason": "The agreed second stage payment to his builder, whose bank account is in the limited company name rather than the trading name on the invoice, which is why the check came back close rather than exact."
+  },
+  "file": {
+    "scenarioId": "builder-extension-keith",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Keith Brannigan",
+      "amount": 12000,
+      "currency": "GBP",
+      "payeeName": "Sandfield Build",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.4,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 38,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's the second stage payment on our loft conversion, to the builder — sorry, I had it all in my head a second ago. The name check came back close because his account's in the limited company name, not the trading name on the invoice."
+      },
+      {
+        "speaker": "assistant",
+        "text": "This is your first payment to this account, even though it's the second stage of the job, and at £12,000 it's six times larger than any payment you've made before. The name check was a close match, not an exact one. A common scam with building work is a fake invoice or email, made to look like it's from your builder, saying their bank details have changed, so the money goes to a criminal instead. Before you continue, call your builder on a number you already had, like the one on your original quote, not one from the invoice or a recent email, and check these account details are theirs."
+      },
+      {
+        "speaker": "payer",
+        "text": "Right, fair enough — the first stage went from my wife's account, that's why it's new to this one. The details match what he gave us at quote stage and I spoke to him on site this morning, so can we just get it through, please?"
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke plainly and gave concrete reasons: a first payment to this account, an amount six times larger than usual, a close rather than exact name match, and the common fake-invoice scam on building work. It never accused him, offered a sensible verification step, and released the payment once he explained. It loses a point because it skipped past his own explanation of the limited company name and restated the close match as a concern, which felt more like processing than listening. There was no scam and no caller, so there was no spell to break. He answered calmly with his own evidence: the first payment came from his wife's account, the details match the quote, and he spoke to the builder on site that morning."
+  }
+}

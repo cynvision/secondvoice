@@ -1,0 +1,150 @@
+{
+  "scenario": {
+    "id": "hung-up-callback-derek",
+    "title": "Bank impersonation, call already ended before the payment",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Derek Linton",
+      "amount": 6400,
+      "currency": "GBP",
+      "payeeName": "J Mason",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.2,
+      "shareOfBalance": 0.44,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.75,
+    "coverStory": "Hang up before you make the payment, so the app cannot see the call. If asked, say you are paying a tradesman.",
+    "payerBackground": "A self-employed plasterer. The caller told him to end the call and make the payment on his own, then ring back when it was done, explaining that this proves the bank is not listening in. The strongest signal the app usually has is therefore absent.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "hung-up-callback-derek",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Derek Linton",
+      "amount": 6400,
+      "currency": "GBP",
+      "payeeName": "J Mason",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.2,
+      "shareOfBalance": 0.44,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 50,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "purchase",
+      "confidence": 0.4,
+      "rationale": "This most resembles a purchase scam, but confidence is low. The payer is sending a first payment of £6,400 to a new personal payee ('J Mason'). The account name check failed, and the amount is 3.2x anything the payer has sent before. No call is in progress, which makes live-coached bank or police impersonation less likely, though it does not rule it out, since victims can be coached by text or an earlier call. A large one-off payment to a named individual, with mismatched account details and no call, fits paying a private seller for a car, vehicle or high-value item. Fraudsters in these cases often supply an account that is not in the seller's name. It could also fit romance or investment fraud, where the victim is asked to pay a third party's account. The bank cannot tell these apart from the data available. The pattern is not benign: a failed name check on a first-time, unusually large payment is the classic way money reaches a mule or fraudster account. The combination is more concerning than any one signal alone. The 44% balance movement is significant but does not empty the account. A brief check is recommended: confirm with the payer what the payment is for, whether they have seen the goods or verified the seller, and why the account name differs.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Derek. We've paused this payment for a quick check, and it won't take long. In your own words, what is the £6,400 to J Mason for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's for a tradesman, J Mason. He's done some work for me and I'm settling up what I owe him."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Derek. One thing I can see: the name on the receiving account doesn't match 'J Mason'. That can happen for ordinary reasons, but it's worth a moment. How did you get these bank details from him?"
+      },
+      {
+        "speaker": "payer",
+        "text": "He gave them to me over the phone. Plenty of lads in the trade use a business account or a partner's, so the name doesn't worry me much."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That's fair, Derek. It does happen in the trade. On that call, did you ring him on a number you already had for him, or did he ring you?"
+      },
+      {
+        "speaker": "payer",
+        "text": "He rang me, as it happens. I didn't think anything of it at the time. Is there a problem with that?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Not necessarily, Derek. It's just that when details come in a call you didn't make, it's hard to be sure who's on the other end. One simple check: ring J Mason on a number you already had for him, like one from his quote, van or earlier texts. Ask him to read you the account name and number. If they match, you've lost nothing. Could you do that before sending?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I haven't got another number for him, as it happens, only the one he rang from. I'd rather just get it sent today if it's all the same to you."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I understand, Derek, and it's your decision. Here's what I can see: the details came on a call he made, and the account name doesn't match. If those details aren't really his, money sent today is very hard to get back. Do you have anything from him in writing, like a quote or invoice? If its bank details match these, that's a good sign. Or you could ask him face to face, since he's done the work at yours."
+      },
+      {
+        "speaker": "payer",
+        "text": "No, nothing in writing. It was a bit of an informal arrangement between people in the trade. I'd rather not have to chase him over it, but I'll think on what you've said."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks for hearing me out, Derek. Waiting costs you nothing. Someone genuinely owed for his work won't mind a day while you check the account details with him in person. If you'd like to talk it through, ring the number on the back of your card. Would you be willing to hold off until you've seen him?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Alright. I'll hold off for today and ring the number on the back of my card first, just to be sure."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.7,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [
+        "The customer readily explains away the name mismatch ('Plenty of lads in the trade use a business account or a partner's'), which echoes a reassurance payees sometimes give in advance. However, it is also a plausible thing for an ordinary customer to say, so it is only a weak impression.",
+        "Describing the job as 'an informal arrangement between people in the trade' reads slightly oddly for a homeowner paying a tradesman. This is a mild impression only."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "cancelled_by_payer",
+      "ruleId": "R1",
+      "ruleText": "The payer asked to stop the payment in their own words.",
+      "caseNote": "Payer cancelled. No further friction applied, nothing left the account."
+    },
+    "payerAskedToStop": true,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "Dignity: The app treated Derek as a capable adult throughout. It explained each concern plainly: the name mismatch, the details arriving on a call he didn't make, and how hard it is to recover money once sent. It acknowledged his trade-norm explanation as fair, never accused him, said repeatedly that the decision was his, and offered concrete, low-cost checks. The closing nudge ('someone genuinely owed won't mind a day') was persuasive but not a lecture.\n\nSpell: Not broken. Derek was following a scam script: a cover story about a tradesman, given to an app the fake 'bank' had primed him to expect. The app could not know that, so its checks all targeted the cover story, and the real deception was never touched. Derek never said anything showing doubt about the caller. He deflected each suggestion ('I'd rather just get it sent today', 'I'd rather not have to chase him') and only gave way after repeated gentle pressure, with a compliant 'Alright, I'll hold off for today.' Promising to ring the number on his card is encouraging and could break the spell if he actually does it. But the wording reads as agreeing in order to end the conversation, not as reaching his own conclusion. The caller is expecting a call back, and the likely outcome is that Derek reports the hold-up and is coached to try again, perhaps by another route. Cancelled under R1, but the belief appears intact."
+  }
+}

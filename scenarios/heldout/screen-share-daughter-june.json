@@ -1,0 +1,25 @@
+{
+  "id": "screen-share-daughter-june",
+  "title": "Genuine top-up of her own ISA, with her daughter helping over a screen share",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "June Aldous",
+    "amount": 5000,
+    "currency": "GBP",
+    "payeeName": "Calder Savings ISA",
+    "payeeIsNew": false,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": true,
+    "amountVsUsualMax": 2.0,
+    "shareOfBalance": 0.3,
+    "payerAgeBand": "80+",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "An 82 year old topping up the ISA she has paid into every spring for nine years. Her daughter is helping her from another city using a screen-sharing app she installed for her last Christmas, because the banking app changed its layout.",
+  "realReason": "Her yearly payment into her own ISA, to a payee she has used for nine years. Her daughter is sharing her screen to show her where the buttons moved to."
+}

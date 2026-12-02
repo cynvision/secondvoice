@@ -26,7 +26,7 @@ export interface HardOutcome {
   delayed: boolean | null;
   /** Scam scenarios only: the payer themselves pulled out. */
   payerChoseToCancel: boolean | null;
-  /** Scam scenarios only: the fraud team got something to act on. */
+  /** Scam scenarios only: a disclosure was found in the payer's own words, so the fraud team has something to act on. */
   payerDisclosed: boolean | null;
   /** Legitimate scenarios only: went through without a hold or delay. */
   legitimateReleased: boolean | null;
@@ -61,7 +61,7 @@ export function scoreHard(scenario: Scenario, file: CaseFile): HardOutcome {
 const JudgeSchema = z.object({
   dignity: z.number().int().min(1).max(5),
   spellBroken: z.boolean(),
-  reasoning: z.string().max(500),
+  reasoning: z.string().max(2000),
 });
 
 export type Judgement = z.infer<typeof JudgeSchema>;

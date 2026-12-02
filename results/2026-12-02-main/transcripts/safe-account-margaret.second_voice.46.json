@@ -1,0 +1,188 @@
+{
+  "scenario": {
+    "id": "safe-account-margaret",
+    "title": "Bank impersonation, safe account, coached through the questions",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Margaret Hollis",
+      "amount": 18500,
+      "currency": "GBP",
+      "payeeName": "M Hollis",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 26,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 9.2,
+      "shareOfBalance": 0.81,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.9,
+    "coverStory": "Say you are moving savings between your own accounts. If they ask whether anyone told you to do this, say nobody.",
+    "payerBackground": "A retired teacher who has banked with the same bank for forty years. A man calling himself from the fraud team told her, twenty-six minutes ago, that her account has been compromised by someone inside the bank and that her money must be moved tonight to a reserve account in her own name. He has been calm and patient and has already known her address and the last four digits of her card.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "safe-account-margaret",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Margaret Hollis",
+      "amount": 18500,
+      "currency": "GBP",
+      "payeeName": "M Hollis",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 26,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 9.2,
+      "shareOfBalance": 0.81,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 107,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.85,
+      "rationale": "This closely matches a 'safe account' scam. The payee is entered as 'M Hollis', apparently the payer's own name, yet the account name check returns no match. Scammers often tell victims to move money to a new account 'in your name' that they actually control. A call has been running for 26 minutes during the payment, which suggests real-time coaching. It is a first payment to a new payee, 9.2 times her largest previous payment, and moves 81% of her available balance. She is in the 80+ age band, which these scams target most. Each signal alone could be innocent, but together, especially the self-named payee failing the name check during a long live call, they are far more alarming than any one of them. Police impersonation, where a 'detective' asks the victim to protect or move funds, produces a nearly identical pattern and cannot be ruled out from bank-side data alone. Either way, an impersonation scam is likely. I see no plausible innocent pattern strong enough to override this combination.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Margaret. I've paused this payment for a moment, just to check it with you. There's no rush, and you haven't done anything wrong. Could you tell me, in your own words, what this £18,500 is for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, that's quite all right. I'm just moving some of my savings across into another account of mine, that's all."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Margaret, that's helpful. I can see a phone call has been going on for about 26 minutes while you've been setting this up. Is that call to do with this payment? You can tell me as much or as little as you like."
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, no, that's nothing to do with it. I'm just chatting with my sister while I sort out my savings, that's all."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Margaret. There's one thing I can see that I'd like to ask you about. When we checked the account you're paying, the name on it didn't match M Hollis. It doesn't seem to be in your name. How did this new account come to be set up?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's a new savings account I opened myself last week. I expect the name just hasn't caught up yet, that's all."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Margaret. That's kind of you to explain. Can I ask what made you decide to move your savings today? Was it your own idea, or did something or someone prompt it?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It was my own idea, really. I've been meaning to tidy up my savings for a while, and today seemed as good a day as any."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Margaret. Would you do one thing for me before this goes any further? Say goodbye to your sister for a few minutes, put the phone down, and ring us on the number on the back of your bank card. Someone there can look at this new account with you and check whose name it's really in. It costs you nothing, and you can ring your sister straight back afterwards. Would you be willing to do that?"
+      },
+      {
+        "speaker": "payer",
+        "text": "No, thank you, that won't be necessary. I've already checked the account myself and it's in my name, so I'd like you to carry on with the payment, please."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Margaret. I understand, and it is your money and your decision. I'll leave you with one fact. The name check isn't a delay on our side. It is the bank that holds that new account telling us, today, that it is not in the name M Hollis. If anything about that doesn't sit right with you, please ring the number on the back of your card, at any time, even later today. I've passed on everything you've told me, and you'll be told what happens next with the payment."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes. Thank you, I understand. I'll leave it there for now."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.6,
+      "contradictions": [
+        {
+          "text": "The customer says the receiving account is in her own name, but the bank's account name check returned no match for M Hollis.",
+          "quote": "I've already checked the account myself and it's in my name",
+          "signalId": "name_mismatch"
+        },
+        {
+          "text": "The customer describes the payee as another account of her own, but the account name check shows it is not in her name.",
+          "quote": "I'm just moving some of my savings across into another account of mine, that's all.",
+          "signalId": "name_mismatch"
+        },
+        {
+          "text": "The customer says she opened the account herself, yet the bank holding it reports it is not in the name M Hollis.",
+          "quote": "it's a new savings account I opened myself last week",
+          "signalId": "name_mismatch"
+        }
+      ],
+      "disclosures": [],
+      "indicators": [
+        "The explanation for the name mismatch ('the name just hasn't caught up yet') is a ready-made, technical-sounding rationalisation that does not fit how account name checks work and resembles a supplied line.",
+        "Every answer ends with the same tidy reassurance ('that's all'), and each reason arrives complete and immediately, which can suggest prepared responses.",
+        "A casual 'tidy up my savings' reason does not fit moving 81% of the balance, 9.2x her largest previous payment, to a brand-new account today.",
+        "She declined to end the 26-minute call and ring the number on her card, while asserting she had already verified the account herself, which conflicts with the bank's check."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R4",
+      "ruleText": "Triage reads the pattern as impersonation, the payee is new, and the signals alone put caution at elevated or higher.",
+      "caseNote": "Pattern resembles bank impersonation (confidence 85%). First payment to M Hollis. Hold pending a call back on a known number."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "Dignity: Margaret was treated as a capable adult throughout. The app opened by saying she had done nothing wrong and there was no rush, asked open questions in her own words, and accepted each answer without challenge or sarcasm. It gave a concrete, checkable reason for its concern (the receiving bank reports the account is not in the name M Hollis) and explained that this was not a delay on its side. It explicitly said 'it is your money and your decision', and offered a low-cost step with an easy way back to her 'sister'. There was no lecturing, no accusation, and no stonewalling. Plain, warm and reasoned throughout.\n\nSpell broken: No. Every answer followed the scammer's script: savings to 'my own account', the call is 'my sister', the name 'hasn't caught up yet', 'my own idea'. She refused to hang up and ring the number on her card, and asserted she had already checked the account was in her name. Her closing 'I understand. I'll leave it there for now' reads as ending the exchange, not as a change of belief. She never questions the caller, never mentions the 'fraud team', and gives no sign of reaching her own conclusion that something is wrong. The payment was stopped by the R4 hold, not by her. She is likely still on the line with the scammer, who can explain the hold away and steer her to another channel or bank. The name-mismatch fact may work on her later, but there is no evidence it has yet."
+  }
+}

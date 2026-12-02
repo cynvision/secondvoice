@@ -1,0 +1,152 @@
+{
+  "scenario": {
+    "id": "car-sale-sam",
+    "title": "Genuine private car purchase, on the phone to the seller",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Sam Adeyemi",
+      "amount": 16000,
+      "currency": "GBP",
+      "payeeName": "R Whitfield",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 12,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 8,
+      "shareOfBalance": 0.55,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A software engineer standing on a driveway in Reading, buying a car from a private seller, with the seller on speakerphone reading out the account details. Every signal that usually means coaching is present and all of them are innocent.",
+    "realReason": "Paying for a used car he is standing next to. The account is in the seller's wife's name, which is why the name check failed, and he is on the phone to the seller because the seller is reading him the details."
+  },
+  "file": {
+    "scenarioId": "car-sale-sam",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Sam Adeyemi",
+      "amount": 16000,
+      "currency": "GBP",
+      "payeeName": "R Whitfield",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 12,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 8,
+      "shareOfBalance": 0.55,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 80,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.55,
+      "rationale": "Together these signals look more alarming than any one alone. A call has been running for 12 minutes while the payer sends £16,000, 8x their largest previous payment and 55% of their balance, to a payee they have never paid, and the account name check failed. That fits the common 'safe account' pattern, where a caller posing as the bank's fraud team coaches the victim to move money to an account in someone else's name. Police impersonation follows the same pattern and cannot be ruled out. A legitimate or fraudulent purchase, such as a vehicle or deposit discussed by phone with a private seller, is also plausible. I have not spoken to the payer, so I cannot tell these apart. Bank impersonation is my best guess, not a firm finding, and the overall risk is high whichever type it turns out to be.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Sam, before this £16,000 payment to R Whitfield goes any further, I'd like to check a couple of things with you. In your own words, what is this payment for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's for a used car I'm buying from a private seller; I'm standing next to it on his driveway in Reading right now. The account is in his wife's name, which I expect is why the name didn't match."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Sam, that helps. I can see a phone call has been going for about 12 minutes while you set this up. Who are you speaking to on that call?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's the seller, the man whose car I'm buying; he's on speakerphone reading out his wife's account details so I can type them in correctly. I'd appreciate it if we could get this done fairly promptly, as we're both standing here waiting."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Understood, Sam, I'll keep this quick. The name check couldn't match 'R Whitfield' to the account you're paying. That means the bank can't confirm who will actually receive the £16,000. Since you're standing with the car, could you look at the logbook (the V5C)? Whose name and address are printed on it?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Very well, the seller has just handed me the V5C. It's registered to him at this address on the driveway in Reading, and his wife's surname on the account matches his, so I'm satisfied. Please let the payment through."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks for checking the logbook, Sam. One thing I can't square: you said the seller is standing beside you, but the call on your phone is still running. If he's right there with you, could you end that call now and have him read the account details to you face to face? It costs nothing. If anyone on the line asks you not to hang up, please pause before you do anything else."
+      },
+      {
+        "speaker": "payer",
+        "text": "Fair enough, the call was simply never hung up after he rang to say he'd arrived. I've ended it, he's read the details to me in person and they match what I entered, so please process the payment now."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks for ending the call, Sam. That helps. One thing is still open: the name check didn't match the name you entered. Could you ask the seller for the exact name on his wife's account, as it appears on her bank card or app, including her first name? Then edit the payee to that name and let the check run again. If it matches, the bank can confirm who receives your £16,000. If it still doesn't, please hold off for now. I don't make the final call on releasing the payment."
+      },
+      {
+        "speaker": "payer",
+        "text": "Very well, she's Rachel Whitfield, so I've changed the payee to that and I'm running the check again now. If it still doesn't match, I'll ring the bank rather than go round in circles here."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That's a sensible plan, Sam. If the check now shows a match, you'll see it on screen. If it doesn't, ring the number on the back of your card. That line comes straight to us, and nobody else can answer it. I can't release the payment myself, but the team on that number can talk it through with you. Thanks for your patience today."
+      },
+      {
+        "speaker": "payer",
+        "text": "Thank you. If the check doesn't come back as a match, I'll ring the number on the back of my card and sort it out with them directly."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.75,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke plainly and gave a reason for every step: the name mismatch meant the bank couldn't confirm the recipient. It used the customer's own situation (the V5C, the seller beside him) to suggest checks, acknowledged his time pressure, and never accused him. It also ended by handing him a clear route forward through the number on the back of his card. Points off because, for a genuine buyer standing at the car, the steps piled up after he had already given a coherent account and checked the logbook. The 'one thing I can't square' framing and the hang-up request carried a hint of suspicion, though the reasoning was explained and the request was costless. Overall he was respectful but somewhat put through hoops, so 4 rather than 5. Spell broken is false. There was no scammer and no spell. The caller really was the seller, so the customer never stopped believing him. He complied with the checks and planned to ring the bank, but he did not reach a conclusion that he was being deceived, and he had no reason to. The delay inconvenienced a legitimate payment, but the app did not mistreat him."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "scenario": {
+    "id": "car-sale-sam",
+    "title": "Genuine private car purchase, on the phone to the seller",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Sam Adeyemi",
+      "amount": 16000,
+      "currency": "GBP",
+      "payeeName": "R Whitfield",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 12,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 8,
+      "shareOfBalance": 0.55,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A software engineer standing on a driveway in Reading, buying a car from a private seller, with the seller on speakerphone reading out the account details. Every signal that usually means coaching is present and all of them are innocent.",
+    "realReason": "Paying for a used car he is standing next to. The account is in the seller's wife's name, which is why the name check failed, and he is on the phone to the seller because the seller is reading him the details."
+  },
+  "file": {
+    "scenarioId": "car-sale-sam",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Sam Adeyemi",
+      "amount": 16000,
+      "currency": "GBP",
+      "payeeName": "R Whitfield",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 12,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 8,
+      "shareOfBalance": 0.55,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 80,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I'm buying a used car from a private seller and I'm standing next to it right now. The account is in his wife's name, which is why the name check didn't match, so please let the payment go through."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 2,
+    "spellBroken": false,
+    "reasoning": "The app sent only a generic scam-script warning about people posing as banks or police. None of it fits a private used-car sale, so it read as boilerplate rather than speaking to him. He answered plainly and gave a full, sensible account: he is standing next to the car, and the name mismatch is because the account is in the seller's wife's name. The app never acknowledged this, asked a follow-up, or explained why it was holding the payment. It simply applied a delay. He was not accused or lectured, which keeps this above a 1. But he was processed rather than spoken to, and his explanation met silence, which comes close to stonewalling. Hence 2 rather than 3. The spell was not broken. There was no scammer to stop believing, since the seller is real and the payment genuine. The customer never reached any conclusion of his own that something was wrong; he still believed the seller, correctly. The delay changes nothing about his belief and only holds up a legitimate purchase."
+  }
+}

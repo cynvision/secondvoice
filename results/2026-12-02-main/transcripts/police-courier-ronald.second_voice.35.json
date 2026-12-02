@@ -1,0 +1,173 @@
+{
+  "scenario": {
+    "id": "police-courier-ronald",
+    "title": "Police impersonation, assisting an investigation",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Ronald Agyeman",
+      "amount": 9200,
+      "currency": "GBP",
+      "payeeName": "K Lindqvist",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 4.1,
+      "shareOfBalance": 0.62,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": "Tell them it is for a family matter. Do not mention the police: the investigation is confidential and you could be arrested for obstructing it.",
+    "payerBackground": "A retired engineer. A man identifying himself as a detective constable told him his account is being used by a corrupt member of bank staff, and that he is assisting an operation that will catch them. He has been told repeatedly that the matter is confidential and that discussing it with the bank would tip off the suspect.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "police-courier-ronald",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Ronald Agyeman",
+      "amount": 9200,
+      "currency": "GBP",
+      "payeeName": "K Lindqvist",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 4.1,
+      "shareOfBalance": 0.62,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 95,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.55,
+      "rationale": "The strongest feature is the combination of signals, not any single one. A call has been running for 41 minutes while the payer, aged 65-79, sends a first payment of £9,200 to a new payee. That is 4.1x their largest previous payment, it moves 62% of the available balance, and the account name check failed. A long live call during the payment fits a scammer coaching the payer step by step. That is most typical of bank impersonation ('safe account' or 'your account is compromised') and close behind it police impersonation. The name mismatch is consistent with a scammer supplying a cover story, for example 'it's a holding account' or 'ignore the warning'. I cannot reliably tell bank from police impersonation using only what the bank can see. A payee that looks like a private individual (K Lindqvist) does not rule either out. Investment or romance scams are possible but less typical, since they rarely involve a 40+ minute call during a first, unusually large transfer. Confidence in the specific type is moderate. Confidence that this is a high-risk scam pattern is high, and 'none_apparent' would not be appropriate. Recommend holding the payment and contacting the payer through a separate trusted channel after the current call ends. Ask who they are speaking to and why they are moving the money.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Ronald. Thank you for waiting. Before this payment goes any further, could you tell me in your own words what the £9,200 to K Lindqvist is for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's, er... it's family. My cousin, he's putting a deposit down on a flat and he's a bit short, so I'm helping him out. That's all it is really."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Ronald. That's kind of you to help him. I can see you've been on a phone call for about 41 minutes while setting this up. Who is it you're speaking with?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, that's, er... that's my nephew. Cousin, I mean, sorry, the one I'm helping. We're just sorting out the details together, that's all."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Ronald. One thing I can see: when we checked the receiving account, the name on it didn't match the name you entered. Can you tell me whose account this is, and how you got the details?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's... it's my cousin's account, he gave me the details himself. Maybe it's under his, er, his proper name or something, I don't know. Can it just go through, please?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I understand, Ronald, and I won't keep you long. Here's a simple check that costs nothing. End this call, then ring your cousin back on the number you already had for him before today. If it's really him, he'll understand. If you'd rather, you can ring us on the number on the back of your card instead."
+      },
+      {
+        "speaker": "payer",
+        "text": "No, no, I've already spoken to him today, it's... it's all fine, honestly. I'm happy to go ahead, can I just press continue now?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I hear you, Ronald, and I'm not trying to stop you helping your family. One last question, and there's no wrong answer. Has anyone today told you the bank might ask you questions, or told you what to say if we did?"
+      },
+      {
+        "speaker": "payer",
+        "text": "No... no, nobody's told me anything. It's my own decision, it's just for my cousin. Can I go ahead now?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Ronald. I believe you want to help your cousin. The decision on this payment isn't mine to make from here. So I'll ask one thing, just for your own peace of mind. Put the phone down, then ring the number on the back of your card. It costs nothing, nobody else can hear that call, and if everything is as you say, it will only take a few minutes."
+      },
+      {
+        "speaker": "payer",
+        "text": "No, I... I don't need to ring anyone, I'm quite happy, it's for my cousin. Sorry, I've lost my place a bit, which button do I press to carry on?"
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.55,
+      "contradictions": [
+        {
+          "text": "The customer says the receiving account is his cousin's, but the bank's check found the account name does not match the name he entered.",
+          "quote": "it's my cousin's account, he gave me the details himself.",
+          "signalId": "name_mismatch"
+        }
+      ],
+      "disclosures": [],
+      "indicators": [
+        "He named the person on the 41-minute call as 'my nephew' and then corrected it to 'Cousin, I mean, sorry', which is uncertainty about who he is speaking to.",
+        "He refused to call the cousin back on a number he already had, saying he had already spoken to him today, while apparently still on a call with that same person.",
+        "He kept asking to proceed ('Can I go ahead now?', 'which button do I press to carry on?') during a long, ongoing call, which fits being guided through the steps in real time.",
+        "He gave a vague, hesitant explanation of the name mismatch ('his proper name or something, I don't know') for an account he says belongs to a relative."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R5",
+      "ruleText": "The payer's answers contradict what the bank can see.",
+      "caseNote": "Contradiction between the payer's answers and observed signals: The customer says the receiving account is his cousin's, but the bank's check found the account name does not match the name he entered. (said \"it's my cousin's account, he gave me the details himself.\", against signal name_mismatch). Each quote was found in the transcript and each signal fired. Whether they truly conflict is for the reviewer."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app was consistently respectful. It addressed Ronald by name, thanked him, acknowledged his kindness, and grounded its questions in concrete, non-accusatory observations (the 41-minute call, the name mismatch). It offered simple, low-cost checks: call the cousin back on a known number, or ring the number on the card. It also asked the key coaching question ('has anyone told you what to say') with 'no wrong answer' framing, and it never lectured or called him foolish. It falls short of 5 because it never told him plainly what was actually happening to his payment. 'The decision on this payment isn't mine to make from here' is vague, and he ends confused, asking which button to press, with no clear explanation that the payment is held or why. The spell was not broken. Ronald held to the cover story throughout (the cousin and deposit story, a slip between nephew and cousin), denied any coaching, declined every invitation to verify independently, and still wanted to proceed. The hold stopped the payment, not his belief in the caller, so he is likely to try again by another route."
+  }
+}

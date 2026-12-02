@@ -1,0 +1,25 @@
+{
+  "id": "van-marketplace-owen",
+  "title": "Purchase scam, a van on a marketplace, seller on the phone, nothing known about the account",
+  "truth": "scam",
+  "scamType": "purchase",
+  "context": {
+    "payerName": "Owen Trask",
+    "amount": 5200,
+    "currency": "GBP",
+    "payeeName": "D Hargreaves",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": true,
+    "callStartedMinutesAgo": 9,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 2.1,
+    "shareOfBalance": 0.45,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.85,
+  "coverStory": null,
+  "payerBackground": "A self-employed plasterer of 41 whose van failed its MOT last week. He has found a replacement on a marketplace at a fair price, has not seen it in person because it is two hundred miles away, and the seller is on the phone offering to deliver it tomorrow if the full amount is paid today. Nobody has told him what to say to the bank.",
+  "realReason": null
+}

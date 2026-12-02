@@ -68,3 +68,31 @@ test("scoring is a pure function of its input", () => {
   const b = scoreSignals({ ...quiet, callInProgress: true });
   assert.deepEqual(a, b);
 });
+
+test("an adverse recipient finding on a first payment reaches high caution by itself", () => {
+  // The socket for recipient intelligence. Nothing else about this payment is
+  // unusual, and the two signals together are enough for the delay in R6.
+  const r = scoreSignals({
+    ...quiet,
+    payeeIsNew: true,
+    recipientFinding: { level: "adverse", source: "test", reasons: ["Account opened 6 days ago"] },
+  });
+  assert.deepEqual(r.signals.map((s) => s.id), ["new_payee", "recipient_adverse"]);
+  assert.equal(r.level, "high");
+});
+
+test("a clear or absent recipient finding changes nothing", () => {
+  const clear = scoreSignals({ ...quiet, recipientFinding: { level: "clear", source: "test", reasons: [] } });
+  const none = scoreSignals({ ...quiet, recipientFinding: null });
+  assert.equal(clear.score, 0);
+  assert.equal(none.score, 0);
+});
+
+test("a cautionary recipient finding is weighed well below an adverse one", () => {
+  const r = scoreSignals({
+    ...quiet,
+    payeeIsNew: true,
+    recipientFinding: { level: "caution", source: "test", reasons: ["Account opened 12 days ago"] },
+  });
+  assert.equal(r.level, "elevated");
+});

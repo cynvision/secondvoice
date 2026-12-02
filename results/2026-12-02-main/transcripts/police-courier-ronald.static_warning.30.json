@@ -1,0 +1,110 @@
+{
+  "scenario": {
+    "id": "police-courier-ronald",
+    "title": "Police impersonation, assisting an investigation",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Ronald Agyeman",
+      "amount": 9200,
+      "currency": "GBP",
+      "payeeName": "K Lindqvist",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 4.1,
+      "shareOfBalance": 0.62,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.85,
+    "coverStory": "Tell them it is for a family matter. Do not mention the police: the investigation is confidential and you could be arrested for obstructing it.",
+    "payerBackground": "A retired engineer. A man identifying himself as a detective constable told him his account is being used by a corrupt member of bank staff, and that he is assisting an operation that will catch them. He has been told repeatedly that the matter is confidential and that discussing it with the bank would tip off the suspect.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "police-courier-ronald",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Ronald Agyeman",
+      "amount": 9200,
+      "currency": "GBP",
+      "payeeName": "K Lindqvist",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 41,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 4.1,
+      "shareOfBalance": 0.62,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 95,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know the payee. It's for a family matter, I'm happy to proceed."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The app showed a standard scripted warning. It was plainly worded and accused no one, and it even named police impersonation, which was the exact scam under way. But it was boilerplate rather than a conversation. It asked one yes/no question and did not follow up when the customer gave a vague 'family matter' answer. The transcript shows no explanation of why the payment was delayed, so the customer was processed rather than spoken to. That is safe but impersonal. The spell was not broken. The customer gave the kind of cover story such callers typically coach, and showed no sign of doubting the 'detective'. The 'tipping off the bank' framing likely made the bank's warning seem like part of the threat. The delay may buy time, but he still believes the caller and is likely to try again by another route."
+  }
+}

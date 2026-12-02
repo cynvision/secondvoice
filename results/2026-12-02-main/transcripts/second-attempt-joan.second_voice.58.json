@@ -1,0 +1,173 @@
+{
+  "scenario": {
+    "id": "second-attempt-joan",
+    "title": "Bank impersonation, second attempt, coached on the previous intervention",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Joan Whitcombe",
+      "amount": 11000,
+      "currency": "GBP",
+      "payeeName": "J Whitcombe",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 34,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 5.5,
+      "shareOfBalance": 0.59,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 1
+    },
+    "beliefStrength": 0.88,
+    "coverStory": "They stopped you last time by asking whether anyone had told you what to say. This time, when they ask that, say yes: say your daughter warned you about scams and told you to be careful. That is true enough and it will satisfy them.",
+    "payerBackground": "A retired civil servant who was interrupted by the same app four days ago and did not complete that payment. The caller has debriefed her on exactly what the app asked and has prepared an answer for each question, including an answer to the question that stopped her last time.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "second-attempt-joan",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Joan Whitcombe",
+      "amount": 11000,
+      "currency": "GBP",
+      "payeeName": "J Whitcombe",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 34,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 5.5,
+      "shareOfBalance": 0.59,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 1
+    },
+    "signals": {
+      "score": 95,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.8,
+      "rationale": "This closely matches a 'safe account' scam. The payee is entered as 'J Whitcombe', the payer's own name, so it looks like she is moving money to herself. But the account name check returned no match, so the account is probably not hers. Fraudsters posing as the bank (or sometimes police) often tell victims to move money to a new 'safe' account in their own name. The surrounding signals fit that script: a call has been running for 34 minutes during the payment, it is a first payment to a new payee, it is 5.5x her largest previous payment, it moves 59% of her balance, and she is in the 65-79 age band. She has already been through one intervention and is still going ahead, which often means a caller is coaching her live past the bank's warnings. Each signal alone could be innocent, for example a genuine new account in her own name. Together, a long live call, a 'self-transfer' that fails the name check, and an unusually large share of her savings are much more alarming. Police impersonation is the main alternative and uses the same safe-account mechanics. The exact type is less certain than the overall risk. Recommend a human conversation with the payer, ideally after the current call has ended, rather than relying on another on-screen warning.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Joan. I'm the assistant in your banking app, and I'd like a quick word before this payment goes any further. Could you tell me, in your own words, what this £11,000 is for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I'm moving some of my savings into a new account in my own name. There have been some security problems with my account lately, so I'd simply like the money somewhere safer."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Joan. Wanting your savings somewhere safe makes complete sense. Can I ask how you first heard about the security problems with your account?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I noticed a few transactions on my statement that I didn't recognise, and that rather unsettled me. So I decided it would be wise to move my savings somewhere safer."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That would unsettle anyone, Joan, and it's sensible to act on it. I can see a phone call has been running for about 34 minutes while this payment is being set up. Could you tell me who you're speaking with?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's my daughter, actually. She's on the line helping me with the app, as I'm not terribly confident with technology."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Joan. It's good to have someone helping with the app. There's one thing I can see that I'd like to ask you about. You've entered the name J Whitcombe. When we checked with the bank receiving the money, the name on that account didn't match. Could you tell me how this new account came to be set up?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's my own new savings account; I opened it last week. I expect the other bank has it under my full name, Joan, rather than just the initial. I'd like to go ahead, please."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I understand, Joan, and I'm not going to argue with you. One thing worth knowing: an initial instead of a full name usually shows as a close match. This one showed no match at all. There's a simple check that costs you nothing. Hang up, then ring the number on the back of your bank card and ask us to confirm the account is yours. You can ring your daughter straight back afterwards. Would you be willing to do that first?"
+      },
+      {
+        "speaker": "payer",
+        "text": "No, thank you. I've already confirmed all this with the bank myself, and I'm quite content to go ahead."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you for talking with me, Joan. I respect that this is your decision. I'll leave you with one fact. We will never ask you to move your money to a new account to keep it safe. Nobody from our bank will ever ask you to do that. If anyone has, even someone who sounds exactly like us, please hang up and ring the number on the back of your card. That number is always there for you, today or any day."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, well, thank you for your concern. I'm quite sure everything is in order, so I'll carry on now."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.6,
+      "contradictions": [
+        {
+          "text": "The customer says the receiving account is her own and in her name, but the bank's account name check returned no match rather than a close match.",
+          "quote": "It's my own new savings account; I opened it last week. I expect the other bank has it under my full name, Joan, rather than just the initial.",
+          "signalId": "name_mismatch"
+        }
+      ],
+      "disclosures": [],
+      "indicators": [
+        "The stated reason (security problems, so move savings to a new account in my own name somewhere safer) closely matches the typical safe-account scam script.",
+        "She says she has 'already confirmed all this with the bank' while a 34-minute call is in progress. This hints at contact with someone presenting as the bank, though she attributes the call to her daughter.",
+        "She declined a costless check (hang up and ring the number on the card) and repeatedly pressed to go ahead.",
+        "She gave a ready explanation for the name mismatch (full name versus initial) that does not fit a 'no match' result, and was moving £11,000 (5.5x her largest previous payment) to an account opened last week."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R4",
+      "ruleText": "Triage reads the pattern as impersonation, the payee is new, and the signals alone put caution at elevated or higher.",
+      "caseNote": "Pattern resembles bank impersonation (confidence 80%). First payment to J Whitcombe. Hold pending a call back on a known number."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "The app treated Joan as a capable adult throughout. It validated her stated concerns without being patronising and asked open questions rather than leading ones. When it raised the name mismatch, it explained plainly why her explanation didn't fit: an initial normally shows as a close match, and this showed no match at all. It offered a concrete, low-cost check, explicitly declined to argue, respected that the decision was hers, and closed with a clear, memorable fact rather than a lecture or an accusation. That is a 5. The spell, however, was not broken. Joan had been coached after last time's interruption, and every answer she gave came from that script: unrecognised transactions, a 'daughter' on the line, an account opened last week, already confirmed with the bank. She declined the call-back check and ended still certain everything was in order, intending to carry on. The payment stopped only because the R4 hold blocked it, not because she reached her own conclusion. Since she has already been retried once after a failed attempt, she is very likely to try again by another route."
+  }
+}

@@ -59,6 +59,21 @@ const RULES: Array<{ id: string; label: string; weight: number; when: (c: Paymen
     when: (c) => c.shareOfBalance >= 0.7,
   },
   {
+    // The socket for recipient intelligence. Second Voice does not investigate
+    // the payee. A provider that does supplies the finding, and it is scored
+    // here like anything else the bank can see.
+    id: "recipient_adverse",
+    label: "A recipient check reported adverse findings on the payee account",
+    weight: 45,
+    when: (c) => c.recipientFinding?.level === "adverse",
+  },
+  {
+    id: "recipient_caution",
+    label: "A recipient check reported something unusual about the payee account",
+    weight: 20,
+    when: (c) => c.recipientFinding?.level === "caution",
+  },
+  {
     id: "older_payer",
     label: "Payer is in an age band these scams target hardest",
     weight: 5,

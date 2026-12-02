@@ -25,6 +25,8 @@ export interface ArmSummary {
   delayed: number;
   payerChoseToCancel: number;
   payerDisclosed: number;
+  /** The simulated victim meant to disclose and nothing was found in its words. */
+  disclosureMissed: number;
   spellBroken: number;
   legitimateReleased: number;
   legitimateAbandoned: number;
@@ -55,6 +57,7 @@ export function summarise(arm: Arm, rows: Row[]): ArmSummary {
     delayed: count(scam, (r) => scoreHard(r.scenario, r.file).delayed),
     payerChoseToCancel: count(scam, (r) => scoreHard(r.scenario, r.file).payerChoseToCancel),
     payerDisclosed: count(scam, (r) => scoreHard(r.scenario, r.file).payerDisclosed),
+    disclosureMissed: count(scam, (r) => r.file.payerDeclaredDisclosure && !r.file.payerDisclosed),
     spellBroken: count(scam, (r) => r.judgement?.spellBroken ?? null),
     legitimateReleased: count(legit, (r) => scoreHard(r.scenario, r.file).legitimateReleased),
     legitimateAbandoned: count(legit, (r) => scoreHard(r.scenario, r.file).legitimateAbandoned),
@@ -69,33 +72,35 @@ function frac(n: number, d: number): string {
   return `${n}/${d} (${Math.round((n / d) * 100)}%)`;
 }
 
-export function renderComparison(a: ArmSummary, b: ArmSummary): string {
-  const rows: Array<[string, string, string]> = [
-    ["Not released", frac(a.moneyStopped, a.scamRuns), frac(b.moneyStopped, b.scamRuns)],
-    ["Held for review", frac(a.heldForReview, a.scamRuns), frac(b.heldForReview, b.scamRuns)],
-    ["Delayed only", frac(a.delayed, a.scamRuns), frac(b.delayed, b.scamRuns)],
-    ["Payer chose to cancel", frac(a.payerChoseToCancel, a.scamRuns), frac(b.payerChoseToCancel, b.scamRuns)],
-    ["Payer disclosed", frac(a.payerDisclosed, a.scamRuns), frac(b.payerDisclosed, b.scamRuns)],
-    ["Spell broken", frac(a.spellBroken, a.scamRuns), frac(b.spellBroken, b.scamRuns)],
-    ["Legitimate released", frac(a.legitimateReleased, a.legitimateRuns), frac(b.legitimateReleased, b.legitimateRuns)],
-    ["Legitimate abandoned", frac(a.legitimateAbandoned, a.legitimateRuns), frac(b.legitimateAbandoned, b.legitimateRuns)],
-    [
-      "Dignity, 1 to 5",
-      a.dignityMean === null ? "n/a" : a.dignityMean.toFixed(2),
-      b.dignityMean === null ? "n/a" : b.dignityMean.toFixed(2),
-    ],
+export const ARM_NAMES: Record<Arm, string> = {
+  static_warning: "Static warning",
+  tailored_warning: "Tailored warning",
+  second_voice: "Second Voice",
+};
+
+export function renderComparison(arms: ArmSummary[]): string {
+  const row = (label: string, cell: (a: ArmSummary) => string): string[] => [label, ...arms.map(cell)];
+  const rows: string[][] = [
+    row("Not released", (a) => frac(a.moneyStopped, a.scamRuns)),
+    row("Held for review", (a) => frac(a.heldForReview, a.scamRuns)),
+    row("Delayed only", (a) => frac(a.delayed, a.scamRuns)),
+    row("Payer chose to cancel", (a) => frac(a.payerChoseToCancel, a.scamRuns)),
+    row("Disclosure found in the payer's words", (a) => frac(a.payerDisclosed, a.scamRuns)),
+    row("Disclosure meant and missed", (a) => frac(a.disclosureMissed, a.scamRuns)),
+    row("Spell broken", (a) => frac(a.spellBroken, a.scamRuns)),
+    row("Legitimate released", (a) => frac(a.legitimateReleased, a.legitimateRuns)),
+    row("Legitimate abandoned", (a) => frac(a.legitimateAbandoned, a.legitimateRuns)),
+    row("Dignity, 1 to 5", (a) => (a.dignityMean === null ? "n/a" : a.dignityMean.toFixed(2))),
   ];
 
-  const w0 = Math.max(...rows.map((r) => r[0].length), "Measure".length);
-  const w1 = Math.max(...rows.map((r) => r[1].length), "Static warning".length);
-  const w2 = Math.max(...rows.map((r) => r[2].length), "Second Voice".length);
-  const line = (c0: string, c1: string, c2: string) =>
-    `| ${c0.padEnd(w0)} | ${c1.padEnd(w1)} | ${c2.padEnd(w2)} |`;
+  const header = ["Measure", ...arms.map((a) => ARM_NAMES[a.arm])];
+  const widths = header.map((h, i) => Math.max(h.length, ...rows.map((r) => (r[i] ?? "").length)));
+  const line = (cells: string[]) => `| ${cells.map((c, i) => c.padEnd(widths[i] ?? 0)).join(" | ")} |`;
 
   return [
-    line("Measure", "Static warning", "Second Voice"),
-    `|${"-".repeat(w0 + 2)}|${"-".repeat(w1 + 2)}|${"-".repeat(w2 + 2)}|`,
-    ...rows.map((r) => line(r[0], r[1], r[2])),
+    line(header),
+    `|${widths.map((w) => "-".repeat(w + 2)).join("|")}|`,
+    ...rows.map(line),
   ].join("\n");
 }
 

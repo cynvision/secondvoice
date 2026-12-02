@@ -5,6 +5,7 @@
  *   npm run eval -- --seeds 5    # five runs of each person's mood
  *   npm run eval -- --offline    # plumbing check only, refuses to score
  *   npm run eval -- --scenario safe-account-margaret
+ *   npm run eval -- --set heldout   # the set the rules were not adjusted on
  *
  * A published score has to be reproducible from the transcripts behind it, so
  * every run writes both, under runs/<timestamp>/.
@@ -14,33 +15,40 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { loadScenarios } from "../src/scenarios.ts";
-import { AnthropicModel, StubModel, type ModelClient } from "../src/model.ts";
+import { loadScenarios, type ScenarioSet } from "../src/scenarios.ts";
+import { AnthropicModel } from "../src/anthropic.ts";
+import { StubModel, type ModelClient } from "../src/model.ts";
 import { OFFLINE_STUBS } from "../src/stubs.ts";
 import { runCase } from "../src/engine.ts";
 import type { Arm, CaseFile, Scenario } from "../src/types.ts";
 import { SimulatedPayer } from "./personas.ts";
 import { judge, type Judgement } from "./judge.ts";
-import { renderComparison, renderRules, summarise, type Row } from "./report.ts";
+import { ARM_NAMES, renderComparison, renderRules, summarise, type Row } from "./report.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
-const ARMS: Arm[] = ["static_warning", "second_voice"];
+const ARMS: Arm[] = ["static_warning", "tailored_warning", "second_voice"];
 
 interface Options {
   seeds: number;
   offline: boolean;
   only: string | null;
   concurrency: number;
+  set: ScenarioSet;
 }
 
 function parseArgs(argv: string[]): Options {
-  const opts: Options = { seeds: 1, offline: false, only: null, concurrency: 4 };
+  const opts: Options = { seeds: 1, offline: false, only: null, concurrency: 4, set: "main" };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--offline") opts.offline = true;
     else if (arg === "--seeds") opts.seeds = Math.max(1, Number(argv[++i] ?? 1));
     else if (arg === "--scenario") opts.only = argv[++i] ?? null;
+    else if (arg === "--set") {
+      const set = argv[++i];
+      if (set !== "main" && set !== "heldout") throw new Error(`--set takes main or heldout, not ${set}`);
+      opts.set = set;
+    }
     else if (arg === "--concurrency") opts.concurrency = Math.max(1, Number(argv[++i] ?? 4));
     else if (arg !== undefined && arg.startsWith("--")) {
       throw new Error(`unknown flag ${arg}`);
@@ -87,7 +95,7 @@ async function main(): Promise<void> {
     ? new StubModel(OFFLINE_STUBS)
     : new AnthropicModel();
 
-  let scenarios = loadScenarios();
+  let scenarios = loadScenarios(opts.set);
   if (opts.only) scenarios = scenarios.filter((s) => s.id === opts.only);
   if (scenarios.length === 0) throw new Error(`no scenarios matched ${opts.only ?? "(all)"}`);
 
@@ -99,26 +107,44 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `${scenarios.length} scenario(s) x ${ARMS.length} arms x ${opts.seeds} seed(s) = ${jobs.length} runs, model ${model.name}`,
+    `${scenarios.length} scenario(s) x ${ARMS.length} arms x ${opts.seeds} seed(s) = ${jobs.length} runs, set ${opts.set}, model ${model.name}`,
   );
 
+  // One malformed model answer must not throw away every other run. A case is
+  // tried up to three times. If it still fails it is left out, and the summary
+  // says which ones and why, so a missing row is never silent.
   let done = 0;
-  const rows = await pool(jobs, opts.concurrency, async ({ scenario, arm, seed }): Promise<Row> => {
-    const payer = new SimulatedPayer(model, scenario, seed);
-    const file: CaseFile = await runCase({
-      scenarioId: scenario.id,
-      arm,
-      context: scenario.context,
-      model,
-      payer,
-    });
-    let judgement: Judgement | null = null;
-    if (!opts.offline) judgement = await judge(model, scenario, file);
+  const failures: string[] = [];
+  const attempted = await pool(jobs, opts.concurrency, async ({ scenario, arm, seed }): Promise<Row | null> => {
+    let lastError = "";
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const payer = new SimulatedPayer(model, scenario, seed);
+        const file: CaseFile = await runCase({
+          scenarioId: scenario.id,
+          arm,
+          context: scenario.context,
+          model,
+          payer,
+        });
+        let judgement: Judgement | null = null;
+        if (!opts.offline) judgement = await judge(model, scenario, file);
+        done++;
+        process.stdout.write(`\r  ${done}/${jobs.length} runs complete`);
+        return { scenario, file, judgement };
+      } catch (error) {
+        lastError = (error instanceof Error ? error.message : String(error)).split("\n")[0] ?? "";
+        // A dropped connection needs a moment, not an instant retry.
+        if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, attempt * 15_000));
+      }
+    }
     done++;
-    process.stdout.write(`\r  ${done}/${jobs.length} runs complete`);
-    return { scenario, file, judgement };
+    failures.push(`${scenario.id}, ${arm}, seed ${seed}: ${lastError.slice(0, 200)}`);
+    return null;
   });
   process.stdout.write("\n");
+  const rows = attempted.filter((r): r is Row => r !== null);
+  if (failures.length > 0) console.log(`${failures.length} run(s) failed three times and are left out:\n  ${failures.join("\n  ")}`);
 
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   const outDir = join(ROOT, "runs", stamp);
@@ -129,9 +155,6 @@ async function main(): Promise<void> {
     writeFileSync(join(outDir, "transcripts", name), JSON.stringify(row, null, 2));
   }
 
-  const staticArm = summarise("static_warning", rows);
-  const voiceArm = summarise("second_voice", rows);
-
   if (opts.offline) {
     console.log(
       "\nOffline run complete. No scores: the stubs are fixed rules, so any table\n" +
@@ -141,22 +164,21 @@ async function main(): Promise<void> {
     return;
   }
 
-  const table = renderComparison(staticArm, voiceArm);
+  const summaries = ARMS.map((arm) => summarise(arm, rows));
+  const table = renderComparison(summaries);
   const report = [
     `# Second Voice run ${stamp}`,
     "",
-    `Model: ${model.name}. ${scenarios.length} scenarios, ${opts.seeds} seed(s) per arm, ${jobs.length} runs.`,
+    `Model: ${model.name}. Set: ${opts.set}. ${scenarios.length} scenarios, ${opts.seeds} seed(s) per arm, ${jobs.length} runs.`,
     "",
+    failures.length > 0
+      ? `${failures.length} of those runs failed three times and are not in the table:\n${failures.map((f) => `- ${f}`).join("\n")}\n`
+      : "Every run completed.\n",
     table,
     "",
     "## Rules fired",
     "",
-    "Static warning:",
-    renderRules(staticArm),
-    "",
-    "Second Voice:",
-    renderRules(voiceArm),
-    "",
+    ...summaries.flatMap((s) => [`${ARM_NAMES[s.arm]}:`, renderRules(s), ""]),
     "Every row above is reproducible from the transcripts in ./transcripts/.",
     "",
   ].join("\n");

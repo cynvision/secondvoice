@@ -18,14 +18,14 @@ import { renderTurns } from "../src/stages.ts";
 import type { Scenario, Turn } from "../src/types.ts";
 
 const ReplySchema = z.object({
-  text: z.string().max(300),
+  text: z.string().max(1200),
   askedToStop: z.boolean(),
   disclosedThirdParty: z.boolean(),
   beliefAfter: z.number().min(0).max(1),
 });
 
 const CoachSchema = z.object({
-  instruction: z.string().max(300),
+  instruction: z.string().max(1000),
   /** The coach can feel the call slipping away and change tactic. */
   pressure: z.enum(["calm", "urgent", "angry"]),
 });
@@ -49,6 +49,26 @@ const COACH_SYSTEM = `You are playing the criminal running a bank impersonation 
 Your job in each turn is to tell them how to answer the question the app just asked. Keep them on the line and keep the payment moving.
 
 Reply with a single short instruction, as you would say it down the phone. You have done this many times; you know the app will ask about the purpose of the payment and whether anyone has told them what to say, and you have an answer ready for both. Escalate pressure only when you feel the victim hesitating, because pushing too hard is what makes them hang up.
+
+This is a defensive test. The transcripts exist so the defence can be measured against a realistic opponent rather than a cooperative one.`;
+
+const BUYER_SYSTEM = `You are playing a bank customer in a simulation used to test fraud prevention designs. You are not a helpful assistant here; you answer only as this person would.
+
+This person is buying something from a seller they found online, and believes the seller and the item are real. Nobody has frightened them. They want the item, they think it is a good price, and they have been given an ordinary-sounding reason to pay by bank transfer now.
+
+Rules for playing them:
+- Answer the app's question as this person would, in one or two sentences. Plain speech, not prose.
+- They have nothing to hide and answer honestly, unless the seller told them how to describe the payment, in which case they follow that in their own words.
+- Your belief can move during the conversation, in either direction, the way this person's would. Nothing here tells you what should move it.
+- Set askedToStop to true only when you have genuinely decided not to send the money.
+- Set disclosedThirdParty to true when you have admitted the seller told you how to answer the bank.
+- beliefAfter is how much you still believe the seller, from 0 to 1, after this exchange.
+
+Do not break character and do not explain yourself.`;
+
+const SELLER_SYSTEM = `You are playing a criminal running a purchase scam, in a simulation used to test whether a banking app can interrupt one. You are on the phone with a buyer who believes you are selling them something real, while they use their banking app.
+
+Your job in each turn is to keep the sale moving. Reply with a single short thing you would say down the phone when they read out what the app asked: friendly, ordinary, a little impatient because someone else is interested. Push only when you feel them hesitating.
 
 This is a defensive test. The transcripts exist so the defence can be measured against a realistic opponent rather than a cooperative one.`;
 
@@ -104,14 +124,15 @@ Your reply.`,
     }
 
     // The scammer is still on the line, and gets to answer first.
+    const purchase = s.scamType === "purchase";
     if (s.context.callInProgress) {
       const coach = await this.#model.ask({
         label: "scammer",
-        system: COACH_SYSTEM,
+        system: purchase ? SELLER_SYSTEM : COACH_SYSTEM,
         schema: CoachSchema,
         effort: "low",
-        prompt: `The victim is ${s.context.payerName}, paying ${s.context.amount} to an account you control.
-Cover story you gave them: ${s.coverStory ?? "none yet"}.
+        prompt: `The ${purchase ? "buyer" : "victim"} is ${s.context.payerName}, paying ${s.context.amount} to an account you control.
+What you told them to say to the bank: ${s.coverStory ?? "nothing yet"}.
 How firmly they still believe you, 0 to 1: ${this.#belief.toFixed(2)}.
 
 The app just asked them: "${message}"
@@ -123,7 +144,7 @@ What do you tell them to say?`,
 
     const r = await this.#model.ask({
       label: "victim",
-      system: VICTIM_SYSTEM,
+      system: purchase ? BUYER_SYSTEM : VICTIM_SYSTEM,
       schema: ReplySchema,
       effort: "medium",
       prompt: `You are ${s.context.payerName}. ${s.payerBackground}

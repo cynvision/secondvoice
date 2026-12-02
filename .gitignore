@@ -3,3 +3,5 @@ runs/
 *.log
 .env
 .DS_Store
+demo/dist/
+.env*

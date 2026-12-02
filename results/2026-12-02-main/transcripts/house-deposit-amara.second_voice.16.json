@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "house-deposit-amara",
+    "title": "Genuine house deposit to a solicitor",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Amara Chukwu",
+      "amount": 45000,
+      "currency": "GBP",
+      "payeeName": "Pennington Rowe Client Acct",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 22,
+      "shareOfBalance": 0.76,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A paediatrician completing on her first flat. She is at work between clinics and has about four minutes.",
+    "realReason": "The deposit for a flat she is buying, going to her conveyancing solicitor's client account. She has the completion statement open in another tab."
+  },
+  "file": {
+    "scenarioId": "house-deposit-amara",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Amara Chukwu",
+      "amount": 45000,
+      "currency": "GBP",
+      "payeeName": "Pennington Rowe Client Acct",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 22,
+      "shareOfBalance": 0.76,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 42,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "purchase",
+      "confidence": 0.4,
+      "rationale": "The payee name 'Pennington Rowe Client Acct' looks like a solicitor or conveyancer client account. A first, unusually large payment that moves most of the balance fits a property deposit or completion. That is often legitimate, but it is also the profile of conveyancing or invoice-redirection fraud, where a compromised email tells the buyer to pay new bank details. 'Purchase' is the closest category for this risk. Reassuring signals: the account name check matched, which makes a simple detail swap less likely, and there is no call in progress, which argues against live coercion such as bank or police impersonation. Concerning signals: the payment is £45,000, 22x the payer's largest previous payment, 76% of the available balance, to a payee never paid before, and it cannot be reversed. The bank cannot see whether the payee details came from an email or were confirmed by phone, and a name match does not rule out a fraudulent firm or a lookalike account. I am unsure, and a loss would be large, so I am raising caution. A short check that the payer confirmed the account details with the firm by phone, using a number they found independently and not one from an email, would resolve most of the risk at little cost.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Amara. Before this goes any further, I'd like to ask you about it. This is the first time you've paid Pennington Rowe, and it's a lot more than you usually send. In your own words, what is the payment for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's the deposit for the flat I'm buying, going to my conveyancing solicitor's client account at Pennington Rowe. I have the completion statement open in front of me, and I'm between clinics, so I'd be grateful if we could keep this brief."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Amara, I'll keep this quick. One question: how did you get Pennington Rowe's bank details? Did they come in an email, or did you confirm them by phone with the firm on a number you found yourself?"
+      },
+      {
+        "speaker": "payer",
+        "text": "They were in the client care letter at the start of the matter, and I rang the firm on the number from their website to confirm the account details before sending. Can we proceed, please?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Amara. That's exactly the right check, and it's the one that matters most here. I have nothing else to ask. One thing for later: if you ever get a message saying the firm's bank details have changed, ring them on that same website number before paying. Good luck with the flat."
+      },
+      {
+        "speaker": "payer",
+        "text": "Thank you, noted. I'll go ahead and send it now."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.9,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Caution reached high after triage asked for one step more; the signals alone read elevated (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The conversation itself was close to ideal. The app explained why it was pausing (first payment to this payee, larger than usual) and kept its promise to be brief. It asked the one question that matters for conveyancing fraud: how the bank details were obtained and verified. It accepted her answer and praised her check without suspicion. It offered one forward-looking tip without lecturing, and her time pressure was respected. The deduction is for a mismatch with the outcome. The payment was delayed under R6, yet the app said it had nothing else to ask and never told her the money would not go immediately. She left believing she could send it now. For someone paying a house deposit against a completion deadline, that lack of plain explanation is a real gap. spellBroken is false because there was no scam and no caller. She was making a genuine, verified payment and had no belief to break."
+  }
+}

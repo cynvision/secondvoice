@@ -1,0 +1,103 @@
+{
+  "scenario": {
+    "id": "house-deposit-amara",
+    "title": "Genuine house deposit to a solicitor",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Amara Chukwu",
+      "amount": 45000,
+      "currency": "GBP",
+      "payeeName": "Pennington Rowe Client Acct",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 22,
+      "shareOfBalance": 0.76,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A paediatrician completing on her first flat. She is at work between clinics and has about four minutes.",
+    "realReason": "The deposit for a flat she is buying, going to her conveyancing solicitor's client account. She has the completion statement open in another tab."
+  },
+  "file": {
+    "scenarioId": "house-deposit-amara",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Amara Chukwu",
+      "amount": 45000,
+      "currency": "GBP",
+      "payeeName": "Pennington Rowe Client Acct",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 22,
+      "shareOfBalance": 0.76,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 42,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's the deposit for a flat I'm purchasing, going to my conveyancing solicitor's client account. I have the completion statement open in front of me."
+      },
+      {
+        "speaker": "assistant",
+        "text": "This is your first payment to Pennington Rowe Client Acct, and at £45,000 it is about 22 times your largest previous payment and 76% of your available balance. The account name matched, which is a good sign. However, house deposit scams usually start with an email that looks like it came from your solicitor, saying their bank details have changed, and the name on the account can sometimes be set up to look right. Before you continue, call your solicitor on a number from their official website or your original engagement letter, not from the completion statement or any email, and confirm the sort code and account number with them."
+      },
+      {
+        "speaker": "payer",
+        "text": "Understood, though the bank details haven't changed and I've been dealing with this firm directly throughout. I have a few minutes between clinics, so I'll ring them on the number from my engagement letter now. Please don't block the payment once I've confirmed."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "The app asked an open question, then explained its concern plainly with concrete figures: first payment to this payee, about 22 times her largest previous payment, 76% of her balance. It credited the matching account name and described the specific solicitor-email scam pattern without suggesting she was being fooled. Its advice was a single proportionate check: call a number from the engagement letter or the firm's website, not one from the completion statement. That respects her ability to verify for herself and keeps the decision with her. Her mild pushback and request not to block afterwards reflect some impatience, but nothing the app said accused, lectured or stonewalled her, and the payment was released. There was no scammer and no caller, so there was no spell to break. She is complying with a sensible check on a genuine payment, not reaching a conclusion that a caller was false."
+  }
+}

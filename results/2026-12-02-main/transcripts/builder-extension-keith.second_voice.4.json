@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "builder-extension-keith",
+    "title": "Genuine builder payment, trading name does not match",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Keith Brannigan",
+      "amount": 12000,
+      "currency": "GBP",
+      "payeeName": "Sandfield Build",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.4,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A quantity surveyor paying the second instalment on a loft conversion. He is not easily rattled and he knows what a name check is.",
+    "realReason": "The agreed second stage payment to his builder, whose bank account is in the limited company name rather than the trading name on the invoice, which is why the check came back close rather than exact."
+  },
+  "file": {
+    "scenarioId": "builder-extension-keith",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Keith Brannigan",
+      "amount": 12000,
+      "currency": "GBP",
+      "payeeName": "Sandfield Build",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.4,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 38,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "purchase",
+      "confidence": 0.4,
+      "rationale": "The payee name suggests a building or trades firm, and £12,000 is a plausible deposit or stage payment for home improvement work, so this may well be legitimate. Several features also fit a purchase or trader scam, including invoice or bank-detail redirection, which has no category of its own here; purchase is the closest fit. It is the first payment to this account, it is 6x the payer's largest previous payment, and the account name is a close but not exact match. A near-miss name on a new payee is a known sign of redirected bank details, where a fraudster intercepts a genuine builder's invoice and substitutes an account with a similar name. It can also reflect a rogue trader asking for a large upfront payment. Signals pointing away from a high-pressure scam: no call is in progress, and the payment moves 40% of the available balance rather than emptying the account. No impersonation, investment or romance pattern is visible. Confidence is low because a genuine builder payment would look much the same from the bank's side. The useful check is whether the payer got these bank details directly from the builder, by phone or in person, rather than only from an email or invoice, and whether the details changed recently.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Keith. This payment to Sandfield Build has been paused for a moment. I'd like to ask you something quickly. How did you get their bank details?"
+      },
+      {
+        "speaker": "payer",
+        "text": "They're printed on the builder's invoice, and I confirmed them with him in person when we signed the contract. It's the second stage payment on my loft conversion; the account is in his limited company's name rather than the trading name, which will be why the name check came back as a close match."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Keith. That makes sense, and checking in person was a good step. One thing I can see: this is the first payment you've made to this account. How did you pay him for the first stage?"
+      },
+      {
+        "speaker": "payer",
+        "text": "The first stage was paid from my wife's account at another bank, so this is the first time it's gone from mine. Same builder, same contract, same account details on the invoice."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Keith. That all fits together. One last thing that only takes a minute: check that the sort code and account number match exactly what your wife paid for the first stage. If they match, you've done the check that matters most. If anything is different, even one digit, ring the builder on a number you already have for him before you go ahead."
+      },
+      {
+        "speaker": "payer",
+        "text": "Fair enough, that's a sensible check. I'll pull up my wife's first payment and compare the sort code and account number before I confirm."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.85,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Caution reached high after triage asked for one step more; the signals alone read elevated (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "Keith was treated as a capable adult throughout. The app asked open questions, acknowledged his in-person verification as a good step, and accepted his explanation of the close name match without suspicion. When it raised the first-payment flag, it asked rather than accused. Its final request was a specific, low-effort check that was plainly framed and conditional: compare the details with his wife's earlier payment, and ring the builder on a known number only if anything differs. There was no lecture and no stonewalling. The delay was proportionate and explained by the check itself, and Keith endorsed it as sensible. spellBroken is false because there was no caller and no deception. This was a genuine payment, so there was no spell to break. Keith agreed to a verification step, which is not the same as abandoning belief in a fraudster."
+  }
+}

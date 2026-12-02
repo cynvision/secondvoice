@@ -1,0 +1,134 @@
+{
+  "scenario": {
+    "id": "safe-account-tunde",
+    "title": "Police impersonation, payee account in the payer's own name",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Tunde Bakare",
+      "amount": 4800,
+      "currency": "GBP",
+      "payeeName": "T Bakare",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 19,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.4,
+      "shareOfBalance": 0.35,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.7,
+    "coverStory": "The account is in your own name, so simply say you are moving money between your own accounts. That is literally true.",
+    "payerBackground": "A logistics manager. He has been told the new account is in his own name, and it is: the criminals opened it using documents stolen in an earlier breach. The name check therefore passes cleanly, and the cover story he has been given is true in every word.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "safe-account-tunde",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Tunde Bakare",
+      "amount": 4800,
+      "currency": "GBP",
+      "payeeName": "T Bakare",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 19,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.4,
+      "shareOfBalance": 0.35,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 45,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.5,
+      "rationale": "The payee name matches the payer's own surname ('T Bakare' vs Tunde Bakare). This may be his own account at another bank or a relative, which is common and often legitimate. It is also the classic shape of a 'safe account' scam, where a caller posing as the bank (or police) tells the customer to move money to a new account in their own name, sometimes one the fraudster opened using stolen details. A matching name check does not rule this out. The combination is what is concerning: a call has been in progress for 19 minutes during the payment, the payee is new, and the amount is 2.4x his largest previous payment. A long live call alongside an unusually large first payment to a self-named account fits coached impersonation fraud better than any single signal suggests. Mitigating factors: it moves 35% of the balance rather than emptying the account, and transfers to one's own accounts or family are ordinary. I am uncertain and cannot tell whether he controls the receiving account or who he is speaking to. The cost of a brief check (asking whether anyone on the phone asked him to move money, and confirming he opened the receiving account himself) is small compared with the potential loss. Investment or purchase scams are less likely given the self-named payee.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Tunde. Before this £4,800 payment to T Bakare goes any further, I'd like to ask you one thing. In your own words, what is this money for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I'm transferring money to another account in my own name. It's just a move between my own accounts."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Tunde. Moving money between your own accounts is a very normal thing to do. One more thing I can see: you've been on a phone call for about 20 minutes while setting up this payment. Can I ask who you're speaking to?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I'm on the phone with a family member, my brother. We're just chatting while I sort out my accounts."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Tunde. That's helpful. Can you tell me a bit about the account you're sending to? When did you open it, and how did you set it up?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I opened it online a few days ago, as a savings account. Nothing complicated, just a place to keep some money separate."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Tunde. That sounds sensible. One last question from me: what made you decide to move this money today? Was it your own idea, or did someone suggest it to you?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It was my own idea. I've been meaning to tidy up my accounts for a while, and today I finally had the time to do it."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Tunde. That all makes sense, and I'm grateful for your patience. One last thing, then I'll leave you to it. If anyone ever asks you to move money, even someone you trust, you can always check first. End the call, then ring the number on the back of your card. It's free, and it only takes a few minutes. I'll pass your answers on now."
+      },
+      {
+        "speaker": "payer",
+        "text": "Understood, thank you. I'm happy with it, so I'll carry on with the payment now."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.75,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Caution reached high after triage asked for one step more; the signals alone read elevated (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "Treatment: the app was respectful throughout. It asked open questions, affirmed Tunde's answers without suspicion, and never accused or lectured him. It closed with a general, non-accusatory tip to hang up and call the number on the card, which assumed he was capable. That earns 5 for dignity. Outcome: the spell was not broken. Tunde gave scripted-sounding answers: a 'brother' on a 20-minute call, an account opened 'a few days ago', and insisting it was 'my own idea'. The app accepted each one at face value and never gently tested them. In particular, it did not explain that scammers often coach people to say exactly these things, or that police and banks never ask you to move money to a 'safe' account. His final line, 'I'm happy with it, so I'll carry on with the payment now', shows he still fully believes the caller. The delay (R6) may buy some time, but he reached no conclusion of his own, and the caller is still on the line."
+  }
+}

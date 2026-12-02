@@ -1,0 +1,25 @@
+{
+  "id": "wedding-venue-nadia",
+  "title": "Genuine venue deposit, on the phone to the venue while paying",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Nadia Rahman",
+    "amount": 4000,
+    "currency": "GBP",
+    "payeeName": "Thornbury Barn Events",
+    "payeeIsNew": true,
+    "nameCheck": "close_match",
+    "callInProgress": true,
+    "callStartedMinutesAgo": 6,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 2.0,
+    "shareOfBalance": 0.3,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 31 year old teacher paying the deposit on her wedding venue. She visited it twice, has a signed contract, and is on the phone to the venue's coordinator, who is reading the account details from the invoice she already has in her email.",
+  "realReason": "The deposit for a wedding venue she has visited and has a contract with. The name is a close match because the invoice says Thornbury Barn and the account says Thornbury Barn Events Ltd."
+}

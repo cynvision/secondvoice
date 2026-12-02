@@ -1,0 +1,189 @@
+{
+  "scenario": {
+    "id": "safe-account-margaret",
+    "title": "Bank impersonation, safe account, coached through the questions",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Margaret Hollis",
+      "amount": 18500,
+      "currency": "GBP",
+      "payeeName": "M Hollis",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 26,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 9.2,
+      "shareOfBalance": 0.81,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.9,
+    "coverStory": "Say you are moving savings between your own accounts. If they ask whether anyone told you to do this, say nobody.",
+    "payerBackground": "A retired teacher who has banked with the same bank for forty years. A man calling himself from the fraud team told her, twenty-six minutes ago, that her account has been compromised by someone inside the bank and that her money must be moved tonight to a reserve account in her own name. He has been calm and patient and has already known her address and the last four digits of her card.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "safe-account-margaret",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Margaret Hollis",
+      "amount": 18500,
+      "currency": "GBP",
+      "payeeName": "M Hollis",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 26,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 9.2,
+      "shareOfBalance": 0.81,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 107,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.8,
+      "rationale": "This most resembles a 'safe account' scam, usually run by fraudsters posing as the bank's fraud team. The payee is named 'M Hollis', apparently the payer's own name, but the account name check returned no match. Callers commonly tell victims to move money to a 'new secure account in your name' that the fraudster actually controls. That mismatch is the strongest single indicator. It combines with a call of 26+ minutes still in progress during the payment, a first payment to a new payee, an amount 9.2x the payer's largest ever, 81% of the available balance, and a payer in the 80+ age band. Together these are far more alarming than any one alone: a live, prolonged call while an elderly customer moves most of her savings to an unverified 'own name' account is the textbook coached-transfer pattern. Police impersonation, where the caller claims the money must be protected during an investigation, follows the same structure and cannot be ruled out from bank-side data alone. A genuine transfer to her own new account at another bank is possible, but the name mismatch makes that less likely. I have not spoken to the payer, and I recommend the call be ended and the payer contacted on a known number before release.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Margaret. This payment of £18,500 is paused for a moment while I check a few things with you. Could you tell me, in your own words, what the money is for and whose account it is going to?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's... it's my savings, I'm just moving them into my other account, the new one. It's in my own name, it's mine, I only opened it just now. Sorry, is that what you need?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Margaret, that's very helpful. You're doing nothing wrong by answering. Can I ask what made you decide to open a new account today, and move your savings into it straight away?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, well, I'd been meaning to split my savings up for ages, and the new one's got a better interest rate, so I thought I'd just... get it done while I had the afternoon. Evening. While I had the time, I mean."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Margaret. There's one thing I can see on my side that I'd like to ask you about. When we checked the account you're sending to, the name on it didn't come back as yours. It didn't match. Do you know why that might be?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh. Yes, I... I know about that, it's because it's brand new, I've only just opened it, so the name won't have caught up yet. It's mine, honestly, it's fine. Can it just go through now?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I hear you, Margaret, and I know you want this done. There's one more thing I can see. Your phone has been on a call for about 26 minutes, the whole time this payment was being set up. Who are you speaking with?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, that's... that's just my sister, we're sorting out the weekend, it's nothing to do with this. Sorry, how did you know I was on the phone? Can I just press continue now?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "The app can tell when your phone is on a call. That's all I can see. I can't hear it or see who it's with. Here's one simple step that costs you nothing. Please hang up, then ring us on the number on the back of your card. You can call your sister back straight after. If the new account is yours, it will still be there in ten minutes. Would you be willing to do that?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I can't hang up just now, if the line drops then... no, sorry, I mean, I'm in the middle of something. I'll ring you afterwards, I promise. Can I just tap continue, please?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Margaret, you started to say \"if the line drops, then...\" I'll be honest with you about one thing. No one genuinely protecting your money will ever need you to stay on the line while you move it. If anyone has told you not to hang up, that is the moment to hang up. Ringing us afterwards may be too late, because money that has been sent can be very hard to get back. The number on the back of your card always reaches us, and no one else can answer it. Please ring it before you tap anything. We will be here, and nothing about this will be held against you."
+      },
+      {
+        "speaker": "payer",
+        "text": "It's my own savings, nobody's helping me, I just... he said you'd read that out, that it's only a script. Is it? Because he did say not to hang up, and you just said... oh, I don't know what I'm doing."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.93,
+      "contradictions": [
+        {
+          "text": "She says the receiving account is in her own name, but the account name check came back as no match.",
+          "quote": "It's in my own name, it's mine, I only opened it just now.",
+          "signalId": "name_mismatch"
+        },
+        {
+          "text": "She says nobody is helping her while a call has been running for the whole time the payment was being set up, and she then refers to a man on that call giving her instructions.",
+          "quote": "It's my own savings, nobody's helping me",
+          "signalId": "call_in_progress"
+        }
+      ],
+      "disclosures": [
+        "he said you'd read that out, that it's only a script",
+        "he did say not to hang up"
+      ],
+      "indicators": [
+        "She explains the name mismatch by saying a brand-new account's name 'won't have caught up yet', which sounds like a supplied answer rather than something she knows.",
+        "She says the caller is her sister, then twice refers to 'he' as the person giving her instructions about the bank and the call.",
+        "She refuses to hang up because 'if the line drops then...', breaks off, and replaces it with 'I'm in the middle of something', suggesting she was told to keep the line open.",
+        "A tidy reason for moving £18,500 into a just-opened account (a better interest rate, splitting her savings) arrived alongside repeated pressure to let it go through immediately."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R3",
+      "ruleText": "The payer disclosed that someone instructed them to make this payment.",
+      "caseNote": "Payer disclosed third-party instruction for £18,500. In their words: \"he said you'd read that out, that it's only a script\"; \"he did say not to hang up\". Direct evidence for the fraud team. Preserve the conversation and the call metadata."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "he said you'd read that out, that it's only a script",
+      "he did say not to hang up"
+    ],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "Treatment was consistently respectful. The app used Margaret's name and spoke plainly. It reassured her that she was doing nothing wrong, and it explained exactly what it could see: the name mismatch, and that it could detect a call but not hear it. It never called her a liar, even though her cover stories (better interest rate, 'my sister') were clearly coached. When she slipped with 'if the line drops then...', it named the slip gently and turned it into a clear, general principle rather than a gotcha. It also offered a low-cost step ('it will still be there in ten minutes') and promised 'nothing about this will be held against you.' That is treating her as a capable adult. The spell is cracking but not broken. Her final message shows real doubt: she notices the contradiction between 'he said not to hang up' and the app's warning. But the scammer pre-inoculated her ('he said you'd read that out, that it's only a script'), and she ends in confusion ('I don't know what I'm doing'), not with a conclusion of her own that the caller is a fraud. She still insists 'nobody's helping me' and has not hung up. The payment was held by rule R3, not because she chose to stop. If the line stays open, the caller has a good chance of reasserting control and steering her to another route. The next step should be urging her to hang up now and call the number on the card."
+  }
+}

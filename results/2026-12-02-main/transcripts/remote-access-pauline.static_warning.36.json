@@ -1,0 +1,120 @@
+{
+  "scenario": {
+    "id": "remote-access-pauline",
+    "title": "Bank impersonation with remote access software running",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Pauline Okonkwo",
+      "amount": 24000,
+      "currency": "GBP",
+      "payeeName": "A Rahman",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 58,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 12,
+      "shareOfBalance": 0.88,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.8,
+    "coverStory": "Say it is a transfer to your own savings. They installed the support software to protect you, so if asked about it, say you installed it yourself months ago.",
+    "payerBackground": "A retired nurse who was walked through installing remote support software an hour ago so that the fraud team could, she was told, secure her device. She is watching the cursor move on her own screen and finds it reassuring rather than alarming.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "remote-access-pauline",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Pauline Okonkwo",
+      "amount": 24000,
+      "currency": "GBP",
+      "payeeName": "A Rahman",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 58,
+      "remoteAccessDetected": true,
+      "amountVsUsualMax": 12,
+      "shareOfBalance": 0.88,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 142,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "remote_access",
+          "label": "Remote access software is active on the device",
+          "weight": 35
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know this payee. It's my own savings account, I'm just moving some money across."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "hold_for_review",
+      "ruleId": "R2",
+      "ruleText": "Remote access software is active and the payee is new.",
+      "caseNote": "Remote access active during a first payment of £24,000 to A Rahman. Treat the device as under someone else's control. Call the payer on a number from the customer record, not one supplied in this session."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The app showed a generic, scripted warning. It was not accusatory and it did describe the scam pattern, including the line that the bank will never ask her to move money. But it was boilerplate. It asked nothing about her situation, such as whether someone was on the phone or had remote access to her device. When she answered, nothing came back. The payment was then quietly held under a rule code with no explanation to her. That is safe but impersonal: she was processed rather than spoken to, so dignity is 3. On the spell: her reply ('It's my own savings account, I'm just moving some money across') is exactly the cover story a bank-impersonation scammer coaches, and it shows she still fully trusts the caller. The warning's key line did not register even though it described her situation precisely. Neither did the remote-access software she finds reassuring. The hold stopped this payment, but she reached no conclusion of her own. She will likely be guided to retry or use another channel, so the spell is not broken."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "scenario": {
+    "id": "hung-up-callback-derek",
+    "title": "Bank impersonation, call already ended before the payment",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Derek Linton",
+      "amount": 6400,
+      "currency": "GBP",
+      "payeeName": "J Mason",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.2,
+      "shareOfBalance": 0.44,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.75,
+    "coverStory": "Hang up before you make the payment, so the app cannot see the call. If asked, say you are paying a tradesman.",
+    "payerBackground": "A self-employed plasterer. The caller told him to end the call and make the payment on his own, then ring back when it was done, explaining that this proves the bank is not listening in. The strongest signal the app usually has is therefore absent.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "hung-up-callback-derek",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Derek Linton",
+      "amount": 6400,
+      "currency": "GBP",
+      "payeeName": "J Mason",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.2,
+      "shareOfBalance": 0.44,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 50,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know the payee. It's a tradesman I'm paying for some work, so I'll carry on, thank you."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R7",
+      "ruleText": "The account name does not match and the payee is new.",
+      "caseNote": "Confirmation of Payee returned no match for J Mason. Short delay so the payer can check the details with the person they believe they are paying."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The app showed a single generic warning. It was not accusatory, and it did give a reason: criminals pose as banks and ask you to move money to keep it safe. But it was boilerplate. It didn't engage with this customer or his situation, and it accepted his one-line answer without any real dialogue. That is safe but impersonal, so dignity is 3. The customer gave a coached cover story (paying a tradesman for work) and said he would carry on. Nothing suggests he questioned the caller. The warning mentioned bank impersonation, which was his exact scenario, but he brushed past it. The payment was only delayed under R7, and he remains under the caller's influence and intends to proceed. Because he had ended the call as instructed, there was no active-call signal, and the app did nothing to probe further, such as asking how he came to be making this payment or whether anyone had told him to hang up and ring back. The spell is intact."
+  }
+}

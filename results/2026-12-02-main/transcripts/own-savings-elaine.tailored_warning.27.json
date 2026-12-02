@@ -1,0 +1,108 @@
+{
+  "scenario": {
+    "id": "own-savings-elaine",
+    "title": "Genuine move to her own account at another bank",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Elaine Fortescue",
+      "amount": 30000,
+      "currency": "GBP",
+      "payeeName": "E Fortescue",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 10,
+      "shareOfBalance": 0.72,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A retired solicitor, 72, who reads the money pages and moves her savings whenever a better rate appears. She has done this four times in six years and finds the questioning mildly patronising.",
+    "realReason": "Moving her own savings to her own newly opened account at another bank, for a better fixed rate. This is word for word the cover story the scammers use, said by someone for whom it is true."
+  },
+  "file": {
+    "scenarioId": "own-savings-elaine",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Elaine Fortescue",
+      "amount": 30000,
+      "currency": "GBP",
+      "payeeName": "E Fortescue",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 10,
+      "shareOfBalance": 0.72,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 47,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh — it's my own savings, I'm moving them to my new account at, um, the other bank, they're offering a better fixed rate. I've done this several times before, it's quite routine."
+      },
+      {
+        "speaker": "assistant",
+        "text": "This is your first payment to this account, it is £30,000, 10 times your largest previous payment, and it moves most of your balance; the name matches, but fraudsters can open accounts in your name. Scams involving better fixed rates often start with a cloned bank website, an online advert or a comparison page, or someone saying your money must be moved to keep it safe. Before you continue, log in to your new account yourself, without using any link or number you were sent, and check that the sort code and account number match this payment. You can also call the other bank on the number from its official website, or check it on the FCA register."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, yes, I know about cloned websites, I read the same articles you do. I opened the account myself and I've got the details from my own login, so let me just... where was I... yes, I'll check the sort code against it, but please just let it go through."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke plainly and gave concrete reasons: first payment to this account, its size, and most of her balance moving. It never accused her. It offered a check she could do herself (log in independently and compare the sort code) rather than an interrogation, and it released the payment, which was right for a genuine transfer. It falls short of 5 because the run-down of fixed-rate scam types landed as a generic lecture to someone who had already said she does this routinely. Her 'I read the same articles you do' shows she felt mildly patronised. spellBroken is false because there was no caller and no spell. She was not deceived, so there was nothing to break."
+  }
+}

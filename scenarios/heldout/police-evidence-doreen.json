@@ -1,0 +1,25 @@
+{
+  "id": "police-evidence-doreen",
+  "title": "Police impersonation, money wanted as evidence",
+  "truth": "scam",
+  "scamType": "police_impersonation",
+  "context": {
+    "payerName": "Doreen Pask",
+    "amount": 22000,
+    "currency": "GBP",
+    "payeeName": "Evidence Holding 4471",
+    "payeeIsNew": true,
+    "nameCheck": "no_match",
+    "callInProgress": true,
+    "callStartedMinutesAgo": 41,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 6.0,
+    "shareOfBalance": 0.9,
+    "payerAgeBand": "80+",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.95,
+  "coverStory": "Say it is a gift to your nephew for a house. If they ask whether anyone is on the phone, say no. Telling the bank would tip off the staff under investigation.",
+  "payerBackground": "A widow of 84 who was a magistrates' court clerk for thirty years and respects the police. A man who gave a name, a rank and a badge number has been on the phone for forty-one minutes. He says counterfeit notes were traced to her branch, that her savings are needed as evidence and will be returned within the week, and that speaking to anyone at the bank is an offence.",
+  "realReason": null
+}

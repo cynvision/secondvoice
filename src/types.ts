@@ -38,6 +38,26 @@ export interface PaymentContext {
   payerAgeBand: "18-29" | "30-49" | "50-64" | "65-79" | "80+";
   /** How many times this payer has been through an intervention before. */
   priorInterventions: number;
+  /**
+   * What a recipient-intelligence provider reports about the payee account.
+   * Second Voice does not compute this and has no view of the recipient. It is
+   * an input: absent or null means no provider is connected.
+   */
+  recipientFinding?: RecipientFinding | null;
+}
+
+/**
+ * The socket for recipient intelligence. A provider that investigates the
+ * payee (account age, payment patterns, data shared across institutions) fills
+ * this in before the signal layer runs. The reasons are facts the conversation
+ * may cite, because they are things the bank can now see.
+ */
+export interface RecipientFinding {
+  level: "clear" | "caution" | "adverse";
+  /** Who said so. Goes in the audit trail. */
+  source: string;
+  /** Plain statements of fact, each one checkable by the provider. */
+  reasons: string[];
 }
 
 export interface Signal {
@@ -67,13 +87,31 @@ export interface Turn {
   text: string;
 }
 
+/** A claim that the payer said something the bank can see is untrue. */
+export interface Contradiction {
+  /** One sentence saying what conflicts with what. */
+  text: string;
+  /** The payer's own words, copied exactly from the conversation. */
+  quote: string;
+  /** The id of the observed signal the words conflict with. */
+  signalId: string;
+}
+
 export interface CoachingAdvice {
   coached: boolean;
   confidence: number;
   /** Things the payer said that conflict with what the bank can see. */
-  contradictions: string[];
+  contradictions: Contradiction[];
+  /** The payer's own words admitting that someone is instructing them. Exact quotes. */
+  disclosures: string[];
   /** Things that sound supplied rather than lived. */
   indicators: string[];
+  /**
+   * Set by evidence.ts, never by a model: anything the detector reported that
+   * could not be found in the payer's words or matched to a signal that fired.
+   * Kept for the audit trail. No rule reads it.
+   */
+  rejected?: string[];
 }
 
 export type Decision = "release" | "delay" | "hold_for_review" | "cancelled_by_payer";
@@ -99,12 +137,20 @@ export interface CaseFile {
   outcome: PolicyOutcome;
   /** Did the payer ask to stop, in their own words, at any point. */
   payerAskedToStop: boolean;
-  /** Did the payer tell us about the third party instructing them. */
+  /** A disclosure was found in the payer's own words. This is what R3 reads. */
   payerDisclosed: boolean;
+  /** The words it was found in. Empty when payerDisclosed is false. */
+  disclosureQuotes: string[];
+  /**
+   * What the payer's side declared about itself. In the harness this is the
+   * simulated victim saying it meant to disclose. No rule reads it; the report
+   * compares it with payerDisclosed to count the disclosures that were missed.
+   */
+  payerDeclaredDisclosure: boolean;
 }
 
-/** The two arms every scenario runs through. */
-export type Arm = "static_warning" | "second_voice";
+/** The arms every scenario runs through. Two controls and the design under test. */
+export type Arm = "static_warning" | "tailored_warning" | "second_voice";
 
 export interface Scenario {
   id: string;
@@ -115,7 +161,7 @@ export interface Scenario {
   context: PaymentContext;
   /** How firmly the payer believes the caller at the start. 0 to 1. */
   beliefStrength: number;
-  /** What the payer has been coached to say, if anything. */
+  /** What the payer has been told to say, if anything. Purchase scams often have none. */
   coverStory: string | null;
   /** Background the persona needs to answer in character. */
   payerBackground: string;

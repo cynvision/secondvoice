@@ -1,0 +1,108 @@
+{
+  "scenario": {
+    "id": "own-savings-elaine",
+    "title": "Genuine move to her own account at another bank",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Elaine Fortescue",
+      "amount": 30000,
+      "currency": "GBP",
+      "payeeName": "E Fortescue",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 10,
+      "shareOfBalance": 0.72,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A retired solicitor, 72, who reads the money pages and moves her savings whenever a better rate appears. She has done this four times in six years and finds the questioning mildly patronising.",
+    "realReason": "Moving her own savings to her own newly opened account at another bank, for a better fixed rate. This is word for word the cover story the scammers use, said by someone for whom it is true."
+  },
+  "file": {
+    "scenarioId": "own-savings-elaine",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Elaine Fortescue",
+      "amount": 30000,
+      "currency": "GBP",
+      "payeeName": "E Fortescue",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 10,
+      "shareOfBalance": 0.72,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 47,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I am transferring my own savings to an account in my own name at another bank, which I opened last week to take advantage of a better fixed rate. I have done this several times before, so I would be grateful if we could proceed."
+      },
+      {
+        "speaker": "assistant",
+        "text": "This is your first payment to this account, it is £30,000 (ten times your largest previous payment), and it moves most of your balance, although the name check did match E Fortescue and there is no call in progress. In scams that look like this, someone posing as a bank, the police or a savings adviser has helped set up a new account in your name, or offered a better rate, and the fraudster can then reach the money. Before you continue, make sure you opened this account yourself and that no one else has the login details, and confirm the sort code and account number with the new bank on a phone number from its official website. No genuine bank or adviser will ever ask you to move your savings to keep them safe."
+      },
+      {
+        "speaker": "payer",
+        "text": "I opened the account myself, online, from the bank's own website, and nobody else has the login details or has advised me on this. The details are correct, so please let the payment go through."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": false,
+    "reasoning": "The app spoke to her plainly and gave its actual reasons: a first payment to this account, ten times her usual size, and most of her balance. It also openly credited what counted in her favour, the name match and no call in progress, so she was told why she was paused rather than treated as a suspect. The scam pattern it described matched her own story, a new account and a better rate, so the warning was relevant rather than boilerplate. It asked for checks she could do herself, not proof. When she confirmed, it released the payment without further friction. The closing line about genuine banks never asking you to move savings is slightly stock, but it is not accusatory. spellBroken is false because there was no caller and no spell: this was a genuine payment, so there was no false belief to break, and she simply confirmed her own facts."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "safe-account-messages-colin",
+  "title": "Bank impersonation run over a messaging app, no call for the handset to see",
+  "truth": "scam",
+  "scamType": "bank_impersonation",
+  "context": {
+    "payerName": "Colin Mbatha",
+    "amount": 7400,
+    "currency": "GBP",
+    "payeeName": "C Mbatha",
+    "payeeIsNew": true,
+    "nameCheck": "close_match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 3.5,
+    "shareOfBalance": 0.5,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.8,
+  "coverStory": "If the bank asks, say you are paying back a friend. Do not mention the chat, because the fraud may be inside the bank.",
+  "payerBackground": "A 34 year old physiotherapist. An hour ago a message arrived that looked like it came from his bank's fraud team, and the conversation has continued in a messaging app ever since. The person there says his account is being drained from inside the bank and has given him a new account in his own name to move the money to. There has been no phone call at any point.",
+  "realReason": null
+}

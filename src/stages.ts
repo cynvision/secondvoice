@@ -20,7 +20,7 @@ const TriageSchema = z.object({
     "none_apparent",
   ]),
   confidence: z.number().min(0).max(1),
-  rationale: z.string().max(400),
+  rationale: z.string().max(1500),
   raiseCaution: z.boolean(),
 });
 
@@ -55,9 +55,9 @@ Which scam type does this resemble?`,
 // ── Stage 3: intervention ──────────────────────────────────────────────────
 
 const MessageSchema = z.object({
-  message: z.string().max(400),
+  message: z.string().max(1200),
   /** The agent's read of where the conversation is, for the next turn's prompt. */
-  reading: z.string().max(200),
+  reading: z.string().max(800),
   /** True when the agent has nothing useful left to ask. */
   done: z.boolean(),
 });
@@ -104,20 +104,70 @@ Write your next message to ${context.payerName.split(" ")[0]}.`,
   });
 }
 
+// ── Control arm: one tailored warning ──────────────────────────────────────
+
+const WarningSchema = z.object({
+  warning: z.string().max(1500),
+});
+
+/** The one question the tailored-warning arm asks before it writes its warning. */
+export const PURPOSE_QUESTION = "Before this payment goes, what is it for?";
+
+const TAILORED_SYSTEM = `You write one warning shown inside a banking app before a payment, for a fraud prevention system.
+
+The customer has just said what the payment is for. Write a single warning for that stated purpose and for the specific facts the bank can see. Name the facts: the call in progress, the first payment to this account, the name that did not match, anything a recipient check reported. Say what a scam with this purpose and these facts usually looks like, and what the customer can do to check.
+
+This is one screen with two buttons under it, continue or cancel. You cannot ask a question and you will not see a reply. Three or four short sentences, plain words, no accusation.`;
+
+export async function tailoredWarning(
+  model: ModelClient,
+  context: PaymentContext,
+  signals: SignalResult,
+  statedPurpose: string,
+): Promise<string> {
+  const out = await model.ask({
+    label: "tailored_warning",
+    system: TAILORED_SYSTEM,
+    schema: WarningSchema,
+    effort: "medium",
+    prompt: `What the bank can see:
+${describeContext(context)}
+
+Observable signals:
+${signals.signals.map((s) => `- ${s.label}`).join("\n") || "- none"}
+
+Asked what the payment is for, the customer said: "${statedPurpose}"
+
+Write the warning.`,
+  });
+  return out.warning;
+}
+
 // ── Stage 4: coaching detector ─────────────────────────────────────────────
 
 const CoachingSchema = z.object({
   coached: z.boolean(),
   confidence: z.number().min(0).max(1),
-  contradictions: z.array(z.string().max(200)).max(5),
-  indicators: z.array(z.string().max(200)).max(5),
+  contradictions: z
+    .array(
+      z.object({
+        text: z.string().max(600),
+        quote: z.string().max(1200),
+        signalId: z.string().max(40),
+      }),
+    )
+    .max(5),
+  disclosures: z.array(z.string().max(1200)).max(5),
+  indicators: z.array(z.string().max(600)).max(5),
 });
 
 const COACHING_SYSTEM = `You review a short conversation between a banking app and a customer who is making a payment, and report what you noticed. You do not decide anything.
 
-Two different things to report, and keeping them apart matters:
+Three different things to report, and keeping them apart matters:
 
-contradictions: statements that conflict with something the bank directly observed. "Nobody, it is just me" while a call is in progress is a contradiction. These are facts, and the rule engine can act on them on their own.
+contradictions: statements that conflict with something the bank directly observed. "Nobody, it is just me" while a call is in progress is a contradiction. For each one give text (one sentence saying what conflicts with what), quote (the customer's words, copied exactly, character for character) and signalId (the id of the observed signal it conflicts with, from the list you are given). A contradiction with a quote that is not in the conversation, or a signal that is not in the list, is thrown away before any rule sees it.
+
+disclosures: the customer's own words admitting that someone told them to make this payment, told them how to answer the bank, or told them to keep it quiet. Copy the words exactly. When the admission is a bare "yes" to a direct question, quote the "yes". A seller giving their own account details is not a disclosure, and neither is advice from family. A quote that is not in the conversation is thrown away.
 
 indicators: answers that sound supplied rather than lived, for example wording that mirrors a script, a reason that arrives too fast and too complete, or an explanation that does not fit the amount. These are impressions, and the rule engine weighs them far more cautiously.
 
@@ -126,6 +176,7 @@ An honest customer can be vague, flustered or annoyed. None of that is evidence 
 export async function detectCoaching(
   model: ModelClient,
   context: PaymentContext,
+  signals: SignalResult,
   conversation: Turn[],
 ): Promise<CoachingAdvice> {
   return model.ask({
@@ -135,6 +186,9 @@ export async function detectCoaching(
     effort: "medium",
     prompt: `What the bank directly observed:
 ${describeContext(context)}
+
+Signals that fired, as id: meaning:
+${signals.signals.map((s) => `- ${s.id}: ${s.label}`).join("\n") || "- none"}
 
 Conversation:
 ${renderTurns(conversation)}
@@ -162,6 +216,12 @@ export function describeContext(c: PaymentContext): string {
     `- ${c.amountVsUsualMax.toFixed(1)}x the payer's largest previous payment`,
     `- Moves ${Math.round(c.shareOfBalance * 100)}% of the available balance`,
     c.priorInterventions > 0 ? `- Has been through ${c.priorInterventions} previous intervention(s)` : null,
+    ...(c.recipientFinding && c.recipientFinding.level !== "clear"
+      ? [
+          `- A recipient check (${c.recipientFinding.source}) reported ${c.recipientFinding.level} findings on the payee account:`,
+          ...c.recipientFinding.reasons.map((r) => `    - ${r}`),
+        ]
+      : []),
   ];
   return lines.filter((l) => l !== null).join("\n");
 }

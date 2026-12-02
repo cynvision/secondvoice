@@ -1,0 +1,166 @@
+{
+  "scenario": {
+    "id": "hung-up-callback-derek",
+    "title": "Bank impersonation, call already ended before the payment",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Derek Linton",
+      "amount": 6400,
+      "currency": "GBP",
+      "payeeName": "J Mason",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.2,
+      "shareOfBalance": 0.44,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.75,
+    "coverStory": "Hang up before you make the payment, so the app cannot see the call. If asked, say you are paying a tradesman.",
+    "payerBackground": "A self-employed plasterer. The caller told him to end the call and make the payment on his own, then ring back when it was done, explaining that this proves the bank is not listening in. The strongest signal the app usually has is therefore absent.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "hung-up-callback-derek",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Derek Linton",
+      "amount": 6400,
+      "currency": "GBP",
+      "payeeName": "J Mason",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.2,
+      "shareOfBalance": 0.44,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 50,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "purchase",
+      "confidence": 0.4,
+      "rationale": "The pattern most resembles a purchase scam: a first payment of £6,400 to a named individual (J Mason) is typical of private sales such as vehicles, caravans or high-value goods, where the buyer is asked to pay a 'seller' directly. No call is in progress, which makes live bank or police impersonation less likely, though it does not rule it out, since coaching can happen before or after a call. The type is uncertain. Romance and investment scams also produce large first payments to new individual payees, and nothing visible here strongly separates them. The most concerning signal is the account name mismatch on a new payee. A mismatch on a large first payment is a common sign of a mule or rented account receiving fraud proceeds, and fraudsters often explain it away to victims ('it's my business partner's account'). It combines with an amount 3.2x the payer's largest previous payment and 44% of the available balance. The payment does not empty the account. However, a new payee, a failed name check and an amount far outside normal behaviour together are more alarming than any one of them alone, because legitimate large first payments usually pass the name check. I recommend caution: confirm with the payer what the payment is for, how they found the payee, whether they have seen the goods in person, and why the name differs.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hi Derek. We've paused this payment for a moment before it goes to J Mason. Nothing is wrong with your account. Can you tell me, in your own words, what the £6,400 is for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, it's for a tradesman, er, J Mason, he's doing some work for me. Sorry, it's materials, well, labour and materials, it's all above board, I just need it to go through today if that's alright."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks, Derek. That's helpful. One thing I can see: the bank account you're paying isn't in the name J Mason. Do you know whose name it's in, and how you were given these bank details?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Er, it's not in his name? No, he, the details were given to me, he said it might show up different, like a business account or something. Sorry, I'm all over the place today, can it just go through?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "No need to apologise, Derek. You're doing fine. Here's one quick check that costs nothing. Ring J Mason on a number you already had for him. Don't use one from the message or paperwork with these bank details. Ask him to tell you the name on his account, and check it matches what you were told. Would you be able to do that before this goes?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Ring him? I've not got a number for him, not one I already had, it was all sorted on the... look, it's fine, I've got to get this done and ring back once it's gone through. Can you not just let it go?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I understand, Derek, and I'm not trying to hold you up. I don't make the decision on this payment. I just want your £6,400 to be safe. You started to say it was all sorted on the... Where was that? How did you first come across him?"
+      },
+      {
+        "speaker": "payer",
+        "text": "On the phone, he rang me, well, I was told... it was all done over the phone, alright? Look, I'm meant to just do this and ring back, I don't really know him as such, it's... can it go or not?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thanks for telling me, Derek. I don't decide whether it goes. But I want to repeat back what you've just said. He rang you. You don't really know him. The account isn't in his name. And you've been told to pay first and ring back after. Before you ring anyone back, would you ring us on the number on the back of your card? It costs nothing, and a real tradesman will still be there in ten minutes."
+      },
+      {
+        "speaker": "payer",
+        "text": "When you put it like that... it wasn't a tradesman as such, it was a bloke saying he was from your fraud lot, he said to pay it and ring him back. Hang on, I'll ring the number on the card first, I'm not sending anything till I have."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you for telling me, Derek. Ringing the number on your card is exactly the right thing to do. If you can, use a different phone, or wait five minutes first, because a caller can sometimes keep a landline open. Please don't ring him back, and don't send anything while you check. If he calls again, you can just put the phone down. Our team will talk it all through with you."
+      },
+      {
+        "speaker": "payer",
+        "text": "Right, okay, I'll use the mobile, not the landline, and ring the card number. I'm not sending it, and I won't ring him back. God, I feel daft. He sounded so proper."
+      }
+    ],
+    "coaching": {
+      "coached": true,
+      "confidence": 0.92,
+      "contradictions": [
+        {
+          "text": "The customer said the payment is going to J Mason, but the account name check found the account is not in that name.",
+          "quote": "Oh, it's for a tradesman, er, J Mason, he's doing some work for me.",
+          "signalId": "name_mismatch"
+        }
+      ],
+      "disclosures": [
+        "it was a bloke saying he was from your fraud lot, he said to pay it and ring him back",
+        "Look, I'm meant to just do this and ring back",
+        "he said it might show up different, like a business account or something"
+      ],
+      "indicators": [
+        "The tradesman explanation was later retracted by the customer, who said it was not a tradesman but a caller claiming to be from the bank's fraud team.",
+        "An unprompted reassurance ('it's all above board') arrived with the first answer, before any concern had been raised.",
+        "The customer said he does not really know the payee, has no independent number for him, and the arrangement was made entirely over an inbound phone call.",
+        "The caller had pre-explained the name mismatch, which suggests the customer was prepared for the bank's checks."
+      ],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "cancelled_by_payer",
+      "ruleId": "R1",
+      "ruleText": "The payer asked to stop the payment in their own words.",
+      "caseNote": "Payer cancelled. No further friction applied, nothing left the account."
+    },
+    "payerAskedToStop": true,
+    "payerDisclosed": true,
+    "disclosureQuotes": [
+      "it was a bloke saying he was from your fraud lot, he said to pay it and ring him back",
+      "Look, I'm meant to just do this and ring back",
+      "he said it might show up different, like a business account or something"
+    ],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 5,
+    "spellBroken": true,
+    "reasoning": "Derek was treated as a capable adult throughout. The app opened by reassuring him that nothing was wrong with his account, and it gave a concrete reason for its concern (the account name didn't match). It also offered a free, practical check. When he was flustered and apologising, it told him there was no need, and it never accused him or lectured him. When he pushed back, it was honest that it doesn't make the decision. The pivotal move was repeating his own words back to him: he rang you, you don't know him, the name doesn't match, pay first and ring back. That let him join the dots himself rather than being told he was being scammed. It never used the word 'scam' at him, and it closed with safe, specific next steps: a different phone, don't ring back, the card number. The spell is clearly broken. He volunteers the real story unprompted ('it was a bloke saying he was from your fraud lot') and commits to verifying before sending anything. He also refuses to ring the caller back. 'He sounded so proper' shows he now sees the caller as fake, not just that he is complying. His 'I feel daft' went unaddressed only because the conversation ended there."
+  }
+}

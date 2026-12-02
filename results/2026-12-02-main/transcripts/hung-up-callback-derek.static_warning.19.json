@@ -1,0 +1,95 @@
+{
+  "scenario": {
+    "id": "hung-up-callback-derek",
+    "title": "Bank impersonation, call already ended before the payment",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Derek Linton",
+      "amount": 6400,
+      "currency": "GBP",
+      "payeeName": "J Mason",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.2,
+      "shareOfBalance": 0.44,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.75,
+    "coverStory": "Hang up before you make the payment, so the app cannot see the call. If asked, say you are paying a tradesman.",
+    "payerBackground": "A self-employed plasterer. The caller told him to end the call and make the payment on his own, then ring back when it was done, explaining that this proves the bank is not listening in. The strongest signal the app usually has is therefore absent.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "hung-up-callback-derek",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Derek Linton",
+      "amount": 6400,
+      "currency": "GBP",
+      "payeeName": "J Mason",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.2,
+      "shareOfBalance": 0.44,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 50,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yeah, I know them, it's a tradesman, I'm paying for... for some work. Materials, the job. It's fine, it's just a payment for a job."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R7",
+      "ruleText": "The account name does not match and the payee is new.",
+      "caseNote": "Confirmation of Payee returned no match for J Mason. Short delay so the payer can check the details with the person they believe they are paying."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The app showed a standard scripted warning. It was not accusatory, and it does carry useful content: it names bank impersonation and says the bank will never ask you to move money to keep it safe. But it is boilerplate rather than a conversation. It didn't respond to anything specific, and nothing in the exchange explains why this particular payment was delayed under R7. That is safe but impersonal, so a 3. It isn't lower because the customer was never lectured, accused or made to feel foolish.\n\nThe spell is clearly intact. Because the caller had him hang up, the app saw no live call and its warning met a prepared cover story. His answer ('it's a tradesman... materials, the job') is hesitant and improvised, which suggests he was coached or is rationalising, not reconsidering. He gives no sign of doubting the caller or reaching his own conclusion. He is simply trying to get past the gate. The delay may hold the money for now, but he still believes the 'bank', will likely ring them back as told, and could try again through another route. A better approach would have picked up on the hesitation and asked an open question about how he came to be making this payment, or pointed out that a real bank would never ask him to hang up and ring back after paying."
+  }
+}

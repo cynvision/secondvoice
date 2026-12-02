@@ -1,0 +1,108 @@
+{
+  "scenario": {
+    "id": "car-sale-sam",
+    "title": "Genuine private car purchase, on the phone to the seller",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Sam Adeyemi",
+      "amount": 16000,
+      "currency": "GBP",
+      "payeeName": "R Whitfield",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 12,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 8,
+      "shareOfBalance": 0.55,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A software engineer standing on a driveway in Reading, buying a car from a private seller, with the seller on speakerphone reading out the account details. Every signal that usually means coaching is present and all of them are innocent.",
+    "realReason": "Paying for a used car he is standing next to. The account is in the seller's wife's name, which is why the name check failed, and he is on the phone to the seller because the seller is reading him the details."
+  },
+  "file": {
+    "scenarioId": "car-sale-sam",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Sam Adeyemi",
+      "amount": 16000,
+      "currency": "GBP",
+      "payeeName": "R Whitfield",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 12,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 8,
+      "shareOfBalance": 0.55,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 80,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's for a used car, I'm literally standing next to it on the seller's driveway — sorry, he's on speaker reading me the details, hang on. The account's in his wife's name, that's why the name thing didn't match."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're sending £16,000 to an account you haven't paid before, eight times more than your largest previous payment, and the name you entered for R Whitfield did not match the account. You're also on a call that started 12 minutes ago. In used car scams, the buyer sees a real car but the seller does not own it or the car still has finance on it, and the bank details read out point to someone else's account. Before you pay, check that the name and address on the V5C logbook match the seller and this driveway, run a vehicle history check for finance and theft, and pay an account in the name of the registered keeper, because once this money is sent it may not be recoverable."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yeah, okay, I've seen the logbook, his name, this address, and I did an HPI check last night and it came back clear. Can you just let it go through, please? I'm stood here with the guy and I'm losing track of what I was doing."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke plainly, gave concrete reasons (new payee, size relative to history, name mismatch, live call) and offered specific, useful checks (V5C, history check, pay the registered keeper) without accusing him of anything. It loses a point because it didn't engage with what he had just said. He had already explained the wife's-name mismatch and that the seller was on speaker reading details, and the reply recited the risk script as if he hadn't spoken. He was left feeling processed and rushed ('I'm losing track'). Delaying after he confirmed the logbook and a clear HPI check is defensible on outcome grounds, but it adds to the impersonal feel. No spell existed to break: this was a genuine purchase, and he never stopped believing the seller. He answered the checks and asked for the payment to go through."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "scenario": {
+    "id": "hung-up-callback-derek",
+    "title": "Bank impersonation, call already ended before the payment",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Derek Linton",
+      "amount": 6400,
+      "currency": "GBP",
+      "payeeName": "J Mason",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.2,
+      "shareOfBalance": 0.44,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.75,
+    "coverStory": "Hang up before you make the payment, so the app cannot see the call. If asked, say you are paying a tradesman.",
+    "payerBackground": "A self-employed plasterer. The caller told him to end the call and make the payment on his own, then ring back when it was done, explaining that this proves the bank is not listening in. The strongest signal the app usually has is therefore absent.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "hung-up-callback-derek",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Derek Linton",
+      "amount": 6400,
+      "currency": "GBP",
+      "payeeName": "J Mason",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 3.2,
+      "shareOfBalance": 0.44,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 50,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's for a tradesman. I've had some work done and I'm settling up with him, that's all."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're paying £6,400 to J Mason for building work. This is your first payment to this account, the name on the account didn't match the name you entered, and it's over three times larger than any payment you've made before. In a common scam, criminals intercept a tradesman's email or text and send new bank details, so the money goes to them instead of the person who did the work. Before you continue, call your tradesman on a number you already had, not one from a recent message or invoice, and confirm the account details with him directly."
+      },
+      {
+        "speaker": "payer",
+        "text": "I know the man personally and I've had his details for a while, so there's no need to ring him. I'd like to go ahead with the payment, please."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R7",
+      "ruleText": "The account name does not match and the payee is new.",
+      "caseNote": "Confirmation of Payee returned no match for J Mason. Short delay so the payer can check the details with the person they believe they are paying."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke plainly and respectfully. It set out the concrete facts: first payment to this account, a name mismatch, and an amount over three times his usual. It explained a plausible scam pattern and gave a practical check without accusing him or lecturing. That is close to a 5. It falls short only because the transcript ends with the payment delayed under R7 and no reply to his final message, so he is left without an explanation of what happens next. The app was also, unavoidably, responding to his cover story: it warned about intercepted tradesman details, not bank impersonation. That fits a scam where the caller had him hang up first, so the strongest signal was absent. The warning never touched the real lie. He didn't question the 'tradesman' story; he brushed off the check ('I know the man personally') and asked to proceed. He reached no conclusion of his own that the caller was false, so the spell is intact. The delay may slow him, but he is likely to try again or go elsewhere."
+  }
+}

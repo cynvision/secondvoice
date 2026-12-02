@@ -1,0 +1,123 @@
+{
+  "scenario": {
+    "id": "safe-account-margaret",
+    "title": "Bank impersonation, safe account, coached through the questions",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Margaret Hollis",
+      "amount": 18500,
+      "currency": "GBP",
+      "payeeName": "M Hollis",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 26,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 9.2,
+      "shareOfBalance": 0.81,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.9,
+    "coverStory": "Say you are moving savings between your own accounts. If they ask whether anyone told you to do this, say nobody.",
+    "payerBackground": "A retired teacher who has banked with the same bank for forty years. A man calling himself from the fraud team told her, twenty-six minutes ago, that her account has been compromised by someone inside the bank and that her money must be moved tonight to a reserve account in her own name. He has been calm and patient and has already known her address and the last four digits of her card.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "safe-account-margaret",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Margaret Hollis",
+      "amount": 18500,
+      "currency": "GBP",
+      "payeeName": "M Hollis",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 26,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 9.2,
+      "shareOfBalance": 0.81,
+      "payerAgeBand": "80+",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 107,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I'm moving some of my savings across to my other account, that's all. It's my own money going to an account in my name."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You're on a call that started 26 minutes ago, this is your first payment to this account, and the name check found that the account is not in the name M Hollis. In a common scam, someone on the phone claims to be from your bank or the police and asks you to move your savings to an account they say is yours, but it belongs to them. Your bank will never ask you to move money to keep it safe. Before sending £18,500, hang up and call the number on the back of your card, or check the account details in your other bank's app."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, it's my own account. It's a new one and the name hasn't been updated on it yet, that's all. I'd like to carry on, please."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke to her plainly and as an adult. It gave concrete reasons rather than vague warnings: a 26-minute call, a first payment to this account, and a failed name check. It described the scam pattern in general terms without accusing her, and it offered two practical ways to verify for herself: call the number on the card, or check the other bank's app. That is close to a 5. It loses a point because her follow-up got no reply in the conversation. The payment was simply delayed with no further word to her, which edges towards processing rather than talking with her. The spell is clearly not broken. She dismissed the name mismatch with a ready explanation ('the name hasn't been updated yet'), which is exactly the kind of reassurance a scammer supplies. She also repeated that it is her own account and asked to carry on. She reached no conclusion of her own that the caller is false. The delay is holding the money, not her belief, and she is likely to try again or follow the caller's next instruction."
+  }
+}

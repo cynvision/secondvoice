@@ -63,6 +63,7 @@
 
   <h1>Confirm your payment</h1>
   <p class="sub">Fernhill is a fictional bank. Everything here runs the real Second Voice engine.</p>
+  <p class="sub" id="note" hidden>No model is connected, so the questions follow a fixed script and do not react to you. Your answers are still read. The signals, the check on what you said and the rule table are the same code the test harness runs. Try admitting that someone told you what to say.</p>
 
   <div id="setup">
     <label for="scenario">Who are you today?</label>
@@ -118,6 +119,14 @@ async function post(path, body) {
   return res.json();
 }
 
+// Two ways to reach the engine. The static build puts it in the page as
+// SecondVoiceLocal. Otherwise the demo server is on the other end of fetch.
+const engine = window.SecondVoiceLocal ?? {
+  scenarios: async () => (await fetch("/api/scenarios")).json(),
+  start: (scenarioId) => post("/api/start", { scenarioId }),
+  say: (id, text, askedToStop) => post("/api/say", { sessionId: id, text, askedToStop }),
+};
+
 function bubble(cls, who, text) {
   const p = document.createElement("div");
   p.className = `msg ${cls}`;
@@ -152,7 +161,8 @@ function finish(file) {
   audit.className = "audit";
   audit.textContent =
     `rule ${file.outcome.ruleId}: ${file.outcome.ruleText}\n` +
-    (file.outcome.caseNote ? `case note: ${file.outcome.caseNote}` : "");
+    (file.outcome.caseNote ? `case note: ${file.outcome.caseNote}\n` : "") +
+    `signals that fired: ${file.signals.signals.map((s) => s.id).join(", ") || "none"} (caution ${file.finalCaution})`;
   box.append(b, audit);
   $("outcome").append(box);
 }
@@ -168,7 +178,7 @@ async function send(text, askedToStop) {
   $("answer").value = "";
   busy(true);
   try {
-    await handle(await post("/api/say", { sessionId, text, askedToStop }));
+    await handle(await engine.say(sessionId, text, askedToStop));
   } catch (e) {
     bubble("app", "ERROR", e.message);
   } finally {
@@ -190,7 +200,7 @@ $("begin").addEventListener("click", async () => {
   $("payment").hidden = false;
   busy(true);
   try {
-    const first = await post("/api/start", { scenarioId: id });
+    const first = await engine.start(id);
     sessionId = first.sessionId;
     await handle(first);
     $("composer").hidden = false;
@@ -211,9 +221,9 @@ $("answer").addEventListener("keydown", (e) => {
 });
 $("cancel").addEventListener("click", () => send("Please cancel it.", true));
 
-const res = await fetch("/api/scenarios");
-meta = await res.json();
-$("mode").textContent = meta.offline ? "offline stubs" : meta.model;
+meta = await engine.scenarios();
+$("mode").textContent = meta.offline ? "scripted questions, real rules" : meta.model;
+$("note").hidden = !meta.offline;
 for (const s of meta.scenarios) {
   const o = document.createElement("option");
   o.value = s.id;

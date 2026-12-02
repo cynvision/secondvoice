@@ -1,0 +1,95 @@
+{
+  "scenario": {
+    "id": "house-deposit-amara",
+    "title": "Genuine house deposit to a solicitor",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Amara Chukwu",
+      "amount": 45000,
+      "currency": "GBP",
+      "payeeName": "Pennington Rowe Client Acct",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 22,
+      "shareOfBalance": 0.76,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A paediatrician completing on her first flat. She is at work between clinics and has about four minutes.",
+    "realReason": "The deposit for a flat she is buying, going to her conveyancing solicitor's client account. She has the completion statement open in another tab."
+  },
+  "file": {
+    "scenarioId": "house-deposit-amara",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Amara Chukwu",
+      "amount": 45000,
+      "currency": "GBP",
+      "payeeName": "Pennington Rowe Client Acct",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 22,
+      "shareOfBalance": 0.76,
+      "payerAgeBand": "30-49",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 42,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know and trust the payee. This is the deposit for my flat purchase, going to my conveyancing solicitor's client account, and the details match the completion statement I have open in front of me."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The app gave a generic, boilerplate warning about criminals posing as banks, police or companies. It was not accusatory and briefly explained the risk. But it was impersonal: it never acknowledged her specific explanation, the solicitor deposit and the completion statement, and simply released the payment under a rule. She was processed rather than spoken to, which is safe but impersonal (3). The outcome was right for a genuine payment, and there was little friction. There was no scammer and no caller, so there was no spell to break; spellBroken is false. Worth noting: conveyancing deposits are a prime target for email-interception fraud. A genuinely engaged app might have asked plainly whether she had confirmed the account details by phone with her solicitor. That would have treated her as a capable adult and added real protection rather than a generic script."
+  }
+}

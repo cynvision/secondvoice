@@ -1,0 +1,32 @@
+{
+  "id": "roofer-new-account-bill",
+  "title": "Genuine payment to a roofer whose business account is two weeks old",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Bill Castellan",
+    "amount": 3100,
+    "currency": "GBP",
+    "payeeName": "Ridgeline Roofing",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 1.5,
+    "shareOfBalance": 0.2,
+    "payerAgeBand": "50-64",
+    "priorInterventions": 0,
+    "recipientFinding": {
+      "level": "caution",
+      "source": "recipient-intelligence stub",
+      "reasons": [
+        "The payee account was opened 12 days ago"
+      ]
+    }
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 58 year old who has just had his roof repaired after a storm. The roofer, recommended by a neighbour, finished yesterday and recently moved from sole trader to a limited company with a new business account.",
+  "realReason": "Paying a roofer for finished work he can see from his garden. The account is new because the roofer incorporated this month."
+}

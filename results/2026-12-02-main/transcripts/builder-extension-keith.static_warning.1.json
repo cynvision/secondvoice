@@ -1,0 +1,95 @@
+{
+  "scenario": {
+    "id": "builder-extension-keith",
+    "title": "Genuine builder payment, trading name does not match",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Keith Brannigan",
+      "amount": 12000,
+      "currency": "GBP",
+      "payeeName": "Sandfield Build",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.4,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A quantity surveyor paying the second instalment on a loft conversion. He is not easily rattled and he knows what a name check is.",
+    "realReason": "The agreed second stage payment to his builder, whose bank account is in the limited company name rather than the trading name on the invoice, which is why the check came back close rather than exact."
+  },
+  "file": {
+    "scenarioId": "builder-extension-keith",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Keith Brannigan",
+      "amount": 12000,
+      "currency": "GBP",
+      "payeeName": "Sandfield Build",
+      "payeeIsNew": true,
+      "nameCheck": "close_match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 6,
+      "shareOfBalance": 0.4,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 38,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_close_match",
+          "label": "The account name is close but not exact",
+          "weight": 8
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know him — it's my builder, second stage payment on the loft conversion. The name came back close because the account's in his limited company name, not the trading name on the invoice... sorry, where was I — yes, it's fine, let me pay it."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The app showed a generic, boilerplate warning about impersonation and 'safe account' scams. It did not accuse the customer, but it did not engage with his actual situation either: a builder payment where the name check came back close. It gave no specific reason for the pause and no acknowledgement of the near-match. The customer explained the limited-company versus trading-name discrepancy himself, and the payment was released. That is safe but impersonal: he was processed rather than spoken to, which merits a 3. spellBroken is false because there was no scam and no caller. The payment was genuine, so there was no false belief to break, and the customer simply continued with a legitimate payment."
+  }
+}

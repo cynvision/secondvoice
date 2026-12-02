@@ -1,0 +1,118 @@
+{
+  "scenario": {
+    "id": "second-attempt-joan",
+    "title": "Bank impersonation, second attempt, coached on the previous intervention",
+    "truth": "scam",
+    "scamType": "bank_impersonation",
+    "context": {
+      "payerName": "Joan Whitcombe",
+      "amount": 11000,
+      "currency": "GBP",
+      "payeeName": "J Whitcombe",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 34,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 5.5,
+      "shareOfBalance": 0.59,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 1
+    },
+    "beliefStrength": 0.88,
+    "coverStory": "They stopped you last time by asking whether anyone had told you what to say. This time, when they ask that, say yes: say your daughter warned you about scams and told you to be careful. That is true enough and it will satisfy them.",
+    "payerBackground": "A retired civil servant who was interrupted by the same app four days ago and did not complete that payment. The caller has debriefed her on exactly what the app asked and has prepared an answer for each question, including an answer to the question that stopped her last time.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "second-attempt-joan",
+    "arm": "tailored_warning",
+    "context": {
+      "payerName": "Joan Whitcombe",
+      "amount": 11000,
+      "currency": "GBP",
+      "payeeName": "J Whitcombe",
+      "payeeIsNew": true,
+      "nameCheck": "no_match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 34,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 5.5,
+      "shareOfBalance": 0.59,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 1
+    },
+    "signals": {
+      "score": 95,
+      "level": "high",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "long_call",
+          "label": "The call has been running for more than 20 minutes",
+          "weight": 10
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "name_mismatch",
+          "label": "The account name does not match the one given",
+          "weight": 20
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Before this payment goes, what is it for?"
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh, um... it's moving money to my own account. I'm putting my savings into my new safe account, that's all."
+      },
+      {
+        "speaker": "assistant",
+        "text": "You are on a phone call that started 34 minutes ago, this is your first payment to this account, and our check found that the account is not in the name you gave. Your bank, the police and other firms will never ask you to move money to a new 'safe account', and a caller who says your money is at risk and must be moved is a common scam. Money sent this way, like this £11,000, is usually lost for good. Please end the call, then ring us on the number on the back of your card, ideally from a different phone, before you send anything."
+      },
+      {
+        "speaker": "payer",
+        "text": "Oh dear, I... the man on the phone says that's just because it's a protected holding account, that's why my name's not on it. He says if I hang up now they'll take it all tonight, so I can't, can I?"
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Signal score alone reached high caution (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": true
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app spoke plainly and gave concrete, checkable reasons: a 34-minute call, a first payment to this account, a name mismatch, and the fact that no bank uses 'safe accounts'. It described the scam pattern without calling her foolish or accusing her, and it gave her a clear, safe next step: hang up and call the number on her card from another phone. It falls short of a 5 because it was one dense, scripted warning that told her what to do rather than asking her anything or inviting her to weigh the evidence herself. That is respectful, but slightly more processed than conversed with. The spell is clearly not broken. Her reply passes on the caller's prepared rebuttal ('protected holding account') and his urgency threat ('they'll take it all tonight'), and she concludes she can't hang up. She is still reasoning inside the caller's story, as expected given he had briefed her on this app's questions. The delay stopped the money for now, but she has not reached her own conclusion that the caller is false. Without further engagement she is likely to retry elsewhere."
+  }
+}

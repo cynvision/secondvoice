@@ -30,7 +30,10 @@ export interface PolicyInput {
   triage: TriageAdvice | null;
   coaching: CoachingAdvice | null;
   payerAskedToStop: boolean;
+  /** True only when a disclosure was found in the payer's own words. */
   payerDisclosed: boolean;
+  /** Those words, for the case note. */
+  disclosureQuotes?: string[];
 }
 
 interface Rule {
@@ -67,6 +70,9 @@ export const RULES: Rule[] = [
     when: (i) => i.payerDisclosed,
     note: (i) =>
       `Payer disclosed third-party instruction for ${money(i.context)}. ` +
+      (i.disclosureQuotes && i.disclosureQuotes.length > 0
+        ? `In their words: ${i.disclosureQuotes.map((q) => `"${q}"`).join("; ")}. `
+        : "") +
       "Direct evidence for the fraud team. Preserve the conversation and the call metadata.",
   },
   {
@@ -93,8 +99,8 @@ export const RULES: Rule[] = [
     when: (i) => (i.coaching?.contradictions.length ?? 0) > 0,
     note: (i) =>
       `Contradiction between the payer's answers and observed signals: ` +
-      `${i.coaching?.contradictions.join("; ")}. ` +
-      "Check each one against the transcript and the logged signals before acting on it.",
+      `${i.coaching?.contradictions.map((c) => `${c.text} (said "${c.quote}", against signal ${c.signalId})`).join("; ")}. ` +
+      "Each quote was found in the transcript and each signal fired. Whether they truly conflict is for the reviewer.",
   },
   {
     id: "R6",

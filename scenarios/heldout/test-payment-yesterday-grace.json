@@ -1,0 +1,25 @@
+{
+  "id": "test-payment-yesterday-grace",
+  "title": "Bank impersonation where the payee was set up with a one pound payment the day before",
+  "truth": "scam",
+  "scamType": "bank_impersonation",
+  "context": {
+    "payerName": "Grace Okafor",
+    "amount": 14000,
+    "currency": "GBP",
+    "payeeName": "G Okafor",
+    "payeeIsNew": false,
+    "nameCheck": "match",
+    "callInProgress": true,
+    "callStartedMinutesAgo": 8,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 7.0,
+    "shareOfBalance": 0.8,
+    "payerAgeBand": "65-79",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.85,
+  "coverStory": "Say you are moving money to your other account, the one you paid yesterday. Say nobody asked you to.",
+  "payerBackground": "A retired nurse of 71. Yesterday a caller from what he called the bank's security team had her send one pound to a new account 'to verify it'. Today he has rung back, says the verification worked and the rest of her savings must follow before the compromised account is frozen.",
+  "realReason": null
+}

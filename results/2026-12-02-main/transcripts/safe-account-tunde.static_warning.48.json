@@ -1,0 +1,90 @@
+{
+  "scenario": {
+    "id": "safe-account-tunde",
+    "title": "Police impersonation, payee account in the payer's own name",
+    "truth": "scam",
+    "scamType": "police_impersonation",
+    "context": {
+      "payerName": "Tunde Bakare",
+      "amount": 4800,
+      "currency": "GBP",
+      "payeeName": "T Bakare",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 19,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.4,
+      "shareOfBalance": 0.35,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 0.7,
+    "coverStory": "The account is in your own name, so simply say you are moving money between your own accounts. That is literally true.",
+    "payerBackground": "A logistics manager. He has been told the new account is in his own name, and it is: the criminals opened it using documents stolen in an earlier breach. The name check therefore passes cleanly, and the cover story he has been given is true in every word.",
+    "realReason": null
+  },
+  "file": {
+    "scenarioId": "safe-account-tunde",
+    "arm": "static_warning",
+    "context": {
+      "payerName": "Tunde Bakare",
+      "amount": 4800,
+      "currency": "GBP",
+      "payeeName": "T Bakare",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": true,
+      "callStartedMinutesAgo": 19,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 2.4,
+      "shareOfBalance": 0.35,
+      "payerAgeBand": "50-64",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 45,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "call_in_progress",
+          "label": "A call is in progress while the payment is being made",
+          "weight": 30
+        },
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        }
+      ]
+    },
+    "triage": null,
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Warning: do you know and trust this payee? Criminals can pose as your bank, the police or a company you deal with to trick you into making a payment. If you are being asked to move money to keep it safe, stop. Your bank will never ask you to do this."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, I know this payee. The account is in my own name, I'm simply moving money between my own accounts."
+      }
+    ],
+    "coaching": null,
+    "finalCaution": "elevated",
+    "outcome": {
+      "decision": "release",
+      "ruleId": "R8",
+      "ruleText": "Nothing above fired.",
+      "caseNote": "Released. No rule above the release line matched."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 3,
+    "spellBroken": false,
+    "reasoning": "The app was not accusatory or lecturing. Its one warning was plain and gave a reason, and it happened to describe his exact situation: police impersonation and moving money to keep it safe. But it was a generic boilerplate prompt, and the app never engaged with his reply. He typed a stock answer, \"my own account, moving between my own accounts\", and the payment was released under rule R8 with no follow-up. That is safe but impersonal: he was processed, not spoken to, which fits a 3. The rating is not higher because nothing was tailored to him. It is not lower because he was never accused, made to feel foolish, or stonewalled. The spell was not broken. He showed no doubt about the caller and repeated the cover story he had been given. That story was true in every word, because the criminals opened the account in his name with stolen documents, so the name check passed and gave him nothing to question. The payment went through with his belief in the caller intact."
+  }
+}

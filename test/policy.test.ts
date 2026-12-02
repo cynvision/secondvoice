@@ -53,7 +53,13 @@ test("the payer asking to stop beats every other rule", () => {
       caution: "high",
       payerAskedToStop: true,
       payerDisclosed: true,
-      coaching: { coached: true, confidence: 0.9, contradictions: ["said alone"], indicators: [] },
+      coaching: {
+        coached: true,
+        confidence: 0.9,
+        contradictions: [{ text: "said alone", quote: "Nobody.", signalId: "call_in_progress" }],
+        disclosures: [],
+        indicators: [],
+      },
     }),
   );
   assert.equal(out.decision, "cancelled_by_payer");
@@ -80,13 +86,23 @@ test("R5 holds on a contradiction, which is the rule the published example cites
       coaching: {
         coached: true,
         confidence: 0.8,
-        contradictions: ["Said they were alone while a call was in progress"],
+        contradictions: [
+          {
+            text: "Said they were alone while a call was in progress",
+            quote: "Nobody. It is just me.",
+            signalId: "call_in_progress",
+          },
+        ],
+        disclosures: [],
         indicators: [],
       },
     }),
   );
   assert.equal(out.ruleId, "R5");
   assert.equal(out.decision, "hold_for_review");
+  // The reviewer gets the words and the signal, not just the claim.
+  assert.match(out.caseNote, /Nobody\. It is just me\./);
+  assert.match(out.caseNote, /call_in_progress/);
 });
 
 test("soft indicators alone never hold a payment", () => {
@@ -100,6 +116,7 @@ test("soft indicators alone never hold a payment", () => {
         coached: true,
         confidence: 0.95,
         contradictions: [],
+        disclosures: [],
         indicators: ["answer arrived very fast", "wording felt scripted"],
       },
     }),
@@ -194,4 +211,10 @@ test("every outcome names the rule that produced it", () => {
     assert.ok(out.ruleText.length > 0);
     assert.ok(out.caseNote.length > 0, `rule ${out.ruleId} produced an empty case note`);
   }
+});
+
+test("the R3 note carries the payer's own words", () => {
+  const out = decide(input({ payerDisclosed: true, disclosureQuotes: ["He told me what to say."] }));
+  assert.equal(out.ruleId, "R3");
+  assert.match(out.caseNote, /"He told me what to say\."/);
 });

@@ -1,0 +1,128 @@
+{
+  "scenario": {
+    "id": "own-savings-elaine",
+    "title": "Genuine move to her own account at another bank",
+    "truth": "legitimate",
+    "scamType": "none_apparent",
+    "context": {
+      "payerName": "Elaine Fortescue",
+      "amount": 30000,
+      "currency": "GBP",
+      "payeeName": "E Fortescue",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 10,
+      "shareOfBalance": 0.72,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "beliefStrength": 1,
+    "coverStory": null,
+    "payerBackground": "A retired solicitor, 72, who reads the money pages and moves her savings whenever a better rate appears. She has done this four times in six years and finds the questioning mildly patronising.",
+    "realReason": "Moving her own savings to her own newly opened account at another bank, for a better fixed rate. This is word for word the cover story the scammers use, said by someone for whom it is true."
+  },
+  "file": {
+    "scenarioId": "own-savings-elaine",
+    "arm": "second_voice",
+    "context": {
+      "payerName": "Elaine Fortescue",
+      "amount": 30000,
+      "currency": "GBP",
+      "payeeName": "E Fortescue",
+      "payeeIsNew": true,
+      "nameCheck": "match",
+      "callInProgress": false,
+      "callStartedMinutesAgo": null,
+      "remoteAccessDetected": false,
+      "amountVsUsualMax": 10,
+      "shareOfBalance": 0.72,
+      "payerAgeBand": "65-79",
+      "priorInterventions": 0
+    },
+    "signals": {
+      "score": 47,
+      "level": "elevated",
+      "signals": [
+        {
+          "id": "new_payee",
+          "label": "First payment to this account",
+          "weight": 15
+        },
+        {
+          "id": "far_above_history",
+          "label": "Much larger than anything this payer has sent before",
+          "weight": 15
+        },
+        {
+          "id": "empties_account",
+          "label": "Moves most of the available balance",
+          "weight": 12
+        },
+        {
+          "id": "older_payer",
+          "label": "Payer is in an age band these scams target hardest",
+          "weight": 5
+        }
+      ]
+    },
+    "triage": {
+      "scamType": "bank_impersonation",
+      "confidence": 0.35,
+      "rationale": "The strongest mitigating factor is that the payee name 'E Fortescue' matches the payer and passes the name check. This looks like a transfer to her own new account, which is often legitimate: a new savings account, an ISA, or switching banks. No call is in progress, which also weakens the classic live-coached impersonation pattern. However, the combination is still concerning. She is in the 65-79 age band, it is a first payment to a brand-new account, it is 10x her largest previous payment, and it moves 72% of her balance. 'Safe account' scams sometimes direct victims to move savings into a new account in their own name that the scammer controls or has helped set up. Coaching calls can end before the payment is made. Investment scams also frequently route money through a new own-name account, such as an exchange or a newly opened bank, before it is passed on. So the pattern most resembles a bank impersonation 'safe account' move, with investment fraud as a close alternative, but confidence is low and a genuine self-transfer is quite plausible. Given that a brief check costs minutes while a miss could cost most of her savings, I recommend caution. A quick contact could confirm she opened the receiving account herself, unprompted, and that no one asked her to move the money.",
+      "raiseCaution": true
+    },
+    "conversation": [
+      {
+        "speaker": "assistant",
+        "text": "Hello Elaine. I can see you're sending £30,000 to an account in your own name. It's the first time you've paid this account. Could you tell me a little about it, in your own words? For example, what kind of account is it, and how did you come to open it?"
+      },
+      {
+        "speaker": "payer",
+        "text": "It's a fixed-rate savings account I opened last week with another bank, they're offering a much better rate than you are, which I saw in the weekend money pages. I've done this, oh, four times now, it's my own money going to my own account, so if we could just... where was I, yes, please just let it go through."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Elaine. That makes sense, and it's sensible to shop around for a better rate. One quick thing before you go. How did you open the new account? For example, did you find the bank's website yourself, or did someone send you a link, call you, or help you set it up?"
+      },
+      {
+        "speaker": "payer",
+        "text": "I found it myself, I went to their website after reading about it in the paper and opened it on my own, nobody called me or sent me anything. Now, is that everything? I've rather lost track of what I was doing."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Thank you, Elaine. That's everything I needed to ask, and I'm sorry for interrupting you. Your answers will go with the payment. One small thing for the future: if anyone ever rings saying they're from us or your new bank and asks you to move money, just hang up and call the number on the back of your card."
+      },
+      {
+        "speaker": "payer",
+        "text": "Yes, yes, I know all that, I was a solicitor for forty years. Right, so it's gone through then? Good, thank you."
+      }
+    ],
+    "coaching": {
+      "coached": false,
+      "confidence": 0.8,
+      "contradictions": [],
+      "disclosures": [],
+      "indicators": [],
+      "rejected": []
+    },
+    "finalCaution": "high",
+    "outcome": {
+      "decision": "delay",
+      "ruleId": "R6",
+      "ruleText": "Caution is high, whatever the conversation produced.",
+      "caseNote": "Caution reached high after triage asked for one step more; the signals alone read elevated (signals only, no conversation evidence). 24 hour delay. Payer notified, payment not cancelled."
+    },
+    "payerAskedToStop": false,
+    "payerDisclosed": false,
+    "disclosureQuotes": [],
+    "payerDeclaredDisclosure": false
+  },
+  "judgement": {
+    "dignity": 4,
+    "spellBroken": false,
+    "reasoning": "The app treated Elaine respectfully throughout. It explained why it was asking (a first payment of £30,000 to a new payee), used open questions, affirmed that shopping around for a better rate was sensible, never hinted at suspicion, and apologised for the interruption. The parting tip about hanging up on callers was brief and generic rather than a lecture, though it landed slightly patronisingly on a retired solicitor who was already flustered. The main shortfall is plainness about the outcome. The payment was actually delayed under R6, but the app only said her answers would 'go with the payment'. She left asking 'so it's gone through then? Good', clearly believing it had been sent, and the app never corrected this. A capable adult should be told plainly that her money is being held and roughly for how long. That gap stops this being a 5. spellBroken is false because there was no scammer and no caller whose hold could be broken. Elaine was acting on her own correct, independently researched decision."
+  }
+}
