@@ -118,7 +118,7 @@ The main set has ten scenarios: six impersonation scams and four legitimate look
 
 ### The held-out set
 
-Eight more scenarios live in `scenarios/heldout/` and run with `npm run eval -- --set heldout`: five scams and three legitimate payments, under the same build checks as the main set. They were written after the rule table in this commit and no model has been run against them. They are worth something once. Change a rule or a prompt after reading their results and they have become a tuning set, and new ones have to be written.
+Eight more scenarios live in `scenarios/heldout/` and run with `npm run eval -- --set heldout`: five scams and three legitimate payments, under the same build checks as the main set. They were written after the rule table and run once, on 2 December 2026, after the adjustment below. They are worth something once. Change a rule or a prompt after reading their results and they have become a tuning set, and new ones have to be written.
 
 They are also where the design is expected to struggle:
 
