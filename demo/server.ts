@@ -3,7 +3,7 @@
  * real engine behind it.
  *
  *   npm run dev                    # offline, fixed-rule stubs, no key needed
- *   ANTHROPIC_API_KEY=... npm run dev
+ *   npm run dev:live               # live model, key in .env
  *   npm run build:demo             # the same page with the engine inside it, no server
  *
  * Nothing here reaches past the engine into the rule table, which is the point
@@ -20,13 +20,14 @@ import { AnthropicModel } from "../src/anthropic.ts";
 import { StubModel, type ModelClient } from "../src/model.ts";
 import { OFFLINE_STUBS } from "../src/stubs.ts";
 import { loadScenarios } from "../src/scenarios.ts";
+import { RetryingModel } from "./retry.ts";
 import { card, openSession, type Session } from "./session.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT ?? 4310);
 
 const hasKey = Boolean(process.env.ANTHROPIC_API_KEY ?? process.env.ANTHROPIC_AUTH_TOKEN);
-const model: ModelClient = hasKey ? new AnthropicModel() : new StubModel(OFFLINE_STUBS);
+const model: ModelClient = hasKey ? new RetryingModel(new AnthropicModel()) : new StubModel(OFFLINE_STUBS);
 
 const allScenarios = () => [...loadScenarios("main"), ...loadScenarios("heldout")];
 const sessions = new Map<string, Session>();

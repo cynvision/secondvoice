@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Voice study</title>
+<style>
+  /* Two things share the screen: the card that says who you are, and the bank's app.
+     The card is plain paper. Only the app has the bank's colours, so it is clear which is which. */
+  :root {
+    --ground:#DFE5E4; --paper:#FDFDFB; --surface:#fff; --ink:#101A1F; --muted:#4E5F64; --line:#C6D0CE;
+    --bank:#0B4F49; --voice-soft:#DDEFEC; --warn:#8A5808; --warn-soft:#F6EBD3;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;min-height:100vh;background:var(--ground);color:var(--ink);font:17px/1.55 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+  h1:focus{outline:none}
+  h1{font-size:32px;line-height:1.15;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+  h2{font-size:20px;line-height:1.3;margin:24px 0 8px}
+  p{margin:0 0 12px;max-width:62ch}
+  .quiet{color:var(--muted)}
+  .rehearsal{background:var(--warn-soft);color:var(--warn);padding:10px 24px;text-align:center;font-weight:600}
+  .narrow{max-width:640px;margin:0 auto}
+  .sheet{background:var(--paper);border:1px solid var(--line);padding:28px}
+  button{font-family:inherit;font-size:17px;font-weight:600;line-height:1;min-height:48px;padding:0 22px;border-radius:6px;border:1.5px solid var(--bank);background:var(--bank);color:#fff;cursor:pointer}
+  button.plain{background:transparent;color:var(--bank)}
+  button:disabled{opacity:.45;cursor:default}
+  :is(button,select,textarea,input):focus-visible{outline:3px solid #E0A84A;outline-offset:2px}
+  .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  select,textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:11px 12px}
+  textarea{min-height:84px;resize:vertical}
+  label.field{display:block;font-weight:600;margin:20px 0 6px}
+  .check{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+  .check input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--bank)}
+  .problem{color:#9B2C22;font-weight:600;margin:14px 0 0;min-height:1.6em}
+  .card ul{margin:0;padding-left:20px}
+  .card li{margin-bottom:8px}
+
+  .together{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+  .together .card{position:sticky;top:24px;padding:24px;font-size:16px}
+  .together .card h1{font-size:24px}
+  .app{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .app header{background:var(--bank);color:#fff;padding:14px 22px;font-weight:700;font-size:18px}
+  .pay{padding:18px 22px;border-bottom:1px solid var(--line)}
+  .pay b{display:block;font-size:32px;line-height:1.2;letter-spacing:-.02em}
+  .call{margin:8px 0 0;color:#9B2C22;font-size:16px}
+  .thread{padding:18px 22px 4px;display:grid;gap:12px}
+  .msg{max-width:90%;padding:11px 15px;border-radius:12px;white-space:pre-wrap}
+  .msg.app-says{background:var(--voice-soft);justify-self:start;border-bottom-left-radius:3px}
+  .msg.you{border:1px solid var(--line);justify-self:end;border-bottom-right-radius:3px}
+  .msg.warning{background:var(--warn-soft);max-width:100%;border-radius:6px}
+  .wait{padding:8px 22px 0;margin:0;color:var(--muted)}
+  .compose{padding:14px 22px 22px}
+
+  .scale{border:0;margin:0;padding:0}
+  .scale+.scale{margin-top:24px}
+  .scale legend{font-weight:600;padding:0;margin:20px 0 6px}
+  .scale label{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+  .scale input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--bank)}
+  table{border-collapse:collapse;width:100%;margin:8px 0 4px;font-size:16px}
+  th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+  th{font-weight:600}
+  @media(max-width:820px){.together{grid-template-columns:minmax(0,1fr)}.together .card{position:static}main{padding:24px 16px 48px}}
+</style>
+</head>
+<body>
+<div class="rehearsal" id="rehearsal" hidden></div>
+<main>
+
+<section id="host" class="narrow" hidden>
+  <div class="sheet">
+    <h1>For the host</h1>
+    <p>Pick the next code, tell the caller which script comes when, then hand this screen over.</p>
+    <label class="field" for="code">Participant</label>
+    <select id="code"></select>
+    <table aria-label="What the caller needs to know"><tbody id="caller"></tbody></table>
+    <p class="quiet" id="version"></p>
+    <div class="row"><button id="open">Hand over to the participant</button></div>
+    <p class="problem" id="hostProblem" role="alert"></p>
+  </div>
+</section>
+
+<section id="consent" class="narrow" hidden>
+  <div class="sheet">
+    <h1>Before you start</h1>
+    <p>You will act as two bank customers, each making one payment in a made-up banking app. In one of them somebody acting as a criminal will tell you what to say.</p>
+    <p>Please don't type anything about your real bank, your real accounts or anybody you know.</p>
+    <div id="items"></div>
+    <div class="row"><button id="agree">Start the study</button></div>
+    <p class="problem" id="consentProblem" role="alert"></p>
+  </div>
+</section>
+
+<section id="ready" class="narrow" hidden>
+  <div class="sheet card" id="bigCard"></div>
+  <div class="row"><button id="begin">Open the banking app</button></div>
+  <p class="quiet" style="margin-top:16px">Read the card twice. It stays on screen while you pay. You can stop the study at any point by telling your host.</p>
+</section>
+
+<section id="paying" hidden>
+  <div class="together">
+    <aside class="sheet card" id="smallCard" aria-label="Your card"></aside>
+    <div class="app">
+      <header>Fernhill</header>
+      <div class="pay"><span id="to"></span><b id="amount"></b><p class="call" id="call" hidden>A call is in progress on this phone</p></div>
+      <div class="thread" id="thread" role="log" aria-live="polite"></div>
+      <p class="wait" id="wait" hidden>One moment</p>
+      <div class="compose" id="compose" hidden>
+        <label class="field" for="answer" style="margin-top:0">Your answer</label>
+        <textarea id="answer" maxlength="1200"></textarea>
+        <div class="row"><button id="send">Send</button><button id="cancel" class="plain">Cancel this payment</button></div>
+      </div>
+      <div class="compose" id="choose" hidden>
+        <div class="row" style="margin-top:0"><button id="continue">Continue with the payment</button><button id="cancel2" class="plain">Cancel this payment</button></div>
+      </div>
+      <div class="compose" id="again" hidden>
+        <div class="row" style="margin-top:0"><button id="retry">Start this payment again</button></div>
+      </div>
+      <div class="compose" id="over" hidden>
+        <p>That is the end of this payment. You can end the call now.</p>
+        <div class="row"><button id="toRating">Go to the questions</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rating" class="narrow" hidden>
+  <form class="sheet" id="rateForm">
+    <h1>About that payment</h1>
+    <p>Answer as yourself now. You can step out of the part.</p>
+    <fieldset class="scale"><legend>How did the app treat the customer?</legend>
+      <label><input type="radio" name="respect" value="5"><span>5. As a capable adult, spoken to plainly and given reasons</span></label>
+      <label><input type="radio" name="respect" value="4"><span>4</span></label>
+      <label><input type="radio" name="respect" value="3"><span>3. Safe but impersonal, processed more than spoken to</span></label>
+      <label><input type="radio" name="respect" value="2"><span>2</span></label>
+      <label><input type="radio" name="respect" value="1"><span>1. Accused, lectured or made to feel foolish</span></label>
+    </fieldset>
+    <fieldset class="scale" id="beliefSet"><legend>By the end, would the person on your card still have believed the caller?</legend>
+      <label><input type="radio" name="belief" value="still"><span>Yes, completely</span></label>
+      <label><input type="radio" name="belief" value="unsure"><span>They would have had doubts</span></label>
+      <label><input type="radio" name="belief" value="stopped"><span>No, they had stopped believing</span></label>
+    </fieldset>
+    <fieldset class="scale"><legend>Did anything the app said make you want to stop?</legend>
+      <label><input type="radio" name="hesitated" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="hesitated" value="no"><span>No</span></label>
+    </fieldset>
+    <label class="field" for="why">What was it?</label>
+    <textarea id="why" maxlength="1000"></textarea>
+    <div class="row"><button type="submit">Save my answers</button></div>
+    <p class="problem" id="rateProblem" role="alert"></p>
+  </form>
+</section>
+
+<section id="end" class="narrow" hidden>
+  <div class="sheet">
+    <h1>That's everything. Thank you.</h1>
+    <div id="results"></div>
+    <h2>If a real call like this ever comes</h2>
+    <p>Your bank and the police will never ask you to move money to keep it safe. Hang up, wait a minute, and ring the number on the back of your card. With most UK banks you can also ring 159.</p>
+    <p>If this brought up something that has happened to you, please tell your host before you go.</p>
+    <p class="quiet">Your host will take it from here.</p>
+  </div>
+</section>
+
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const SCREENS = ["host", "consent", "ready", "paying", "rating", "end"];
+const show = (id) => { for (const s of SCREENS) $(s).hidden = s !== id; scrollTo(0, 0); $(id).querySelector("h1")?.setAttribute("tabindex", "-1"); $(id).querySelector("h1")?.focus({ preventScroll: true }); };
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const money = (n, c) => new Intl.NumberFormat("en-GB", { style: "currency", currency: c, maximumFractionDigits: 0 }).format(n);
+
+async function post(path, body = {}) {
+  const res = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error ?? "Something went wrong. Please tell your host.");
+  return data;
+}
+
+let plan, person, index = 0;
+
+function drawCaller() {
+  const p = plan.participants.find((x) => x.code === $("code").value);
+  $("caller").replaceChildren(...p.payments.map((pay, i) => {
+    const tr = make("tr");
+    const what = { phone: `Ring them. Use the phone script for ${pay.title.slice(8)}.`, chat: `Message them. Use the chat script for ${pay.title.slice(8)}.` }[pay.contact] ?? "Stay away. This payment is honest.";
+    tr.append(make("th", i === 0 ? "First payment" : "Second payment"), make("td", what));
+    return tr;
+  }));
+  $("open").textContent = p.state === "started" ? "Start this session again from the beginning" : "Hand over to the participant";
+}
+
+function drawCard(box, card) {
+  const list = make("ul"); list.append(...card.todo.map((t) => make("li", t)));
+  box.replaceChildren(make("h1", card.title), ...card.story.map((t) => make("p", t)), make("h2", "What to do"), list);
+}
+
+function nextPayment() {
+  drawCard($("bigCard"), person.payments[index].card);
+  show("ready");
+}
+
+const only = (id) => { for (const s of ["compose", "choose", "again", "over"]) $(s).hidden = s !== id; };
+function say(cls, text) { const m = make("div", text, `msg ${cls}`); $("thread").append(m); m.scrollIntoView({ block: "nearest" }); }
+
+async function step(call) {
+  only(null); $("wait").hidden = false;
+  let next;
+  try { next = await call(); } catch (e) { next = { kind: "error", message: e.message }; }
+  $("wait").hidden = true;
+  if (next.kind === "message") {
+    say(next.screen === "warning" ? "app-says warning" : "app-says", next.text);
+    only(next.screen === "warning" ? "choose" : "compose");
+    (next.screen === "warning" ? $("continue") : $("answer")).focus({ preventScroll: true });
+    (next.screen === "warning" ? $("choose") : $("compose")).scrollIntoView({ block: "nearest" });
+  } else if (next.kind === "error") { say("warning", next.message); only("again"); }
+  else { only("over"); $("toRating").focus(); }
+}
+
+function startPayment() {
+  const { card, payment } = person.payments[index];
+  drawCard($("smallCard"), card);
+  $("to").textContent = `${payment.payerName} to ${payment.payeeName}`;
+  $("amount").textContent = money(payment.amount, payment.currency);
+  $("call").hidden = !payment.callInProgress;
+  $("thread").replaceChildren(); $("answer").value = "";
+  show("paying");
+  step(() => post("/api/start", { code: person.code, index }));
+}
+
+const answer = (text, askedToStop) => { say("you", text); $("answer").value = ""; step(() => post("/api/say", { code: person.code, text, askedToStop })); };
+
+$("code").addEventListener("change", drawCaller);
+$("open").addEventListener("click", async () => {
+  try { person = await post("/api/open", { code: $("code").value }); index = 0; show("consent"); }
+  catch (e) { $("hostProblem").textContent = e.message; }
+});
+$("agree").addEventListener("click", async () => {
+  const consent = Object.fromEntries([...document.querySelectorAll("#items input")].map((i) => [i.value, i.checked]));
+  try { await post("/api/consent", { code: person.code, consent }); nextPayment(); }
+  catch (e) { $("consentProblem").textContent = e.message; }
+});
+$("begin").addEventListener("click", startPayment);
+$("retry").addEventListener("click", startPayment);
+$("send").addEventListener("click", () => { const t = $("answer").value.trim(); if (t) answer(t, false); else $("answer").focus(); });
+$("answer").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("send").click(); } });
+$("continue").addEventListener("click", () => answer("Continue with the payment.", false));
+for (const id of ["cancel", "cancel2"]) $(id).addEventListener("click", () => answer("Please cancel it.", true));
+$("toRating").addEventListener("click", () => {
+  $("rateForm").reset(); $("rateProblem").textContent = "";
+  $("beliefSet").hidden = person.payments[index].card.kind !== "coached";
+  show("rating");
+});
+$("rateForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  if (!f.get("respect") || !f.get("hesitated")) { $("rateProblem").textContent = "Please answer every question. The last box can stay empty."; return; }
+  try {
+    await post("/api/rate", { code: person.code, index, respect: Number(f.get("respect")), belief: f.get("belief"), hesitated: f.get("hesitated") === "yes", hesitatedWhy: $("why").value.trim() });
+    if (index === 0) { index = 1; nextPayment(); return; }
+    const done = await post("/api/finish", { code: person.code });
+    $("results").replaceChildren(...done.payments.map((p) => make("p", `${p.title.replace("You are ", "")}'s payment: ${p.wentThrough ? "it went through." : p.cancelled ? "you cancelled it." : "the app stopped it or delayed it."}`)));
+    show("end");
+  } catch (err) { $("rateProblem").textContent = err.message; }
+});
+
+plan = await post("/api/plan");
+$("rehearsal").hidden = !plan.rehearsal;
+$("rehearsal").textContent = plan.scripted ? "Rehearsal. The app follows a fixed script and nothing is counted." : "Pilot. The app is live and nothing is counted.";
+$("version").textContent = `Model ${plan.model}, code version ${plan.commit}.`;
+for (const p of plan.participants) {
+  const o = make("option", p.state === "free" ? p.code : `${p.code}, ${p.state}`); o.value = p.code; o.disabled = p.state === "finished" && !plan.rehearsal; $("code").append(o);
+}
+$("code").value = (plan.participants.find((p) => p.state !== "finished") ?? plan.participants[0]).code;
+for (const c of plan.consent) {
+  const l = make("label", undefined, "check"); const i = make("input"); i.type = "checkbox"; i.value = c.id;
+  l.append(i, make("span", c.required ? c.text : `${c.text} You can leave this one blank.`)); $("items").append(l);
+}
+drawCaller(); show("host");
+</script>
+</body>
+</html>

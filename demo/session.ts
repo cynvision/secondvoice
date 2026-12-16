@@ -6,13 +6,13 @@
  * session parks the running case on a pair of channels: the engine blocks on
  * the payer's answer, the caller blocks on the next message.
  *
- * Shared by the Node server and the browser build, so it imports nothing that
- * needs either.
+ * Shared by the Node server, the browser build and the study in study/, so it
+ * imports nothing that needs any of them.
  */
 
 import { runCase, type Payer, type PayerReply } from "../src/engine.ts";
 import type { ModelClient } from "../src/model.ts";
-import type { CaseFile, PaymentContext } from "../src/types.ts";
+import type { Arm, CaseFile, PaymentContext } from "../src/types.ts";
 
 function channel<T>() {
   const queue: T[] = [];
@@ -65,7 +65,13 @@ export function card(id: string, c: PaymentContext): PaymentCard {
   };
 }
 
-export function openSession(scenarioId: string, context: PaymentContext, model: ModelClient): Session {
+/** The demo always shows the design under test. The study also runs the control it is compared with. */
+export function openSession(
+  scenarioId: string,
+  context: PaymentContext,
+  model: ModelClient,
+  arm: Arm = "second_voice",
+): Session {
   const toPayer = channel<FromEngine>();
   const toEngine = channel<PayerReply>();
 
@@ -76,7 +82,7 @@ export function openSession(scenarioId: string, context: PaymentContext, model: 
     },
   };
 
-  void runCase({ scenarioId, arm: "second_voice", context, model, payer })
+  void runCase({ scenarioId, arm, context, model, payer })
     .then((file) => toPayer.push({ kind: "done", file }))
     .catch((error: unknown) => {
       console.error(error);

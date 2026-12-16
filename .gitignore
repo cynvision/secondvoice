@@ -5,3 +5,5 @@ runs/
 .DS_Store
 demo/dist/
 .env*
+study/data/
+study/export/

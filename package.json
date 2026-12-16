@@ -10,6 +10,11 @@
   "scripts": {
     "test": "node --test test/*.test.ts",
     "dev": "node demo/server.ts",
+    "dev:live": "node --env-file=.env demo/server.ts",
+    "study": "node --env-file-if-exists=.env study/server.ts",
+    "study:pilot": "node --env-file-if-exists=.env study/server.ts --pilot",
+    "study:rehearse": "node study/server.ts --rehearse",
+    "study:report": "node study/report.ts",
     "eval": "node harness/run.ts",
     "replay": "node harness/replay.ts",
     "build:demo": "node demo/build.ts",

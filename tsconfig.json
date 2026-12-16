@@ -20,5 +20,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src/**/*.ts", "harness/**/*.ts", "test/**/*.ts", "demo/**/*.ts"]
+  "include": ["src/**/*.ts", "harness/**/*.ts", "test/**/*.ts", "demo/**/*.ts", "study/**/*.ts"]
 }
