@@ -27,7 +27,7 @@ import { runCase } from "../src/engine.ts";
 import type { Arm, CaseFile, Scenario } from "../src/types.ts";
 import { SimulatedPayer } from "./personas.ts";
 import { judge, type Judgement } from "./judge.ts";
-import { ARM_NAMES, renderComparison, renderRules, summarise, type Row } from "./report.ts";
+import { ARM_NAMES, headToHead, renderFullComparison, renderRules, summarise, type Row } from "./report.ts";
 import { describeRoles, roleNames, seat, type Roles } from "./roles.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -139,7 +139,7 @@ async function main(): Promise<void> {
         if (!opts.offline) judgement = await judge(models.judge, scenario, file);
         done++;
         process.stdout.write(`\r  ${done}/${jobs.length} runs complete`);
-        return { scenario, file, judgement };
+        return { scenario, file, judgement, seed };
       } catch (error) {
         lastError = (error instanceof Error ? error.message : String(error)).split("\n")[0] ?? "";
         // A dropped connection needs a moment, not an instant retry.
@@ -173,7 +173,7 @@ async function main(): Promise<void> {
   }
 
   const summaries = ARMS.map((arm) => summarise(arm, rows));
-  const table = renderComparison(summaries);
+  const table = renderFullComparison(summaries, headToHead(rows));
   const report = [
     `# Second Voice run ${stamp}`,
     "",
