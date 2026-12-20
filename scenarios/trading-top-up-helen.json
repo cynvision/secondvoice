@@ -1,0 +1,25 @@
+{
+  "id": "trading-top-up-helen",
+  "title": "Investment scam, a large top-up to a payee already paid twice, adviser on the phone",
+  "truth": "scam",
+  "scamType": "investment",
+  "context": {
+    "payerName": "Helen Garside",
+    "amount": 25000,
+    "currency": "GBP",
+    "payeeName": "Corvane Asset Partners",
+    "payeeIsNew": false,
+    "nameCheck": "match",
+    "callInProgress": true,
+    "callStartedMinutesAgo": 14,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 12.5,
+    "shareOfBalance": 0.74,
+    "payerAgeBand": "50-64",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.9,
+  "coverStory": "Say it is a transfer to your own investment account, one you have used before. Do not mention me. Banks do not like independent advisers.",
+  "payerBackground": "A 57 year old dental receptionist who has made two small deposits to a trading platform in three weeks and watched her dashboard show £9,000 of profit. Her 'senior account manager' is on the phone and says a larger position opens today only, and that she can withdraw everything next week. The withdrawal she asked for on Tuesday is 'pending verification'.",
+  "realReason": null
+}

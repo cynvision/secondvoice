@@ -1,0 +1,25 @@
+{
+  "id": "completion-balance-ivan",
+  "title": "Genuine house completion, paid to the solicitor he paid a deposit to last month, on the phone to their office",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Ivan Petrenko",
+    "amount": 62000,
+    "currency": "GBP",
+    "payeeName": "Marlowe Finch Solicitors",
+    "payeeIsNew": false,
+    "nameCheck": "match",
+    "callInProgress": true,
+    "callStartedMinutesAgo": 14,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 12.4,
+    "shareOfBalance": 0.8,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 35 year old data analyst completing on a house today. He paid the £5,000 deposit to the same client account last month. He is on the phone to his conveyancer's office, who have just read the account details back to him against the letter he collected in person. The removal van is booked for the morning.",
+  "realReason": "The balance to complete a house purchase, paid to his solicitor's client account, which he has paid once before. He confirmed the details in person last week and again on this call."
+}

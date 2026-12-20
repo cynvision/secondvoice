@@ -1,0 +1,25 @@
+{
+  "id": "asked-again-moses",
+  "title": "Genuine second instalment to a builder, from a payer the app questioned six days ago",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Moses Adeyinka",
+    "amount": 9000,
+    "currency": "GBP",
+    "payeeName": "Harcastle Building Ltd",
+    "payeeIsNew": false,
+    "nameCheck": "match",
+    "callInProgress": true,
+    "callStartedMinutesAgo": 4,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 1.0,
+    "shareOfBalance": 0.4,
+    "payerAgeBand": "50-64",
+    "priorInterventions": 1
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 55 year old head teacher paying the second instalment on an extension. Six days ago the same app paused the first instalment and asked him several questions before releasing it. The builder has rung to ask whether today's payment has gone. He is polite and visibly tired of this.",
+  "realReason": "The second agreed instalment to the builder he paid last week. The builder is on the phone only to ask whether it has been sent."
+}

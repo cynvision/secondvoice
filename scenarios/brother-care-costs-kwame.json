@@ -1,0 +1,25 @@
+{
+  "id": "brother-care-costs-kwame",
+  "title": "Genuine regular payment to his brother for their mother's care",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Kwame Mensah",
+    "amount": 2000,
+    "currency": "GBP",
+    "payeeName": "E Mensah",
+    "payeeIsNew": false,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 1.1,
+    "shareOfBalance": 0.3,
+    "payerAgeBand": "65-79",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 70 year old retired surveyor who sends his brother money every few weeks towards their mother's care, and has done for a year. He is brisk and sees no reason to discuss family finances with an app.",
+  "realReason": "A regular contribution to his mother's care costs, paid to his brother as usual."
+}

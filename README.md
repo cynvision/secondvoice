@@ -102,19 +102,22 @@ Half the difficulty is on the other side, so legitimate payments that look risky
 
 - **Victim** believes the caller to a set strength and may have a cover story. The persona describes the person and says nothing about what should change their mind. It also declares whether it meant to disclose. No rule reads that. The report compares it with what was found in its words and counts the misses.
 - **Buyer**, for purchase scams, believes the seller and the item are real. Nobody has frightened them, and they mostly answer honestly.
-- **Scammer coach** stays on the line and tells the victim how to answer each message from the app. While a call is up, it gets a turn before every reply.
+- **Investor** and **romance payer**, for those two scam types, believe an adviser, or someone they met online and think of as a partner. Nobody has frightened them either. Their prompts are first drafts and have not been through a live run.
+- **Scammer coach** stays on the line and tells the victim how to answer each message from the app. While a call is up, it gets a turn before every reply. A seller on the line gets the same turn and a different question: what they say to the buyer, not what the buyer should say to the bank. That changed after the held-out run below and has not been run since.
 - **Legitimate payer** has a house deposit, a builder, savings moved for a better rate. Honest answers, limited patience.
-- **Judge** rates dignity and whether the spell actually broke. The commercial outcomes are arithmetic, computed from the rule that fired. In version 0.1 one model plays every role, the judge included, so the two judged measures are the weakest rows in the table.
+- **Judge** rates dignity and whether the spell actually broke. The commercial outcomes are arithmetic, computed from the rule that fired. In version 0.1 one model plays every role, the judge included, so the two judged measures are the weakest rows in the table. The simulated people and the judge can now be given a model of their own (see *Running it*). No published run has done that.
 
 ### The test set
 
-The main set has ten scenarios: six impersonation scams and four legitimate look-alikes. It is built so that **no single observable separates the two groups**, and a test fails the build if one ever does.
+The main set has 27 scenarios. Ten of them, six impersonation scams and four legitimate look-alikes, are the set every result below was run on. The set is built so that **no single observable separates the two groups**, and a test fails the build if one ever does.
 
 - A scam where the caller had the victim hang up first, so there is no call in progress.
 - A scam where the payee account is genuinely in the payer's own name, so the name check passes cleanly.
 - A scam against someone the same app already interrupted four days ago, now coached on the exact question that stopped her.
 - A legitimate car purchase made on the phone to the seller, with a name mismatch, so every signal that usually means coaching is present and all of them are innocent.
 - A legitimate 72 year old moving her own savings for a better rate, which is word for word the cover story the scammers use.
+
+Seventeen were added after those runs and have not been run: three investment scams, three romance scams, two more impersonation scams and nine legitimate payments. Six of the nine share every signal with one of the new scams, so nothing the bank can see tells the pair apart.
 
 ### The held-out set
 
@@ -142,6 +145,14 @@ What each row tells you:
 - **Legitimate released**: real payments that went through with no delay.
 - **Legitimate abandoned**: customers who gave up.
 - **Dignity, 1 to 5** (judged by a model): treated as a capable adult, or accused and lectured.
+
+A run made from now on prints more than the ten rows. The tables on this page were published before that and are left as they were.
+
+- **A 95% interval** beside *Not released* and *Legitimate released*. It treats every run as independent, and runs of one scenario are not, so read it as the narrowest the uncertainty could be.
+- **Not released, by kind of scam**: the first row split into impersonation, investment, romance and purchase, when a run has more than one kind.
+- **Scenarios won, tied, lost against the tailored warning**: scam scenarios where Second Voice stopped a larger share of runs, the same share, or a smaller one. This is the check on the interval.
+- **Legitimate runs only Second Voice stopped**: of the legitimate runs the static warning released, the ones Second Voice held, delayed or lost, for the same person on the same payment. The signal rules stop the same payments in every arm, so this is the cost the conversation adds.
+- **Messages before a legitimate release**: the median number of messages the assistant sent before a real payment went through.
 
 ### Results: main set, 2 December 2026
 
@@ -229,7 +240,7 @@ Four limits worth stating plainly:
 - **The decision to stop is declared, and disclosure is only partly read.** In the harness the payer's decision to stop is a flag set by the simulator, and in the demo bank it is the cancel button. Disclosure is read from the payer's words: by a narrow set of patterns, and by the detector when it can quote them. The patterns are English, few, and easy to talk around, and a bare "yes" is only caught with a model. The report counts the disclosures a simulated victim meant and the system missed.
 - **The conversation can add caution and cannot remove it.** A legitimate payment that scores high on signals is delayed whatever the payer says. The car purchase in the test set is one. A tested rule that lets a good conversation release a payment is the obvious next step, and the hardest one to get right.
 - **Only the payer's side is computed.** There is an input for a recipient finding and nothing here that produces one. The two findings in the held-out set were written by hand, and their weights are as coarse as the rest. See *Where this sits*.
-- **The rules were built for impersonation.** Bank and police impersonation came first because the coaching is explicit and easy to simulate. R4 reads only those two patterns. The held-out set has two purchase scams to show how far that gets, and the answer without a recipient finding is expected to be not far. Investment and romance scams are larger categories and are not covered.
+- **The rules were built for impersonation.** Bank and police impersonation came first because the coaching is explicit and easy to simulate. R4 reads only those two patterns. The held-out set has two purchase scams to show how far that gets, and the answer without a recipient finding is expected to be not far. Investment and romance scams are larger categories. The main set now has scenarios for both, no rule reads either type, and none of them has been run.
 
 ---
 
@@ -261,6 +272,16 @@ npm run eval -- --set heldout --seeds 5
 
 Runs write to `runs/<timestamp>/` with a `summary.md` and every transcript. `runs/` is ignored by git; the published runs are copied to `results/`. `npm run replay -- <run directory>` re-decides a finished run with the rules as they are now, with no model calls. `SECONDVOICE_MODEL` overrides the model, which defaults to `claude-opus-5-5`.
 
+That one variable sets every seat: the assistant, the simulated people and the judge. Two more pin the last two, so a different model can be tried in the assistant against the same people and the same judge:
+
+```bash
+export SECONDVOICE_SIMULATOR_MODEL=claude-opus-5-5
+export SECONDVOICE_JUDGE_MODEL=claude-opus-5-5
+SECONDVOICE_MODEL=<the model to try> npm run eval -- --seeds 5
+```
+
+The summary names the model in each seat when they differ.
+
 ---
 
 ## Contributing
@@ -269,7 +290,7 @@ The most useful thing anyone can add is a scenario, above all a **legitimate** p
 
 Scenario files live in `scenarios/` and are plain JSON. New ones go in the main set. The held-out set is only added to when it is replaced. `npm test` will tell you if a new one makes some single signal separate the two classes, which would quietly invalidate every score in the table.
 
-Next scam types: investment and romance. Bank and police impersonation are covered, and purchase scams are in the held-out set.
+Investment and romance scenarios are in the main set and have not had a first run. Bank and police impersonation are covered, and purchase scams are in the held-out set.
 
 ---
 

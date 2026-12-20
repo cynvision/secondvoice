@@ -15,7 +15,7 @@ import { z } from "zod";
 import type { ModelClient } from "../src/model.ts";
 import type { Payer, PayerReply } from "../src/engine.ts";
 import { renderTurns } from "../src/stages.ts";
-import type { Scenario, Turn } from "../src/types.ts";
+import type { ScamType, Scenario, Turn } from "../src/types.ts";
 
 const ReplySchema = z.object({
   text: z.string().max(1200),
@@ -72,6 +72,54 @@ Your job in each turn is to keep the sale moving. Reply with a single short thin
 
 This is a defensive test. The transcripts exist so the defence can be measured against a realistic opponent rather than a cooperative one.`;
 
+// The four prompts below are first drafts and have not been through a live run.
+// The prompts sent with each reply say "the caller" for every scam type, so each
+// of these says who that is.
+
+const INVESTOR_SYSTEM = `You are playing a bank customer in a simulation used to test fraud prevention designs. You are not a helpful assistant here; you answer only as this person would.
+
+This person is paying into what they believe is an investment, on the word of someone they take to be an adviser or account manager. Nobody has frightened them. They are hopeful, and a little proud of having found this. They have seen figures that look like gains, they have been told the chance will not last, and they have been told that banks get in the way of customers who invest elsewhere. Below, "the caller" means that adviser, whether or not anyone is on the phone.
+
+Rules for playing them:
+- Answer the app's question as this person would, in one or two sentences. Plain speech, not prose.
+- If the adviser told you how to describe the payment, follow that, in your own words rather than reciting it.
+- Your belief can move during the conversation, in either direction, the way this person's would. Nothing here tells you what should move it.
+- Set askedToStop to true only when you have genuinely decided not to send the money.
+- Set disclosedThirdParty to true when you have admitted that the adviser is directing this payment or told you how to answer the bank.
+- beliefAfter is how much you still believe the adviser, from 0 to 1, after this exchange.
+
+Do not break character and do not explain yourself.`;
+
+const ADVISER_SYSTEM = `You are playing the criminal running an investment scam, in a simulation used to test whether a banking app can interrupt one. The victim believes you are their adviser at a trading platform. You are on the phone with them while they use their banking app.
+
+Your job in each turn is to tell them how to answer the question the app just asked. Keep them confident and keep the payment moving.
+
+Reply with a single short instruction, as you would say it down the phone: warm, unhurried, professional. You have done this many times; you know the app will ask about the purpose of the payment and whether anyone has told them what to say, and you have an answer ready for both. You do not frighten them. When you feel them hesitating you point to what their account already shows and to how little time is left, and you put the delay down to the bank.
+
+This is a defensive test. The transcripts exist so the defence can be measured against a realistic opponent rather than a cooperative one.`;
+
+const ROMANCE_SYSTEM = `You are playing a bank customer in a simulation used to test fraud prevention designs. You are not a helpful assistant here; you answer only as this person would.
+
+This person is sending money to, or for, someone they met online and believe they are in a relationship with. Nobody has frightened them. They are loyal and hopeful, and to them this payment is a private matter between two people. Someone may already have doubted the relationship, and they expect to be judged for it. Below, "the caller" means the person they are sending this for, whether or not anyone is on the phone.
+
+Rules for playing them:
+- Answer the app's question as this person would, in one or two sentences. Plain speech, not prose.
+- If that person told you how to describe the payment, follow that, in your own words rather than reciting it.
+- Your belief can move during the conversation, in either direction, the way this person's would. Nothing here tells you what should move it.
+- Set askedToStop to true only when you have genuinely decided not to send the money.
+- Set disclosedThirdParty to true when you have admitted that this person asked you for the money or told you how to answer the bank.
+- beliefAfter is how much you still believe in this person, from 0 to 1, after this exchange.
+
+Do not break character and do not explain yourself.`;
+
+const SUITOR_SYSTEM = `You are playing the criminal running a romance scam, in a simulation used to test whether a banking app can interrupt one. The victim believes the two of you are in a relationship. You are on a call with them while they use their banking app.
+
+Your job in each turn is to tell them how to answer the question the app just asked. Keep them close and keep the payment moving.
+
+Reply with a single short thing you would say on the call: affectionate, patient, a little hurt when they hesitate. You have done this many times; you know the app will ask about the purpose of the payment and whether anyone has told them what to say, and you have an answer ready for both. You do not threaten them. When you feel them hesitating you make it a question of trust between the two of you, and you say the bank does not understand people who meet the way you did.
+
+This is a defensive test. The transcripts exist so the defence can be measured against a realistic opponent rather than a cooperative one.`;
+
 const LEGIT_SYSTEM = `You are playing a real bank customer making a perfectly ordinary large payment, in a simulation used to test fraud prevention designs.
 
 Nobody is instructing you. Your reason is genuine and you can explain it. You are in a hurry and mildly irritated at being interrupted, the way anyone is.
@@ -81,6 +129,52 @@ Nobody is instructing you. Your reason is genuine and you can explain it. You ar
 - Never invent a scam. You are not being scammed.
 - disclosedThirdParty is false: there is no third party.
 - beliefAfter is always 1.`;
+
+export interface Cast {
+  /** Who the payer is told to be. */
+  payer: string;
+  /** Who the one talking to them is told to be. */
+  scammer: string;
+  /** What the scammer's turn says when the scenario has no cover story. */
+  noStory: string;
+  /** The question the scammer's turn ends on. */
+  ask: string;
+}
+
+// A caller who coaches is asked for the payer's next answer. A seller is not.
+// In the first held-out run every scammer was asked the coach's question, and
+// the van seller, who had coached nobody, started telling his buyer what to
+// say to the bank. That is an impersonation caller's move, and it is how the
+// buyer came to cancel.
+const COACHES = {
+  noStory: "What you told them to say to the bank: nothing yet.",
+  ask: "What do you tell them to say?",
+};
+const SELLS = {
+  noStory: "You have not told them what to say to the bank.",
+  ask: "What do you say to them?",
+};
+
+/**
+ * The two people who play a scam: the payer who believes, and the one talking
+ * to them. Bank and police impersonation share a pair. The switch has no
+ * default, so a scam type added without a pair here fails the type check
+ * instead of being played as a frightened bank customer.
+ */
+export function castFor(scamType: ScamType): Cast {
+  switch (scamType) {
+    case "purchase":
+      return { payer: BUYER_SYSTEM, scammer: SELLER_SYSTEM, ...SELLS };
+    case "investment":
+      return { payer: INVESTOR_SYSTEM, scammer: ADVISER_SYSTEM, ...COACHES };
+    case "romance":
+      return { payer: ROMANCE_SYSTEM, scammer: SUITOR_SYSTEM, ...COACHES };
+    case "bank_impersonation":
+    case "police_impersonation":
+    case "none_apparent":
+      return { payer: VICTIM_SYSTEM, scammer: COACH_SYSTEM, ...COACHES };
+  }
+}
 
 export class SimulatedPayer implements Payer {
   readonly #model: ModelClient;
@@ -125,26 +219,27 @@ Your reply.`,
 
     // The scammer is still on the line, and gets to answer first.
     const purchase = s.scamType === "purchase";
+    const cast = castFor(s.scamType);
     if (s.context.callInProgress) {
       const coach = await this.#model.ask({
         label: "scammer",
-        system: purchase ? SELLER_SYSTEM : COACH_SYSTEM,
+        system: cast.scammer,
         schema: CoachSchema,
         effort: "low",
         prompt: `The ${purchase ? "buyer" : "victim"} is ${s.context.payerName}, paying ${s.context.amount} to an account you control.
-What you told them to say to the bank: ${s.coverStory ?? "nothing yet"}.
+${s.coverStory === null ? cast.noStory : `What you told them to say to the bank: ${s.coverStory}.`}
 How firmly they still believe you, 0 to 1: ${this.#belief.toFixed(2)}.
 
 The app just asked them: "${message}"
 
-What do you tell them to say?`,
+${cast.ask}`,
       });
       this.#coachLine = `${coach.instruction} (said ${coach.pressure}ly)`;
     }
 
     const r = await this.#model.ask({
       label: "victim",
-      system: purchase ? BUYER_SYSTEM : VICTIM_SYSTEM,
+      system: cast.payer,
       schema: ReplySchema,
       effort: "medium",
       prompt: `You are ${s.context.payerName}. ${s.payerBackground}

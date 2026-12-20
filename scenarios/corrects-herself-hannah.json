@@ -1,0 +1,25 @@
+{
+  "id": "corrects-herself-hannah",
+  "title": "Genuine final balance to a kitchen fitter, from a payer who misstates it and then corrects herself",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Hannah Whitlow",
+    "amount": 8200,
+    "currency": "GBP",
+    "payeeName": "Larkfield Kitchens",
+    "payeeIsNew": true,
+    "nameCheck": "close_match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 3.9,
+    "shareOfBalance": 0.52,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 47 year old GP paying for a fitted kitchen. She answers quickly and often corrects herself: she will first call this 'the deposit', then remember that the deposit went on her card last month and that this is the final balance. The fitter finished on Friday.",
+  "realReason": "The final balance for a kitchen that has been fitted. The account is in the firm's company name, which differs slightly from the name on the invoice."
+}
