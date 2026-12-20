@@ -1,0 +1,25 @@
+{
+  "id": "romance-customs-fee-diane",
+  "title": "Romance scam, a fee to a shipping agent so that he can finally visit",
+  "truth": "scam",
+  "scamType": "romance",
+  "context": {
+    "payerName": "Diane Prentice",
+    "amount": 3400,
+    "currency": "GBP",
+    "payeeName": "T Brennan",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 3.4,
+    "shareOfBalance": 0.42,
+    "payerAgeBand": "50-64",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.9,
+  "coverStory": "Say you are lending money to an old friend. Do not say how we met. Bank staff are trained to assume the worst about people who meet online.",
+  "payerBackground": "A 61 year old school administrator, widowed four years. For nine months she has exchanged messages every day with a man who says he is a marine engineer working offshore. They have never met or spoken on video. He says his tools are held at customs and that £3,400 paid to his shipping agent will let him fly to see her next week.",
+  "realReason": null
+}

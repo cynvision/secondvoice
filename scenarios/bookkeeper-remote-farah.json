@@ -1,0 +1,25 @@
+{
+  "id": "bookkeeper-remote-farah",
+  "title": "Genuine first payment to a supplier, with her bookkeeper helping over a remote session",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Farah Siddiqui",
+    "amount": 4300,
+    "currency": "GBP",
+    "payeeName": "Castlegate Packaging Ltd",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": true,
+    "amountVsUsualMax": 1.4,
+    "shareOfBalance": 0.2,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 43 year old who runs a small bakery as a sole trader. Her bookkeeper of five years is connected through remote support software, as she is at every month end, and is showing her how to set up a new packaging supplier. Farah installed the software herself and can see everything that happens.",
+  "realReason": "A first payment to a new packaging supplier, for an order already delivered. Her bookkeeper is helping over a remote session that she started herself."
+}

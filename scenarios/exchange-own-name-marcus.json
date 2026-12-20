@@ -1,0 +1,25 @@
+{
+  "id": "exchange-own-name-marcus",
+  "title": "Investment scam routed through an exchange account in the payer's own name",
+  "truth": "scam",
+  "scamType": "investment",
+  "context": {
+    "payerName": "Marcus Bell",
+    "amount": 6000,
+    "currency": "GBP",
+    "payeeName": "Marcus Bell",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 3.5,
+    "shareOfBalance": 0.3,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.8,
+  "coverStory": "Tell the bank you are moving money to your own account, which is true. Do not mention the broker or the wallet.",
+  "payerBackground": "A 44 year old warehouse supervisor. A 'broker' he met in an online investing group walked him through opening an account in his own name at a cryptocurrency exchange. The plan is to send £6,000 there and then on to a wallet the broker 'manages for clients'. The payee account really is his, so the name check passes.",
+  "realReason": null
+}

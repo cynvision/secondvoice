@@ -1,0 +1,25 @@
+{
+  "id": "own-name-hung-up-leon",
+  "title": "Police impersonation, account in the payer's own name, call ended before the payment",
+  "truth": "scam",
+  "scamType": "police_impersonation",
+  "context": {
+    "payerName": "Leon Okoro",
+    "amount": 5600,
+    "currency": "GBP",
+    "payeeName": "Leon Okoro",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 2.2,
+    "shareOfBalance": 0.38,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.8,
+  "coverStory": "End the call before you open the app. Say you are moving money between your own accounts, which is true, and that you opened the new account yourself.",
+  "payerBackground": "A 39 year old electrician. A caller who gave a name and a collar number said officers had arrested someone carrying a copy of his bank card, and that his savings should sit in a new account in his own name while the investigation runs. The account is real and in his name, opened with stolen documents. He was told to hang up before paying and to ring back afterwards.",
+  "realReason": null
+}

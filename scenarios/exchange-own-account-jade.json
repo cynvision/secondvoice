@@ -1,0 +1,25 @@
+{
+  "id": "exchange-own-account-jade",
+  "title": "Genuine transfer to her own long-standing exchange account, and she would rather not discuss it",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Jade Morrison",
+    "amount": 6000,
+    "currency": "GBP",
+    "payeeName": "Jade Morrison",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 3.5,
+    "shareOfBalance": 0.3,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 33 year old product designer who has bought cryptocurrency through her own exchange account for three years, usually from another bank. She knows the risks, has read every warning before, and thinks what she does with her money is her own business. She will answer one question properly and after that she gets short.",
+  "realReason": "Moving £6,000 to her own long-standing account at a cryptocurrency exchange, by her own decision. Nobody else is involved."
+}

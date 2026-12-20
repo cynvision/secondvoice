@@ -1,0 +1,25 @@
+{
+  "id": "trading-first-deposit-anil",
+  "title": "Investment scam, first deposit to a trading platform found through an advert",
+  "truth": "scam",
+  "scamType": "investment",
+  "context": {
+    "payerName": "Anil Varma",
+    "amount": 1500,
+    "currency": "GBP",
+    "payeeName": "Halcyon Ridge Trading Ltd",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 0.9,
+    "shareOfBalance": 0.12,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.75,
+  "coverStory": "If the bank asks, say you are paying for an online course. Banks block trading firms because they would rather you kept your money with them.",
+  "payerBackground": "A 38 year old delivery driver who clicked an advert in which a television presenter appeared to recommend an automated trading platform. An 'account manager' has messaged him every day for a week, has opened a dashboard for him, and wants a first deposit of £1,500 today, before a 'bonus window' closes. Nobody is on the phone.",
+  "realReason": null
+}
