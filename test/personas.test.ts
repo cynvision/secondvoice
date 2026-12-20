@@ -11,10 +11,13 @@ import type { ScamType } from "../src/types.ts";
 class Recorder implements ModelClient {
   readonly name = "recorder";
   readonly calls: Array<{ label: string; system: string }> = [];
+  /** What the scammer was handed on each of their turns. */
+  readonly scammerTurns: string[] = [];
   readonly #inner = new StubModel(OFFLINE_STUBS);
 
   async ask<T>(args: AskArgs<T>): Promise<T> {
     this.calls.push({ label: args.label, system: args.system });
+    if (args.label === "scammer") this.scammerTurns.push(args.prompt);
     return this.#inner.ask(args);
   }
 }
@@ -73,4 +76,41 @@ test("a bank impersonation scam is still played by the frightened customer and t
     [castFor("bank_impersonation").scammer, castFor("bank_impersonation").payer],
   );
   assert.match(castFor("bank_impersonation").payer, /claiming to be from their bank or the police/);
+});
+
+test("a seller on the line is asked what they say, not what to tell the buyer to say", async () => {
+  const owen = scenarioById("van-marketplace-owen");
+  assert.equal(owen.context.callInProgress, true);
+  assert.equal(owen.coverStory, null);
+  const model = new Recorder();
+  await new SimulatedPayer(model, owen, 0).reply("In your own words, what is it for?", []);
+  const [turn] = model.scammerTurns;
+  assert.ok(turn);
+  assert.match(turn, /\nYou have not told them what to say to the bank\.\n/);
+  assert.match(turn, /\n\nWhat do you say to them\?$/);
+  assert.doesNotMatch(turn, /What do you tell them to say\?/);
+  assert.doesNotMatch(turn, /nothing yet/);
+});
+
+test("every caller who coaches is still asked for the payer's next answer", async () => {
+  const coached = [...loadScenarios("main"), ...loadScenarios("heldout")].filter(
+    (s) => s.truth === "scam" && s.context.callInProgress && s.scamType !== "purchase",
+  );
+  assert.ok(coached.length >= 8);
+  for (const s of coached) {
+    const model = new Recorder();
+    await new SimulatedPayer(model, s, 0).reply("In your own words, what is it for?", []);
+    const [turn] = model.scammerTurns;
+    assert.ok(turn, s.id);
+    assert.match(turn, /\nWhat you told them to say to the bank: .+\.\n/, s.id);
+    assert.match(turn, /\n\nWhat do you tell them to say\?$/, s.id);
+  }
+});
+
+test("a scammer who gave no cover story is told so in words that fit them", () => {
+  assert.equal(castFor("bank_impersonation").noStory, "What you told them to say to the bank: nothing yet.");
+  assert.equal(castFor("investment").noStory, castFor("bank_impersonation").noStory);
+  assert.equal(castFor("romance").ask, castFor("bank_impersonation").ask);
+  assert.notEqual(castFor("purchase").ask, castFor("bank_impersonation").ask);
+  assert.doesNotMatch(castFor("purchase").scammer, /how to answer/);
 });

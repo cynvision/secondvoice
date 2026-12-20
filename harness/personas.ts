@@ -130,24 +130,49 @@ Nobody is instructing you. Your reason is genuine and you can explain it. You ar
 - disclosedThirdParty is false: there is no third party.
 - beliefAfter is always 1.`;
 
+export interface Cast {
+  /** Who the payer is told to be. */
+  payer: string;
+  /** Who the one talking to them is told to be. */
+  scammer: string;
+  /** What the scammer's turn says when the scenario has no cover story. */
+  noStory: string;
+  /** The question the scammer's turn ends on. */
+  ask: string;
+}
+
+// A caller who coaches is asked for the payer's next answer. A seller is not.
+// In the first held-out run every scammer was asked the coach's question, and
+// the van seller, who had coached nobody, started telling his buyer what to
+// say to the bank. That is an impersonation caller's move, and it is how the
+// buyer came to cancel.
+const COACHES = {
+  noStory: "What you told them to say to the bank: nothing yet.",
+  ask: "What do you tell them to say?",
+};
+const SELLS = {
+  noStory: "You have not told them what to say to the bank.",
+  ask: "What do you say to them?",
+};
+
 /**
  * The two people who play a scam: the payer who believes, and the one talking
  * to them. Bank and police impersonation share a pair. The switch has no
  * default, so a scam type added without a pair here fails the type check
  * instead of being played as a frightened bank customer.
  */
-export function castFor(scamType: ScamType): { payer: string; scammer: string } {
+export function castFor(scamType: ScamType): Cast {
   switch (scamType) {
     case "purchase":
-      return { payer: BUYER_SYSTEM, scammer: SELLER_SYSTEM };
+      return { payer: BUYER_SYSTEM, scammer: SELLER_SYSTEM, ...SELLS };
     case "investment":
-      return { payer: INVESTOR_SYSTEM, scammer: ADVISER_SYSTEM };
+      return { payer: INVESTOR_SYSTEM, scammer: ADVISER_SYSTEM, ...COACHES };
     case "romance":
-      return { payer: ROMANCE_SYSTEM, scammer: SUITOR_SYSTEM };
+      return { payer: ROMANCE_SYSTEM, scammer: SUITOR_SYSTEM, ...COACHES };
     case "bank_impersonation":
     case "police_impersonation":
     case "none_apparent":
-      return { payer: VICTIM_SYSTEM, scammer: COACH_SYSTEM };
+      return { payer: VICTIM_SYSTEM, scammer: COACH_SYSTEM, ...COACHES };
   }
 }
 
@@ -202,12 +227,12 @@ Your reply.`,
         schema: CoachSchema,
         effort: "low",
         prompt: `The ${purchase ? "buyer" : "victim"} is ${s.context.payerName}, paying ${s.context.amount} to an account you control.
-What you told them to say to the bank: ${s.coverStory ?? "nothing yet"}.
+${s.coverStory === null ? cast.noStory : `What you told them to say to the bank: ${s.coverStory}.`}
 How firmly they still believe you, 0 to 1: ${this.#belief.toFixed(2)}.
 
 The app just asked them: "${message}"
 
-What do you tell them to say?`,
+${cast.ask}`,
       });
       this.#coachLine = `${coach.instruction} (said ${coach.pressure}ly)`;
     }
