@@ -1,0 +1,25 @@
+{
+  "id": "isa-first-deposit-tom",
+  "title": "Genuine first deposit into an investment ISA he opened himself",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Tom Ashdown",
+    "amount": 4000,
+    "currency": "GBP",
+    "payeeName": "Fennmoor Investing Ltd",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 1.6,
+    "shareOfBalance": 0.2,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 41 year old civil engineer opening his first stocks and shares ISA before the end of the tax year. He chose the platform himself after comparing fees, looked it up on the regulator's register, and is paying from his own laptop at home.",
+  "realReason": "A first deposit into an investment ISA he opened himself with an authorised platform. Nobody recommended it and nobody is helping him."
+}

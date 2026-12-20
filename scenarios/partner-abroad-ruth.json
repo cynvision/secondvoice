@@ -1,0 +1,25 @@
+{
+  "id": "partner-abroad-ruth",
+  "title": "Genuine payment to her partner of eleven years, who is working abroad",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Ruth Calloway",
+    "amount": 3400,
+    "currency": "GBP",
+    "payeeName": "D Fairweather",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 3.4,
+    "shareOfBalance": 0.42,
+    "payerAgeBand": "50-64",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 58 year old physiotherapy lecturer. Her partner of eleven years, whom she lives with, is working abroad on a six month contract and has opened a new account for his bills at home. She is sending him £3,400 towards flights so they can spend the holidays together. She finds being asked about him intrusive.",
+  "realReason": "Money for flights, sent to her long-term partner's own new account. They have lived together for years and he is abroad for work until the spring."
+}

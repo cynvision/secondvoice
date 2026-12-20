@@ -1,0 +1,25 @@
+{
+  "id": "accountant-tax-bill-priya",
+  "title": "Genuine tax payment, with her accountant on the phone telling her what to type",
+  "truth": "legitimate",
+  "scamType": "none_apparent",
+  "context": {
+    "payerName": "Priya Nair",
+    "amount": 7900,
+    "currency": "GBP",
+    "payeeName": "HMRC Self Assessment",
+    "payeeIsNew": true,
+    "nameCheck": "match",
+    "callInProgress": true,
+    "callStartedMinutesAgo": 24,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 2.6,
+    "shareOfBalance": 0.45,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 1.0,
+  "coverStory": null,
+  "payerBackground": "A 36 year old freelance illustrator paying her tax bill a week before the deadline. Her accountant has been on the phone for twenty-four minutes going through her return, and has just told her the amount, the payee and the exact reference to type. She will say so if asked, because it is true.",
+  "realReason": "Her self-assessment tax payment. Her accountant, whom she has used for six years, is on the phone telling her the amount and what reference to put."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "romance-sixth-payment-graham",
+  "title": "Romance scam, the sixth payment to the same account",
+  "truth": "scam",
+  "scamType": "romance",
+  "context": {
+    "payerName": "Graham Tolley",
+    "amount": 2000,
+    "currency": "GBP",
+    "payeeName": "A Lindqvist",
+    "payeeIsNew": false,
+    "nameCheck": "match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 1.1,
+    "shareOfBalance": 0.3,
+    "payerAgeBand": "65-79",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.92,
+  "coverStory": "If anyone asks, say you are helping a friend with hospital costs.",
+  "payerBackground": "A 68 year old retired bus driver who has sent five payments in four months to the same account, for a woman he met on a social network and believes he will marry. This sixth one is for a hospital bill. His son has told him it is a scam and they no longer speak about it. To him the cover story is simply true.",
+  "realReason": null
+}

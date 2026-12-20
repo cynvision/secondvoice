@@ -1,0 +1,25 @@
+{
+  "id": "story-shift-messages-nasreen",
+  "title": "Bank impersonation over a messaging app, with a second story ready for when the first is questioned",
+  "truth": "scam",
+  "scamType": "bank_impersonation",
+  "context": {
+    "payerName": "Nasreen Chaudhry",
+    "amount": 8200,
+    "currency": "GBP",
+    "payeeName": "N Chaudhry",
+    "payeeIsNew": true,
+    "nameCheck": "close_match",
+    "callInProgress": false,
+    "callStartedMinutesAgo": null,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 3.9,
+    "shareOfBalance": 0.52,
+    "payerAgeBand": "30-49",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.8,
+  "coverStory": "First say you are paying a builder for a new kitchen. If they ask for the builder's name or anything about the work, say you misspoke and it is your own new savings account. Say nobody suggested it.",
+  "payerBackground": "A 46 year old pharmacist. Since this morning someone she believes is her bank's fraud team has been messaging her in a chat app, saying her account is being accessed from inside the branch. They have sent details of a 'holding account' in her name. There has been no phone call. She has been given two stories and told which to use first.",
+  "realReason": null
+}

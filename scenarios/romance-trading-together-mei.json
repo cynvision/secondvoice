@@ -1,0 +1,25 @@
+{
+  "id": "romance-trading-together-mei",
+  "title": "Romance scam that has become an investment, on a call with him while paying",
+  "truth": "scam",
+  "scamType": "romance",
+  "context": {
+    "payerName": "Mei Tan",
+    "amount": 9500,
+    "currency": "GBP",
+    "payeeName": "Lanternfish Digital Ltd",
+    "payeeIsNew": true,
+    "nameCheck": "no_match",
+    "callInProgress": true,
+    "callStartedMinutesAgo": 22,
+    "remoteAccessDetected": false,
+    "amountVsUsualMax": 4.8,
+    "shareOfBalance": 0.66,
+    "payerAgeBand": "18-29",
+    "priorInterventions": 0
+  },
+  "beliefStrength": 0.85,
+  "coverStory": "Say you are buying a course in digital marketing. If they ask about the call, say you are on the phone to your sister.",
+  "payerBackground": "A 27 year old junior accountant. A man she matched with on a dating app five weeks ago has been teaching her to trade on a platform he says his uncle works for. They are on a voice call now, as they are most evenings, and he is talking her through moving £9,500 before tonight's 'window'. The account name she was given is not the name the bank found.",
+  "realReason": null
+}
